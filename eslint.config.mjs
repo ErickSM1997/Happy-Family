@@ -28,7 +28,7 @@ export default defineConfig([
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/**/*.test.{ts,tsx}', 'src/**/__tests__/**', 'src/app/_dev/**'],
+    ignores: ['src/**/*.test.{ts,tsx}', 'src/**/__tests__/**', 'src/app/dev-gallery.tsx'],
     plugins: { i18next },
     rules: {
       'i18next/no-literal-string': [

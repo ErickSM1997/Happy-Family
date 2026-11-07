@@ -4,6 +4,7 @@ module.exports = {
     {
       displayName: 'app',
       preset: 'jest-expo',
+      resolver: 'react-native-reanimated/jest/resolver',
       testMatch: ['<rootDir>/src/**/*.test.ts?(x)'],
       moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1' },
       setupFiles: ['<rootDir>/jest.setup.js'],
