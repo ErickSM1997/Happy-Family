@@ -6,6 +6,9 @@ const transformIgnorePatterns = expoPreset.transformIgnorePatterns.map((pattern,
   i === 0 ? pattern.replace('(?!(', `(?!(${ESM_PACKAGES.join('|')}|`) : pattern,
 );
 
+// A réplica local (.stack) tem arquivos .snap do Postgres que o Jest confundiria com snapshots.
+const modulePathIgnorePatterns = ['<rootDir>/.stack/', '<rootDir>/dist/'];
+
 /** @type {import('jest').Config} */
 module.exports = {
   projects: [
@@ -17,6 +20,7 @@ module.exports = {
       moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1' },
       setupFiles: ['<rootDir>/jest.setup.js'],
       transformIgnorePatterns,
+      modulePathIgnorePatterns,
     },
     {
       displayName: 'db',
@@ -25,6 +29,7 @@ module.exports = {
       moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1' },
       testTimeout: 30000,
       transformIgnorePatterns,
+      modulePathIgnorePatterns,
     },
   ],
 };
