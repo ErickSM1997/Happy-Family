@@ -1,0 +1,106 @@
+// Ajudantes dos testes de banco: rodam contra a réplica local (npm run stack:start).
+import { Client, types } from 'pg';
+
+import { asUser, createUser, readStackEnv, uniqueEmail } from '../../tests/support/stack';
+
+// Datas (tipo date) chegam como texto "AAAA-MM-DD", sem conversão de fuso.
+types.setTypeParser(1082, (value: string) => value);
+
+export async function connect(): Promise<Client> {
+  const client = new Client({ connectionString: readStackEnv().dbUrl });
+  await client.connect();
+  return client;
+}
+
+/** Chama uma função pública (RPC) como a pessoa `userId`, com argumentos nomeados. */
+export async function rpc<T = unknown>(
+  client: Client,
+  userId: string,
+  fn: string,
+  args: Record<string, unknown> = {},
+): Promise<T> {
+  const names = Object.keys(args);
+  const params = names.map((name, i) => `${name} => $${i + 1}`).join(', ');
+  return asUser(client, userId, async () => {
+    const { rows } = await client.query(
+      `select public.${fn}(${params}) as result`,
+      names.map((name) => args[name]),
+    );
+    return rows[0]?.result as T;
+  });
+}
+
+/** Executa SQL como a pessoa `userId` (sujeito às regras de acesso). */
+export async function query<T = Record<string, unknown>>(
+  client: Client,
+  userId: string,
+  sql: string,
+  params: unknown[] = [],
+): Promise<T[]> {
+  return asUser(client, userId, async () => (await client.query(sql, params)).rows as T[]);
+}
+
+/** Executa SQL como administrador (sem regras de acesso), para preparar cenários. */
+export async function admin<T = Record<string, unknown>>(client: Client, sql: string, params: unknown[] = []): Promise<T[]> {
+  return (await client.query(sql, params)).rows as T[];
+}
+
+/** Primeira linha de um resultado (falha se vier vazio). */
+export function first<T>(rows: T[]): T {
+  const row = rows[0];
+  if (row === undefined) throw new Error('a consulta não trouxe nenhuma linha');
+  return row;
+}
+
+export async function currentVersions(client: Client): Promise<{ terms: string; privacy: string }> {
+  const [row] = await admin<{ terms_version: string; privacy_version: string }>(
+    client,
+    'select terms_version, privacy_version from public.app_config',
+  );
+  if (!row) throw new Error('app_config vazio');
+  return { terms: row.terms_version, privacy: row.privacy_version };
+}
+
+export async function acceptConsent(client: Client, userId: string): Promise<void> {
+  const v = await currentVersions(client);
+  await rpc(client, userId, 'accept_consent', {
+    p_terms_version: v.terms,
+    p_privacy_version: v.privacy,
+    p_age_confirmed: true,
+  });
+}
+
+/** Cria uma pessoa nova (e-mail único), com consentimento e, se pedido, nome. */
+export async function newUser(client: Client, opts: { name?: string; consent?: boolean } = {}): Promise<string> {
+  const id = await createUser(uniqueEmail());
+  if (opts.consent !== false) await acceptConsent(client, id);
+  if (opts.name) {
+    await query(client, id, 'update public.profiles set name = $1 where id = auth.uid()', [opts.name]);
+  }
+  return id;
+}
+
+export async function soloSpace(
+  client: Client,
+  userId: string,
+  startedOn = '2020-02-14',
+  timezone = 'America/Sao_Paulo',
+): Promise<string> {
+  return rpc<string>(client, userId, 'create_space', { p_started_on: startedOn, p_timezone: timezone });
+}
+
+export type InviteResult = { code: string; expires_at: string };
+export type AcceptResult =
+  | { ok: true; couple_id: string; partner_name: string | null }
+  | { ok: false; error: string };
+
+/** Ana cria o espaço e o convite; Bruno aceita. */
+export async function pairedCouple(client: Client) {
+  const a = await newUser(client, { name: 'Ana' });
+  const coupleId = await soloSpace(client, a);
+  const invite = await rpc<InviteResult>(client, a, 'create_invite');
+  const b = await newUser(client, { name: 'Bruno' });
+  const result = await rpc<AcceptResult>(client, b, 'accept_invite', { p_code: invite.code });
+  if (!result.ok) throw new Error(`pareamento falhou: ${JSON.stringify(result)}`);
+  return { a, b, coupleId, code: invite.code };
+}
