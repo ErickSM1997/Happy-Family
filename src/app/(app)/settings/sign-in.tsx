@@ -182,7 +182,7 @@ export default function SignInMethods() {
         <GlassCard padding={space.lg}>
           <ListRow
             title={t('signIn.apple')}
-            value={appleLinked ? t('signIn.appleLinked') : Platform.OS === 'ios' ? null : t('signIn.appleOnlyIos')}
+            subtitle={appleLinked ? t('signIn.appleLinked') : Platform.OS === 'ios' ? null : t('signIn.appleOnlyIos')}
           />
           {Platform.OS === 'ios' && !appleLinked ? (
             <Button variant="secondary" label={t('signIn.appleLink')} onPress={apple} loading={busy} />

@@ -27,6 +27,7 @@ export default function InviteScreen() {
   const [error, setError] = useState<string | null>(null);
   const [showQr, setShowQr] = useState(false);
   const [creating, setCreating] = useState(false);
+  const [fresh, setFresh] = useState(false);
   const requested = useRef(false);
 
   const partner = data?.partner ?? null;
@@ -39,6 +40,7 @@ export default function InviteScreen() {
     setCreating(false);
     if (result.ok) {
       setInvite(result.value);
+      await refresh();
       return;
     }
     if (result.error === 'couple_full') {
@@ -48,13 +50,19 @@ export default function InviteScreen() {
     setError(t(`errors:invite.${result.error}`));
   };
 
-  // Sem convite válido ainda: cria um.
+  // Antes de decidir, busca o estado atual: abrir esta tela de novo não pode trocar
+  // o código que já foi enviado ao par.
   useEffect(() => {
-    if (!data || partner || current || requested.current) return;
+    refresh().finally(() => setFresh(true));
+  }, [refresh]);
+
+  // Sem convite válido (conferido no servidor): cria um.
+  useEffect(() => {
+    if (!fresh || !data || partner || current || requested.current) return;
     requested.current = true;
     generate();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, partner, current]);
+  }, [fresh, data, partner, current]);
 
   // O par entrou: celebração.
   useEffect(() => {
@@ -98,7 +106,7 @@ export default function InviteScreen() {
       footer={
         <>
           <Button label={t('onboarding:invite.share')} icon={Share2} onPress={share} disabled={!current} testID="invite-share" />
-          <Button variant="ghost" label={t('onboarding:invite.later')} onPress={() => router.replace('/home')} testID="invite-later" />
+          <Button variant="ghost" label={t('onboarding:invite.later')} onPress={() => router.dismissTo('/home')} testID="invite-later" />
         </>
       }
     >

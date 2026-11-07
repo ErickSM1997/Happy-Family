@@ -38,7 +38,7 @@ export function Button({
 
   const looks = {
     primary: { bg: colors.accent, pressed: colors.accentPressed, fg: colors.onAccent, border: 'transparent' },
-    secondary: { bg: colors.glass, pressed: colors.skeleton, fg: colors.text, border: colors.glassBorder },
+    secondary: { bg: colors.glass, pressed: colors.skeleton, fg: colors.text, border: colors.surfaceBorder },
     ghost: { bg: 'transparent', pressed: colors.skeleton, fg: colors.accentInk, border: 'transparent' },
     danger: { bg: 'transparent', pressed: colors.skeleton, fg: colors.danger, border: colors.danger },
   };

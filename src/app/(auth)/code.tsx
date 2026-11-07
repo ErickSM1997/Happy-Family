@@ -23,6 +23,7 @@ export default function CodeScreen() {
   const [error, setError] = useState<string | null>(null);
   const [failures, setFailures] = useState(0);
   const [verifying, setVerifying] = useState(false);
+  const [offline, setOffline] = useState(false);
   const [resending, setResending] = useState(false);
   const [now, setNow] = useState(() => Date.now());
 
@@ -48,7 +49,9 @@ export default function CodeScreen() {
     haptics.warning();
     if (result.error === 'invalid_code') setFailures((f) => f + 1);
     setError(t(`errors:auth.${result.error}`));
-    setCode('');
+    setOffline(result.error === 'offline');
+    // Sem conexão, o código digitado continua certo: fica para o "Tentar de novo".
+    if (result.error !== 'offline') setCode('');
   };
 
   const resend = async () => {
@@ -99,6 +102,9 @@ export default function CodeScreen() {
           <Text tone="danger" accessibilityLiveRegion="polite" testID="code-error">
             {error}
           </Text>
+        ) : null}
+        {offline && code.length === 6 ? (
+          <Button label={t('common:actions.retry')} onPress={() => verify(code)} loading={verifying} />
         ) : null}
         <View style={{ gap: space.sm }}>
           <Button

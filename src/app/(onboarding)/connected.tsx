@@ -33,7 +33,7 @@ export default function ConnectedScreen() {
         centered
         partnerLight={lit}
         mySlot={data?.couple?.mySlot ?? 1}
-        footer={<Button label={t('onboarding:connected.cta')} onPress={() => router.replace('/home')} testID="connected-cta" />}
+        footer={<Button label={t('onboarding:connected.cta')} onPress={() => router.dismissTo('/home')} testID="connected-cta" />}
       >
         <View style={{ alignItems: 'center', gap: space.xl }} testID="connected">
           <IllustrationCelebrate size={220} />
