@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'fase-*']
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint (inclui a regra contra texto fixo nas telas)
+        run: npm run lint
+
+      - name: Testes do app
+        run: npm test
+
+      - name: Réplica local do Supabase
+        run: npm run stack:start
+
+      - name: Testes do banco (privacidade, pareamento, convites)
+        run: npm run test:db
+
+      - name: Código por e-mail de ponta a ponta
+        run: npm run stack:smoke

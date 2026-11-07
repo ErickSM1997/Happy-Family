@@ -1,13 +1,13 @@
 # Plano — [NOME DO APP], app para casais
 
-*7 de novembro de 2026 · versão 1.1 · diferenciais escolhidos: Modo à distância e Retrospectiva do mês · Fase 1 em andamento*
+*7 de novembro de 2026 · versão 1.2 · diferenciais escolhidos: Modo à distância e Retrospectiva do mês · Fase 1 concluída (detalhes em `docs/fases/fase-1.md`)*
 
 ## Resumo
 
 - **O que é:** um app de organização com afeto para casais (agenda, tarefas, listas, desejos, dinheiro e rituais diários). Fiel ao Krivo em escopo, regras e fluxos; original em nome, visual e textos.
 - **Como:** Expo SDK 58 (React Native 0.88), TypeScript e Expo Router no app; Supabase (Postgres, Auth, Storage, Realtime e Edge Functions) no servidor; PowerSync para funcionar offline e sincronizar em segundos; RevenueCat para a assinatura do casal.
 - **Ordem:** 7 fases, cada uma entregue funcionando, com testes automatizados e instruções para rodar com dois usuários.
-- **O que preciso de você agora:** escolher o diferencial (seção 7) e onde o código fica guardado.
+- **O que preciso de você agora:** criar o projeto no Supabase e a conta na Brevo (passo a passo em `docs/fases/fase-1.md`) para testar em dois celulares; depois, seguir para a Fase 2.
 
 ## 1. Arquitetura
 
