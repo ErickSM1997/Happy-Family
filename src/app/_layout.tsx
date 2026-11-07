@@ -15,6 +15,7 @@ import { PendingInviteProvider, usePendingInvite } from '@/features/onboarding/p
 import { appFonts, ThemeProvider, ToastProvider, useTheme } from '@/design';
 import { availableLanguages, i18next, initI18n, setLanguage } from '@/lib/i18n';
 import { createQueryClient, wireQueryToDevice } from '@/lib/network';
+import { PowerSyncGate } from '@/lib/powersync/PowerSyncGate';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 wireQueryToDevice();
@@ -61,20 +62,22 @@ function RootNavigator() {
       }}
     >
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="c/[code]" />
-        <Stack.Screen name="dev-gallery" />
-        <Stack.Protected guard={!signedIn}>
-          <Stack.Screen name="(auth)" />
-        </Stack.Protected>
-        <Stack.Protected guard={signedIn}>
-          <Stack.Screen name="(onboarding)" />
-        </Stack.Protected>
-        <Stack.Protected guard={onboarded}>
-          <Stack.Screen name="(app)" />
-        </Stack.Protected>
-      </Stack>
+      <PowerSyncGate userId={session?.user.id ?? null} active={onboarded}>
+        <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="c/[code]" />
+          <Stack.Screen name="dev-gallery" />
+          <Stack.Protected guard={!signedIn}>
+            <Stack.Screen name="(auth)" />
+          </Stack.Protected>
+          <Stack.Protected guard={signedIn}>
+            <Stack.Screen name="(onboarding)" />
+          </Stack.Protected>
+          <Stack.Protected guard={onboarded}>
+            <Stack.Screen name="(app)" />
+          </Stack.Protected>
+        </Stack>
+      </PowerSyncGate>
     </NavigationThemeProvider>
   );
 }

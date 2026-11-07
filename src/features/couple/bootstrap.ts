@@ -1,5 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
+import { kv } from '@/lib/kv';
+import { isNetworkError } from '@/lib/network-errors';
 import { supabase } from '@/lib/supabase';
 
 export type Pronoun = 'she' | 'he' | 'they' | 'none';
@@ -111,13 +113,37 @@ export async function fetchBootstrap(): Promise<Bootstrap> {
   return parseBootstrap(data as RawBootstrap);
 }
 
+export const bootstrapCacheKey = (userId: string) => `bootstrap:${userId}`;
+
+/**
+ * Busca o bootstrap e guarda uma cópia no aparelho. Sem internet, usa a cópia: o app abre offline
+ * (o resto dos dados já está no banco local do PowerSync). Recusa do servidor nunca usa a cópia.
+ */
+export async function fetchBootstrapCached(userId: string): Promise<Bootstrap> {
+  try {
+    const fresh = await fetchBootstrap();
+    await kv.set(bootstrapCacheKey(userId), JSON.stringify(fresh));
+    return fresh;
+  } catch (error) {
+    if (isNetworkError(error)) {
+      const cached = await kv.get(bootstrapCacheKey(userId));
+      if (cached) return JSON.parse(cached) as Bootstrap;
+    }
+    throw error;
+  }
+}
+
+export function forgetBootstrapCache(userId: string): Promise<void> {
+  return kv.remove(bootstrapCacheKey(userId));
+}
+
 /** Chave por pessoa: trocar de conta nunca mostra o cache da conta anterior. */
 export const bootstrapKey = (userId: string | null | undefined) => ['bootstrap', userId ?? 'anon'] as const;
 
 export function useBootstrap(userId: string | null | undefined) {
   return useQuery({
     queryKey: bootstrapKey(userId),
-    queryFn: fetchBootstrap,
+    queryFn: () => fetchBootstrapCached(userId as string),
     enabled: Boolean(userId),
     staleTime: 30_000,
   });

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 export default function globalSetup() {
   const root = join(__dirname, '..', '..');
   execSync('npm run -s stack:start', { cwd: root, stdio: 'inherit' });
+  execSync('npm run -s web:assets', { cwd: root, stdio: 'inherit' });
   if (!process.env.E2E_SKIP_BUILD) {
     execSync('npx expo export -p web --output-dir dist', {
       cwd: root,

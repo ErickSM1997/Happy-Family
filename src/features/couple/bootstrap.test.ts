@@ -1,6 +1,23 @@
-import { parseBootstrap } from './bootstrap';
+import { supabase } from '@/lib/supabase';
+import { kv } from '@/lib/kv';
 
-jest.mock('@/lib/supabase', () => ({ supabase: {} }));
+import { fetchBootstrapCached, parseBootstrap } from './bootstrap';
+
+jest.mock('@/lib/supabase', () => ({ supabase: { rpc: jest.fn() } }));
+jest.mock('@/lib/kv', () => {
+  const store = new Map<string, string>();
+  return {
+    kv: {
+      get: jest.fn(async (k: string) => store.get(k) ?? null),
+      set: jest.fn(async (k: string, v: string) => void store.set(k, v)),
+      remove: jest.fn(async (k: string) => void store.delete(k)),
+      _store: store,
+    },
+  };
+});
+
+const rpc = supabase.rpc as unknown as jest.Mock;
+const store = (kv as unknown as { _store: Map<string, string> })._store;
 
 const raw = {
   user_id: 'u1',
@@ -51,4 +68,29 @@ test('parseBootstrap usa 08:00–23:00 e modo desligado quando o servidor ainda 
   const boot = parseBootstrap({ ...raw, profile, couple, partner: null });
   expect(boot.profile).toEqual(expect.objectContaining({ awakeFrom: '08:00', awakeUntil: '23:00' }));
   expect(boot.couple?.distanceMode).toBe(false);
+});
+
+test('bootstrap em cache abre o app offline', async () => {
+  store.clear();
+  rpc.mockResolvedValueOnce({ data: raw, error: null });
+  const online = await fetchBootstrapCached('u1');
+  expect(online.couple?.id).toBe('c1');
+  expect(store.has('bootstrap:u1')).toBe(true);
+
+  rpc.mockResolvedValueOnce({ data: null, error: { message: 'TypeError: Network request failed' } });
+  const offline = await fetchBootstrapCached('u1');
+  expect(offline).toEqual(online);
+});
+
+test('sem internet e sem cache, o erro aparece', async () => {
+  store.clear();
+  rpc.mockResolvedValueOnce({ data: null, error: { message: 'TypeError: Network request failed' } });
+  await expect(fetchBootstrapCached('u1')).rejects.toEqual(expect.objectContaining({ message: 'TypeError: Network request failed' }));
+});
+
+test('recusa do servidor não usa o cache', async () => {
+  store.clear();
+  store.set('bootstrap:u1', JSON.stringify(parseBootstrap(raw)));
+  rpc.mockResolvedValueOnce({ data: null, error: { message: 'not_authenticated', code: 'P0001' } });
+  await expect(fetchBootstrapCached('u1')).rejects.toEqual(expect.objectContaining({ message: 'not_authenticated' }));
 });
