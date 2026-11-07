@@ -34,6 +34,7 @@ test('bootstrap returns partner null when solo and partner data when paired', as
     timezone: 'America/Sao_Paulo',
     my_slot: 1,
     premium: false,
+    distance_mode: false,
   });
   expect(solo.partner).toBeNull();
   expect(solo.invite?.code).toBe(invite.code);
