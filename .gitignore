@@ -49,3 +49,6 @@ coverage/
 e2e/.results/
 e2e/screenshots/
 .env
+
+# PowerSync na web: cópia dos workers (npm run web:assets)
+public/@powersync/

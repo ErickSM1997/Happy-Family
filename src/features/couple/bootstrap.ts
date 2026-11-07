@@ -13,7 +13,12 @@ export type Profile = {
   birthday: string | null;
   locale: string;
   timezone: string;
+  /** Horário em que costuma estar acordado (HH:MM), usado no Modo à distância. */
+  awakeFrom: string;
+  awakeUntil: string;
 };
+
+export const DEFAULT_AWAKE = { from: '08:00', until: '23:00' } as const;
 
 export type Partner = Omit<Profile, 'locale'> & { slot: Slot };
 
@@ -23,6 +28,8 @@ export type Couple = {
   timezone: string;
   mySlot: Slot;
   premium: boolean;
+  /** Modo à distância ligado para o casal. */
+  distanceMode: boolean;
 };
 
 /** Tudo o que o app precisa para decidir a tela e mostrar o casal (get_bootstrap no servidor). */
@@ -44,13 +51,22 @@ type RawProfile = {
   locale?: string;
   timezone: string;
   slot?: Slot;
+  awake_from?: string;
+  awake_until?: string;
 };
 
 type RawBootstrap = {
   user_id: string;
   profile: RawProfile;
   consent: { needed: boolean; terms_version: string; privacy_version: string };
-  couple: { id: string; started_on: string; timezone: string; my_slot: Slot; premium: boolean } | null;
+  couple: {
+    id: string;
+    started_on: string;
+    timezone: string;
+    my_slot: Slot;
+    premium: boolean;
+    distance_mode?: boolean;
+  } | null;
   partner: RawProfile | null;
   invite: { code: string; expires_at: string } | null;
 };
@@ -63,6 +79,8 @@ export function parseBootstrap(raw: RawBootstrap): Bootstrap {
     pronoun: p.pronoun,
     birthday: p.birthday,
     timezone: p.timezone,
+    awakeFrom: p.awake_from ?? DEFAULT_AWAKE.from,
+    awakeUntil: p.awake_until ?? DEFAULT_AWAKE.until,
   });
   return {
     userId: raw.user_id,
@@ -79,6 +97,7 @@ export function parseBootstrap(raw: RawBootstrap): Bootstrap {
           timezone: raw.couple.timezone,
           mySlot: raw.couple.my_slot,
           premium: raw.couple.premium,
+          distanceMode: raw.couple.distance_mode ?? false,
         }
       : null,
     partner: raw.partner ? { ...person(raw.partner), slot: raw.partner.slot ?? (raw.couple?.my_slot === 1 ? 2 : 1) } : null,

@@ -4,10 +4,10 @@ import { resolveOnboardingRoute, shouldForgetPendingInvite } from './resolve-rou
 
 const base: Bootstrap = {
   userId: 'u1',
-  profile: { id: 'u1', name: 'Ana', photoPath: null, pronoun: null, birthday: null, locale: 'pt-BR', timezone: 'America/Sao_Paulo' },
+  profile: { id: 'u1', name: 'Ana', photoPath: null, pronoun: null, birthday: null, locale: 'pt-BR', timezone: 'America/Sao_Paulo', awakeFrom: '08:00', awakeUntil: '23:00' },
   consent: { needed: false, termsVersion: '2026-11-07', privacyVersion: '2026-11-07' },
-  couple: { id: 'c1', startedOn: '2021-03-14', timezone: 'America/Sao_Paulo', mySlot: 1, premium: false },
-  partner: { id: 'u2', name: 'Bruno', photoPath: null, pronoun: null, birthday: null, timezone: 'America/Sao_Paulo', slot: 2 },
+  couple: { id: 'c1', startedOn: '2021-03-14', timezone: 'America/Sao_Paulo', mySlot: 1, premium: false, distanceMode: false },
+  partner: { id: 'u2', name: 'Bruno', photoPath: null, pronoun: null, birthday: null, timezone: 'America/Sao_Paulo', slot: 2, awakeFrom: '08:00', awakeUntil: '23:00' },
   invite: null,
 };
 

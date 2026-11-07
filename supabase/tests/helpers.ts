@@ -104,3 +104,28 @@ export async function pairedCouple(client: Client) {
   if (!result.ok) throw new Error(`pareamento falhou: ${JSON.stringify(result)}`);
   return { a, b, coupleId, code: invite.code };
 }
+
+/** Insere uma linha como a pessoa `userId` (sujeito às regras de acesso) e devolve a linha gravada. */
+export async function insertRow<T = Record<string, unknown>>(
+  client: Client,
+  userId: string,
+  table: string,
+  row: Record<string, unknown>,
+): Promise<T> {
+  const cols = Object.keys(row);
+  const values = cols.map((_, i) => `$${i + 1}`).join(', ');
+  const rows = await query<T>(
+    client,
+    userId,
+    `insert into public.${table} (${cols.join(', ')}) values (${values}) returning *`,
+    cols.map((c) => row[c]),
+  );
+  return first(rows);
+}
+
+/** Pessoa sozinha no próprio espaço (para testar que outro casal não vê nada). */
+export async function outsider(client: Client): Promise<{ c: string; coupleId: string }> {
+  const c = await newUser(client, { name: 'Carla' });
+  const coupleId = await soloSpace(client, c);
+  return { c, coupleId };
+}
