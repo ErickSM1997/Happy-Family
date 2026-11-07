@@ -1,11 +1,12 @@
 import { useFonts } from 'expo-font';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider as NavigationThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { appFonts, ThemeProvider, ToastProvider, useTheme } from '@/design';
+import { initI18n } from '@/lib/i18n';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
@@ -26,7 +27,12 @@ function Navigation() {
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts(appFonts);
-  const ready = fontsLoaded || Boolean(fontError);
+  const [i18nReady, setI18nReady] = useState(false);
+  const ready = (fontsLoaded || Boolean(fontError)) && i18nReady;
+
+  useEffect(() => {
+    initI18n().finally(() => setI18nReady(true));
+  }, []);
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync().catch(() => undefined);

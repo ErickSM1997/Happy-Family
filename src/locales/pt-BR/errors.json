@@ -1,0 +1,43 @@
+{
+  "generic": {
+    "title": "Algo não saiu como esperado",
+    "body": "Tente de novo em instantes. Se continuar, fale com a gente pelo suporte."
+  },
+  "offline": {
+    "title": "Sem conexão agora",
+    "body": "Confira a internet e tente de novo. O que você já fez continua salvo."
+  },
+  "email": {
+    "invalid": "Confira o e-mail: parece que falta alguma coisa, como o @ ou o final (.com)."
+  },
+  "auth": {
+    "invalid_code": "Esse código não confere. Confira os números e tente de novo.",
+    "expired_code": "Esse código venceu. Peça um novo, é rapidinho.",
+    "rate_limited": "Muitas tentativas seguidas. Espere um minutinho e tente de novo.",
+    "offline": "Sem internet agora. Confira a conexão e tente de novo.",
+    "cancelled": "Tudo bem, nada foi alterado.",
+    "unknown": "Não deu para entrar agora. Tente de novo em instantes."
+  },
+  "invite": {
+    "invite_not_found": "Não achamos esse código. Confira com seu par se está igualzinho.",
+    "invite_expired": "Esse convite venceu. Peça um código novo ao seu par.",
+    "invite_used": "Esse convite já foi usado. Peça um código novo ao seu par.",
+    "invite_revoked": "Esse código foi trocado por um mais novo. Peça o código mais recente ao seu par.",
+    "own_invite": "Esse é o seu próprio convite. Mande para o seu par!",
+    "already_paired": "Você já está conectado com alguém.",
+    "couple_full": "Esse espaço já tem duas pessoas.",
+    "too_many_attempts": "Foram muitas tentativas em pouco tempo. Espere um pouco e tente de novo.",
+    "consent_required": "Falta aceitar os termos para continuar.",
+    "no_space": "Crie seu espaço antes de convidar.",
+    "offline": "Sem internet agora. O código continua valendo: tente de novo quando a conexão voltar.",
+    "unknown": "Não deu para usar o código agora. Tente de novo em instantes."
+  },
+  "space": {
+    "invalid_date": "Escolha uma data até hoje.",
+    "unknown": "Não deu para criar o espaço agora. Tente de novo."
+  },
+  "profile": {
+    "save": "Não deu para salvar agora. Tente de novo.",
+    "photo": "Não deu para enviar a foto. Tente de novo ou escolha outra."
+  }
+}

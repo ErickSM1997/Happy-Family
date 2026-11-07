@@ -1,0 +1,58 @@
+{
+  "more": {
+    "title": "Mais",
+    "profile": "Perfil e ajustes",
+    "profileHint": "Nome, foto, como você entra e idioma"
+  },
+  "title": "Perfil e ajustes",
+  "edit": "Editar perfil",
+  "editTitle": "Editar perfil",
+  "saved": "Perfil salvo.",
+  "couple": {
+    "title": "Vocês dois",
+    "connectedWith": "Conectado com {{name}}",
+    "since": "Juntos desde {{date}}",
+    "solo": "Ainda sem par conectado",
+    "soloHint": "Quem você convidar vê tudo o que você criar até agora.",
+    "invite": "Convidar meu par",
+    "newInvite": "Novo código de convite",
+    "enterCode": "Entrar com um código",
+    "startDate": "Data de início",
+    "startDateTitle": "Desde quando vocês estão juntos?",
+    "startDateSaved": "Data de início atualizada."
+  },
+  "account": {
+    "title": "Conta",
+    "signIn": "Como você entra",
+    "language": "Idioma do app",
+    "signOut": "Sair",
+    "signOutTitle": "Sair desta conta?",
+    "signOutBody": "Seus dados continuam guardados. É só entrar de novo com o seu e-mail.",
+    "signOutConfirm": "Sair"
+  },
+  "signIn": {
+    "title": "Como você entra",
+    "body": "Você entra com um código enviado para o seu e-mail.",
+    "email": "E-mail",
+    "changeEmail": "Trocar e-mail",
+    "changeTitle": "Trocar e-mail",
+    "changeBody": "Vamos mandar um código para o e-mail novo e outro para o atual, para ter certeza de que é você.",
+    "newEmail": "E-mail novo",
+    "sendCodes": "Enviar códigos",
+    "codeNew": "Código enviado para {{email}}",
+    "codeCurrent": "Código enviado para {{email}}",
+    "confirm": "Confirmar troca",
+    "changed": "Pronto! Agora você entra com {{email}}.",
+    "pendingCurrent": "Falta o código do e-mail atual.",
+    "apple": "Apple",
+    "appleLinked": "Vinculada",
+    "appleLink": "Vincular conta Apple",
+    "appleLinkedToast": "Conta Apple vinculada.",
+    "appleOnlyIos": "Disponível no iPhone."
+  },
+  "language": {
+    "title": "Idioma do app",
+    "body": "Outros idiomas aparecem aqui assim que estiverem prontos.",
+    "changed": "Idioma atualizado."
+  }
+}

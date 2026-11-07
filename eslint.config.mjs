@@ -27,6 +27,10 @@ export default defineConfig([
     ignores: ['dist/*', '.expo/*', '.stack/*', 'web/*', 'coverage/*', 'e2e/.results/*', 'e2e/screenshots/*'],
   },
   {
+    // i18next documenta o uso pelo export padrão (i18next.t, i18next.changeLanguage).
+    rules: { 'import/no-named-as-default-member': 'off' },
+  },
+  {
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['src/**/*.test.{ts,tsx}', 'src/**/__tests__/**', 'src/app/dev-gallery.tsx'],
     plugins: { i18next },

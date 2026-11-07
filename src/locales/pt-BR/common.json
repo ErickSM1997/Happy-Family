@@ -1,0 +1,42 @@
+{
+  "appName": "[NOME DO APP]",
+  "actions": {
+    "continue": "Continuar",
+    "back": "Voltar",
+    "close": "Fechar",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "done": "Pronto",
+    "retry": "Tentar de novo",
+    "undo": "Desfazer",
+    "copy": "Copiar",
+    "share": "Compartilhar",
+    "edit": "Editar",
+    "remove": "Remover"
+  },
+  "offline": "Sem internet. Tudo fica salvo e sincroniza quando a conexão voltar.",
+  "loading": "Carregando",
+  "partnerFallback": "seu par",
+  "you": "Você",
+  "daysTogether_one": "{{count, number}} dia juntos",
+  "daysTogether_other": "{{count, number}} dias juntos",
+  "daysLabel_one": "dia juntos",
+  "daysLabel_other": "dias juntos",
+  "pronouns": {
+    "she": "Ela/dela",
+    "he": "Ele/dele",
+    "they": "Elu/delu",
+    "none": "Prefiro não dizer"
+  },
+  "languages": {
+    "pt-BR": "Português (Brasil)",
+    "es": "Español",
+    "en": "English"
+  },
+  "tabs": {
+    "home": "Início",
+    "more": "Mais",
+    "label": "Navegação principal"
+  },
+  "quickCreate": "Criar"
+}

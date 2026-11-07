@@ -1,0 +1,113 @@
+{
+  "welcome": {
+    "slide1": {
+      "title": "Um cantinho só de vocês",
+      "body": "Agenda, tarefas, listas e planos num lugar privado, que só vocês dois veem."
+    },
+    "slide2": {
+      "title": "Organizar a dois, sem cobrança",
+      "body": "Quem faz o quê, o que tem para hoje e o que falta comprar. Tudo aparece no celular do outro na hora."
+    },
+    "slide3": {
+      "title": "Um pouquinho de vocês todo dia",
+      "body": "Pequenos rituais para continuar se conhecendo, mesmo nos dias corridos."
+    },
+    "slide4": {
+      "title": "Privado de verdade",
+      "body": "Sem anúncios e sem rastreamento. Seus dados são de vocês, e dá para baixar ou apagar quando quiser."
+    },
+    "start": "Começar",
+    "haveCode": "Tenho um código de convite",
+    "progress": "{{current}} de {{total}}"
+  },
+  "email": {
+    "title": "Qual é o seu e-mail?",
+    "body": "Vamos mandar um código de 6 dígitos para você entrar. Sem senha para lembrar.",
+    "label": "E-mail",
+    "placeholder": "voce@exemplo.com",
+    "submit": "Enviar código",
+    "or": "ou",
+    "apple": "Entrar com Apple"
+  },
+  "code": {
+    "title": "Confira seu e-mail",
+    "body": "Mandamos um código de 6 dígitos para {{email}}. Ele vale por 10 minutos.",
+    "label": "Código de 6 dígitos",
+    "resend": "Reenviar código",
+    "resendIn": "Reenviar em {{seconds}} s",
+    "resent": "Mandamos um código novo.",
+    "changeEmail": "Usar outro e-mail",
+    "tooManyTries": "Foram muitas tentativas com este código. Peça um novo para continuar.",
+    "verifying": "Conferindo o código"
+  },
+  "consent": {
+    "title": "Antes de começar",
+    "body": "Leia como cuidamos de vocês e dos seus dados. É rapidinho.",
+    "terms": "Li e aceito os Termos de uso",
+    "privacy": "Li e aceito a Política de privacidade",
+    "age": "Tenho 18 anos ou mais",
+    "readTerms": "Abrir os Termos de uso",
+    "readPrivacy": "Abrir a Política de privacidade",
+    "submit": "Aceitar e continuar"
+  },
+  "profile": {
+    "title": "Como seu par te chama?",
+    "body": "Só o nome é obrigatório. O resto ajuda seu par a te conhecer ainda melhor.",
+    "nameLabel": "Seu nome",
+    "namePlaceholder": "Ex.: Ana",
+    "nameRequired": "Escreva seu nome para continuar.",
+    "addPhoto": "Adicionar foto",
+    "changePhoto": "Trocar foto",
+    "removePhoto": "Remover foto",
+    "photoPermission": "Para escolher uma foto, permita o acesso às suas fotos nos ajustes do celular.",
+    "pronounLabel": "Pronome (opcional)",
+    "birthdayLabel": "Aniversário (opcional)",
+    "birthdayDay": "Dia",
+    "birthdayMonth": "Mês",
+    "birthdayYear": "Ano",
+    "birthdayInvalid": "Essa data não existe. Confira o dia e o mês.",
+    "submit": "Continuar"
+  },
+  "space": {
+    "title": "Desde quando vocês estão juntos?",
+    "body": "É a data que conta os dias de vocês. Dá para mudar depois.",
+    "chooseYear": "Em que ano começou?",
+    "chooseMonth": "E o mês?",
+    "chooseDay": "E o dia?",
+    "year": "Ano",
+    "month": "Mês",
+    "day": "Dia",
+    "decade": "Anos {{start}}",
+    "selected": "Juntos desde {{date}}",
+    "submit": "Criar nosso espaço"
+  },
+  "invite": {
+    "title": "Agora, chame seu par",
+    "body": "Mande o código ou o link. Quando seu par entrar, o que um cria aparece no celular do outro.",
+    "codeLabel": "Código de convite",
+    "expires": "Vale até {{date}}",
+    "share": "Compartilhar convite",
+    "copy": "Copiar código",
+    "copied": "Código copiado.",
+    "qrLabel": "QR code do convite. Seu par pode apontar a câmera para entrar.",
+    "showQr": "Mostrar QR code",
+    "hideQr": "Esconder QR code",
+    "later": "Convidar depois",
+    "waiting": "Assim que seu par entrar, esta tela muda sozinha.",
+    "newCode": "Gerar outro código",
+    "shareMessage": "Vem comigo no {{appName}}? É o nosso cantinho para organizar a vida a dois. Baixe o app e use o código {{code}}, ou toque no link: {{link}}"
+  },
+  "join": {
+    "title": "Entrar com código",
+    "body": "Digite o código que seu par mandou. Pode ser com letras minúsculas ou espaços.",
+    "label": "Código de convite",
+    "placeholder": "ABC 234",
+    "submit": "Entrar no espaço",
+    "fromLink": "Recebemos o código {{code}} pelo link."
+  },
+  "connected": {
+    "title": "Vocês estão conectados!",
+    "body": "Agora você e {{name}} dividem o mesmo espaço. O que um cria aparece para o outro em segundos.",
+    "cta": "Vamos lá"
+  }
+}

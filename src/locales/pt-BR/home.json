@@ -1,0 +1,18 @@
+{
+  "greeting": "Oi, {{name}}",
+  "since": "Juntos desde {{date}}",
+  "firstDay": "Hoje é o primeiro dia de vocês!",
+  "notStarted": "A contagem começa em {{date}}.",
+  "solo": {
+    "title": "Seu espaço está pronto",
+    "body": "Chame seu par para dividir tudo isso. Enquanto isso, pode usar sozinho: nada se perde quando seu par entrar.",
+    "cta": "Convidar meu par"
+  },
+  "couple": {
+    "a11y": "{{me}} e {{partner}}, {{days}}"
+  },
+  "loadError": {
+    "title": "Não conseguimos abrir o início",
+    "body": "Pode ter sido a conexão. Seus dados continuam salvos."
+  }
+}
