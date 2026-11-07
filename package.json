@@ -77,6 +77,8 @@
     "test:db": "jest --selectProjects db --runInBand",
     "stack:start": "node scripts/stack/start.mjs",
     "stack:stop": "node scripts/stack/stop.mjs",
+    "stack:reset": "node scripts/stack/start.mjs --reset",
+    "stack:smoke": "node scripts/stack/smoke.mjs",
     "e2e": "playwright test -c e2e/playwright.config.ts",
     "check": "npm run typecheck && npm run lint && npm test && npm run test:db"
   },
