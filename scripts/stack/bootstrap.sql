@@ -46,3 +46,19 @@ create table if not exists supabase_migrations.schema_migrations (
   name text,
   applied_at timestamptz not null default now()
 );
+
+-- PowerSync: papel que lê o Postgres por replicação (a migração da Fase 2 cria o papel no Supabase
+-- sem senha; aqui a senha é fixa e só vale na réplica local) e dono do banco de armazenamento.
+do $$
+begin
+  if not exists (select from pg_roles where rolname = 'powersync_role') then
+    create role powersync_role with login replication bypassrls password 'powersync-local';
+  else
+    alter role powersync_role with login replication bypassrls password 'powersync-local';
+  end if;
+  if not exists (select from pg_roles where rolname = 'powersync_storage_user') then
+    create role powersync_storage_user with login password 'powersync-storage-local';
+  else
+    alter role powersync_storage_user with login password 'powersync-storage-local';
+  end if;
+end $$;

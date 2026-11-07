@@ -1,4 +1,4 @@
-// Sobe a réplica local do Supabase: Postgres, Auth, PostgREST, caixa de e-mail e gateway.
+// Sobe a réplica local do Supabase: Postgres, Auth, PostgREST, caixa de e-mail, gateway e PowerSync.
 // Uso: npm run stack:start            (idempotente: só sobe o que estiver parado)
 //      npm run stack:start -- --reset (apaga o banco e os e-mails e começa do zero)
 import { execFileSync, spawn } from 'node:child_process';
@@ -10,11 +10,13 @@ import pg from 'pg';
 import { ensureBinaries } from './download.mjs';
 import { DB_PASSWORDS, localKeys } from './keys.mjs';
 import { paths, ports } from './paths.mjs';
+import { ensurePowerSync, powersyncCommand, STORAGE_DB, writePowerSyncConfig } from './powersync.mjs';
 
 const reset = process.argv.includes('--reset');
 const keys = localKeys();
 const gatewayUrl = `http://127.0.0.1:${ports.gateway}`;
 const mailUrl = `http://127.0.0.1:${ports.mailHttp}`;
+const powersyncUrl = `http://127.0.0.1:${ports.powersync}`;
 const dbUrl = `postgresql://postgres@127.0.0.1:${ports.db}/postgres`;
 const log = (msg) => console.log(`› ${msg}`);
 
@@ -83,6 +85,17 @@ async function withDb(fn) {
 
 async function startPostgres() {
   if (reset) {
+    // O PowerSync guarda o ponto da replicação no banco que vai ser apagado: sobe de novo do zero.
+    const pids = existsSync(paths.pidsFile) ? JSON.parse(readFileSync(paths.pidsFile, 'utf8')) : {};
+    if (pids.powersync) {
+      try {
+        process.kill(pids.powersync, 'SIGTERM');
+      } catch {
+        // já estava parado
+      }
+      delete pids.powersync;
+      writeFileSync(paths.pidsFile, JSON.stringify(pids, null, 2));
+    }
     stopPostgres();
     rmSync(paths.pgData, { recursive: true, force: true });
     rmSync(paths.mailStore, { force: true });
@@ -201,6 +214,7 @@ async function applyMigrations(client) {
 async function main() {
   mkdirSync(paths.logs, { recursive: true });
   ensureBinaries({ log });
+  ensurePowerSync({ log });
 
   const fresh = await startPostgres();
   log(`Postgres em 127.0.0.1:${ports.db}`);
@@ -219,6 +233,8 @@ async function main() {
       await c.query(readFileSync(paths.seed, 'utf8'));
       log('dados de exemplo aplicados (supabase/seed.sql)');
     }
+    const storage = await c.query('select 1 from pg_database where datname = $1', [STORAGE_DB]);
+    if (storage.rows.length === 0) await c.query(`create database ${STORAGE_DB} owner powersync_storage_user`);
   });
 
   const pids = existsSync(paths.pidsFile) ? JSON.parse(readFileSync(paths.pidsFile, 'utf8')) : {};
@@ -242,6 +258,12 @@ async function main() {
     pids.gateway = spawnDetached('gateway', process.execPath, [join(paths.root, 'scripts', 'stack', 'gateway.mjs')]);
     await waitFor('gateway', `${gatewayUrl}/health`);
   }
+  writePowerSyncConfig();
+  if (!(await isUp(`${powersyncUrl}/probes/liveness`))) {
+    const ps = powersyncCommand();
+    pids.powersync = spawnDetached('powersync', ps.command, ps.args, { cwd: ps.cwd });
+    await waitFor('powersync', `${powersyncUrl}/probes/liveness`, 90000);
+  }
   writeFileSync(paths.pidsFile, JSON.stringify(pids, null, 2));
 
   const env = {
@@ -251,6 +273,7 @@ async function main() {
     jwtSecret: keys.jwtSecret,
     dbUrl,
     mailUrl,
+    powersyncUrl,
   };
   writeFileSync(paths.envFile, JSON.stringify(env, null, 2));
 
@@ -262,14 +285,19 @@ async function main() {
         `EXPO_PUBLIC_SUPABASE_URL=${gatewayUrl}`,
         `EXPO_PUBLIC_SUPABASE_ANON_KEY=${keys.anonKey}`,
         'EXPO_PUBLIC_INVITE_BASE_URL=http://localhost:8081',
+        `EXPO_PUBLIC_POWERSYNC_URL=${powersyncUrl}`,
         '',
       ].join('\n'),
     );
     log('.env.local criado com os endereços locais');
+  } else if (!readFileSync(appEnv, 'utf8').includes('EXPO_PUBLIC_POWERSYNC_URL=')) {
+    writeFileSync(appEnv, `${readFileSync(appEnv, 'utf8').trimEnd()}\nEXPO_PUBLIC_POWERSYNC_URL=${powersyncUrl}\n`);
+    log('.env.local: endereço do PowerSync local adicionado');
   }
 
   log(`API (gateway) em ${gatewayUrl}`);
   log(`caixa de e-mail em ${mailUrl}/messages`);
+  log(`PowerSync em ${powersyncUrl}`);
   log('réplica pronta.');
 }
 

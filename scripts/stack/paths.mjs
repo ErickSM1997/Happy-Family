@@ -17,6 +17,8 @@ export const paths = {
   seed: join(root, 'supabase', 'seed.sql'),
   templates: join(root, 'supabase', 'templates'),
   bootstrapSql: join(root, 'scripts', 'stack', 'bootstrap.sql'),
+  powersync: join(stack, 'powersync'),
+  syncConfig: join(root, 'powersync', 'sync-config.yaml'),
   pgBin: join(root, 'node_modules', '@embedded-postgres', 'linux-x64', 'native', 'bin'),
 };
 
@@ -27,4 +29,5 @@ export const ports = {
   rest: 3000,
   smtp: 2500,
   mailHttp: 54324,
+  powersync: 8090,
 };

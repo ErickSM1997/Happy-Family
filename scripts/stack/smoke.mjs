@@ -55,4 +55,10 @@ const me = await fetch(`${env.url}/auth/v1/user`, {
 const user = await me.json();
 check('sessão identifica a pessoa', me.ok && user.email === email);
 
+const powersync = await fetch(`${env.powersyncUrl}/probes/liveness`).catch(() => null);
+check('PowerSync responde', Boolean(powersync?.ok));
+
+const noToken = await fetch(`${env.powersyncUrl}/sync/stream`, { method: 'POST', body: '{}' }).catch(() => null);
+check('PowerSync recusa quem não tem sessão', noToken?.status === 401);
+
 console.log('réplica ok.');
