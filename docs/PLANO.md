@@ -1,6 +1,6 @@
 # Plano — [NOME DO APP], app para casais
 
-*7 de novembro de 2026 · versão 1 · aguardando a escolha do diferencial*
+*7 de novembro de 2026 · versão 1.1 · diferenciais escolhidos: Modo à distância e Retrospectiva do mês · Fase 1 em andamento*
 
 ## Resumo
 
@@ -170,7 +170,9 @@ Meu ambiente não tem iPhone nem Android. Por isso:
 
 Se você conectar o Supabase (e depois o Expo) nos conectores do Claude, eu crio e configuro esses projetos por aqui.
 
-## 7. Diferencial: escolha um ou mais
+## 7. Diferencial
+
+**Escolhidos em 7/11/2026: Modo à distância (Fase 2) e Retrospectiva do mês (Fase 5).**
 
 Nenhum destes existe no Krivo (conferido na App Store, versão 1.5.6, e no site):
 

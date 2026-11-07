@@ -24,3 +24,5 @@ Registro das decisões tomadas sem consulta, como pede o documento de instruçõ
 | 18 | 2026-11-07 | Durante as fases, módulos ainda não construídos ficam ocultos. Nenhuma tela "em breve". | Regra do documento. |
 | 19 | 2026-11-07 | Nome provisório "[NOME DO APP]" num único lugar (tradução e configuração do app). | Troca rápida quando o nome for decidido. |
 | 20 | 2026-11-07 | Execução direta por mim, uma fase por vez, com testes primeiro nas regras de negócio. | Mantém o contexto do projeto inteiro numa só linha de trabalho. |
+| 21 | 2026-11-07 | **Escolha do Erick:** diferenciais "Modo à distância" (Fase 2) e "Retrospectiva do mês" (Fase 5). O fuso de cada pessoa entra no banco já na Fase 1. | Decisão do produto, pedida pelo documento. |
+| 22 | 2026-11-07 | **Escolha do Erick:** código guardado num repositório privado no GitHub, com envio ao fim de cada fase. | Continuidade entre conversas e builds pelo EAS. |
