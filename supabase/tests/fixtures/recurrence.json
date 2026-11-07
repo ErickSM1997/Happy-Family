@@ -1,0 +1,16 @@
+[
+  { "name": "sem repetição, dentro do intervalo", "start": "2026-11-20", "repeat": "none", "interval": 1, "weekdays": 0, "until": null, "from": "2026-11-01", "to": "2026-11-30", "expected": ["2026-11-20"] },
+  { "name": "sem repetição, fora do intervalo", "start": "2026-12-20", "repeat": "none", "interval": 1, "weekdays": 0, "until": null, "from": "2026-11-01", "to": "2026-11-30", "expected": [] },
+  { "name": "diária a cada 2 dias", "start": "2026-11-01", "repeat": "daily", "interval": 2, "weekdays": 0, "until": null, "from": "2026-11-01", "to": "2026-11-10", "expected": ["2026-11-01", "2026-11-03", "2026-11-05", "2026-11-07", "2026-11-09"] },
+  { "name": "diária a cada 3, janela depois do início", "start": "2026-11-01", "repeat": "daily", "interval": 3, "weekdays": 0, "until": null, "from": "2026-11-05", "to": "2026-11-12", "expected": ["2026-11-07", "2026-11-10"] },
+  { "name": "semanal seg, qua e sex", "start": "2026-11-04", "repeat": "weekly", "interval": 1, "weekdays": 42, "until": null, "from": "2026-11-01", "to": "2026-11-15", "expected": ["2026-11-04", "2026-11-06", "2026-11-09", "2026-11-11", "2026-11-13"] },
+  { "name": "semanal sem dias escolhidos usa o dia do início", "start": "2026-11-04", "repeat": "weekly", "interval": 1, "weekdays": 0, "until": null, "from": "2026-11-01", "to": "2026-11-30", "expected": ["2026-11-04", "2026-11-11", "2026-11-18", "2026-11-25"] },
+  { "name": "a cada 2 semanas, ter e qui", "start": "2026-11-03", "repeat": "weekly", "interval": 2, "weekdays": 20, "until": null, "from": "2026-11-01", "to": "2026-11-30", "expected": ["2026-11-03", "2026-11-05", "2026-11-17", "2026-11-19"] },
+  { "name": "mensal no dia 31 cai no último dia do mês", "start": "2026-01-31", "repeat": "monthly", "interval": 1, "weekdays": 0, "until": null, "from": "2026-01-01", "to": "2026-06-30", "expected": ["2026-01-31", "2026-02-28", "2026-03-31", "2026-04-30", "2026-05-31", "2026-06-30"] },
+  { "name": "a cada 3 meses, janela bem depois do início", "start": "2025-11-15", "repeat": "monthly", "interval": 3, "weekdays": 0, "until": null, "from": "2026-05-01", "to": "2026-12-31", "expected": ["2026-05-15", "2026-08-15", "2026-11-15"] },
+  { "name": "mensal: aniversário de namoro todo dia 14", "start": "2021-03-14", "repeat": "monthly", "interval": 1, "weekdays": 0, "until": null, "from": "2026-11-01", "to": "2026-12-31", "expected": ["2026-11-14", "2026-12-14"] },
+  { "name": "anual em 29/2 cai em 28/2 nos anos comuns", "start": "2024-02-29", "repeat": "yearly", "interval": 1, "weekdays": 0, "until": null, "from": "2024-01-01", "to": "2028-12-31", "expected": ["2024-02-29", "2025-02-28", "2026-02-28", "2027-02-28", "2028-02-29"] },
+  { "name": "aniversário de muitos anos atrás", "start": "1990-05-02", "repeat": "yearly", "interval": 1, "weekdays": 0, "until": null, "from": "2026-11-01", "to": "2027-06-01", "expected": ["2027-05-02"] },
+  { "name": "até a data, inclusive", "start": "2026-11-01", "repeat": "daily", "interval": 1, "weekdays": 0, "until": "2026-11-04", "from": "2026-11-01", "to": "2026-11-30", "expected": ["2026-11-01", "2026-11-02", "2026-11-03", "2026-11-04"] },
+  { "name": "janela antes do início", "start": "2026-11-20", "repeat": "daily", "interval": 1, "weekdays": 0, "until": null, "from": "2026-11-01", "to": "2026-11-10", "expected": [] }
+]
