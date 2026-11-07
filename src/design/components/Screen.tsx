@@ -31,6 +31,8 @@ export type ScreenProps = {
   partnerLight?: boolean;
   mySlot?: 1 | 2;
   contentStyle?: StyleProp<ViewStyle>;
+  /** Espaço extra no fim do conteúdo (ex.: barra de abas flutuante). */
+  bottomInset?: number;
   testID?: string;
 };
 
@@ -47,6 +49,7 @@ export function Screen({
   partnerLight = true,
   mySlot = 1,
   contentStyle,
+  bottomInset = 0,
   testID,
 }: ScreenProps) {
   const { colors, space } = useTheme();
@@ -79,7 +82,7 @@ export function Screen({
               contentContainerStyle={{
                 flexGrow: 1,
                 paddingTop: header ? space.sm : space.xxl,
-                paddingBottom: footer ? space.xl : insets.bottom + space.xxl,
+                paddingBottom: (footer ? space.xl : insets.bottom + space.xxl) + bottomInset,
               }}
             >
               <View style={[content, styles.grow]}>{children}</View>

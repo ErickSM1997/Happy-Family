@@ -103,6 +103,7 @@
     "label": "Código de convite",
     "placeholder": "ABC 234",
     "submit": "Entrar no espaço",
+    "noCode": "Não tenho código: criar nosso espaço",
     "fromLink": "Recebemos o código {{code}} pelo link."
   },
   "connected": {

@@ -1,6 +1,9 @@
 export { BackdropProvider, useBackdropTarget } from './backdrop';
 export { Avatar, type AvatarProps, type PersonSlot } from './components/Avatar';
 export { Button, type ButtonProps, type ButtonVariant } from './components/Button';
+export { Checkbox, type CheckboxProps } from './components/Checkbox';
+export { type ChipOption, ChipGroup, type ChipGroupProps } from './components/ChipGroup';
+export { ScreenHeader, type ScreenHeaderProps } from './components/ScreenHeader';
 export { CodeField, type CodeFieldProps } from './components/CodeField';
 export { Confetti } from './components/Confetti';
 export { CouplePair, type CouplePairProps, type CouplePerson } from './components/CouplePair';
