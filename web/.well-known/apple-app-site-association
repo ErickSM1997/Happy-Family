@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["SEU_TEAM_ID.com.appcasal.app"],
+        "components": [{ "/": "/c/*", "comment": "Links de convite" }]
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# Netlify / Cloudflare Pages: qualquer /c/<código> mostra a página do convite.
+/c/*  /c/index.html  200

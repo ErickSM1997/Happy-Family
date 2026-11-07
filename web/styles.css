@@ -1,0 +1,161 @@
+/* Página do convite e páginas legais: mesmas "duas luzes" do app. */
+:root {
+  --bg: #fbf3ea;
+  --surface: #fffaf5;
+  --border: rgba(91, 58, 40, 0.14);
+  --text: #2b1a14;
+  --muted: #6b5144;
+  --accent: #f27b5e;
+  --on-accent: #2b1209;
+  --ink: #9c3b24;
+  --glow-a: rgba(240, 166, 60, 0.26);
+  --glow-b: rgba(231, 119, 154, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16100d;
+    --surface: #221915;
+    --border: rgba(255, 236, 222, 0.16);
+    --text: #fbefe5;
+    --muted: #d0bbad;
+    --accent: #ff8c70;
+    --on-accent: #2a130b;
+    --ink: #ffad97;
+    --glow-a: rgba(244, 182, 81, 0.24);
+    --glow-b: rgba(242, 141, 170, 0.22);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(120% 70% at 5% 0%, var(--glow-a), transparent 60%),
+    radial-gradient(120% 70% at 100% 100%, var(--glow-b), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+h1,
+h2,
+.code {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: 32px;
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 32px 0 8px;
+}
+
+p,
+li {
+  color: var(--text);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 24px;
+  margin: 24px 0;
+  text-align: center;
+}
+
+.code {
+  font-size: 44px;
+  letter-spacing: 6px;
+  margin: 8px 0 16px;
+}
+
+.button {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 12px;
+  padding: 14px 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 17px/1.3 'Source Sans 3', system-ui, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+a {
+  color: var(--ink);
+}
+
+ol {
+  padding-inline-start: 22px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+th,
+td {
+  text-align: start;
+  vertical-align: top;
+  padding: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+footer {
+  margin-top: 40px;
+  font-size: 15px;
+}
+
+footer a {
+  margin-inline-end: 16px;
+}
+
+[hidden] {
+  display: none !important;
+}

@@ -9,6 +9,16 @@ const APP_NAME = '[NOME DO APP]';
 /** Endereço público do link de convite (ex.: https://convite.seudominio.com.br). */
 const inviteBaseUrl = process.env.EXPO_PUBLIC_INVITE_BASE_URL ?? 'http://localhost:8081';
 
+/** Domínio do convite para universal links (iOS) e app links (Android); localhost não entra. */
+const inviteHost = (() => {
+  try {
+    const url = new URL(inviteBaseUrl);
+    return url.protocol === 'https:' ? url.host : null;
+  } catch {
+    return null;
+  }
+})();
+
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: APP_NAME,
@@ -21,10 +31,21 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     bundleIdentifier: 'com.appcasal.app',
     supportsTablet: false,
     usesAppleSignIn: true,
+    associatedDomains: inviteHost ? [`applinks:${inviteHost}`] : [],
   },
   android: {
     package: 'com.appcasal.app',
     predictiveBackGestureEnabled: false,
+    intentFilters: inviteHost
+      ? [
+          {
+            action: 'VIEW',
+            autoVerify: true,
+            data: [{ scheme: 'https', host: inviteHost, pathPrefix: '/c/' }],
+            category: ['BROWSABLE', 'DEFAULT'],
+          },
+        ]
+      : [],
   },
   web: {
     output: 'single',

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex" />
+    <title>Convite para o [NOME DO APP]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Seu par te chamou para o [NOME DO APP]</h1>
+      <p class="muted">Um cantinho só de vocês para organizar a vida a dois, com agenda, tarefas, listas e pequenos rituais.</p>
+
+      <section id="with-code" class="card" aria-labelledby="code-title">
+        <p id="code-title" class="muted">Seu código de convite</p>
+        <p id="code" class="code">······</p>
+        <button id="copy" class="button secondary" type="button">Copiar código</button>
+        <p id="copied" class="muted" role="status" hidden>Código copiado.</p>
+      </section>
+
+      <section id="without-code" class="card" hidden>
+        <p>Este link está incompleto. Peça ao seu par para mandar o convite de novo.</p>
+      </section>
+
+      <h2>Como entrar</h2>
+      <ol>
+        <li>Baixe o app.</li>
+        <li>Toque em "Tenho um código de convite".</li>
+        <li>Entre com o seu e-mail e digite o código.</li>
+      </ol>
+
+      <a id="app-store" class="button" href="#">Baixar na App Store</a>
+      <a id="play-store" class="button" href="#">Baixar no Google Play</a>
+
+      <footer class="muted">
+        <a href="/termos/">Termos de uso</a>
+        <a href="/privacidade/">Política de privacidade</a>
+      </footer>
+    </main>
+    <script src="/invite.js"></script>
+  </body>
+</html>
