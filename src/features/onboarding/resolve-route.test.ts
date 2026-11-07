@@ -1,6 +1,6 @@
 import type { Bootstrap } from '@/features/couple/bootstrap';
 
-import { resolveOnboardingRoute } from './resolve-route';
+import { resolveOnboardingRoute, shouldForgetPendingInvite } from './resolve-route';
 
 const base: Bootstrap = {
   userId: 'u1',
@@ -22,6 +22,12 @@ test('resolveOnboardingRoute sends each state to the right screen', () => {
   expect(route({ ...base, couple: null, partner: null }, { pendingInvite: { code: null } })).toBe('/join');
   expect(route({ ...base, couple: null, partner: null })).toBe('/space');
   expect(route(base)).toBe('/home');
+});
+
+test('an invite remembered by someone already paired is forgotten', () => {
+  expect(shouldForgetPendingInvite(base, { code: 'XK7M2Q' })).toBe(true);
+  expect(shouldForgetPendingInvite({ ...base, partner: null }, { code: 'XK7M2Q' })).toBe(false);
+  expect(shouldForgetPendingInvite(base, null)).toBe(false);
 });
 
 test('a solo person who opens an invite link goes to join; a paired one stays home', () => {

@@ -1,11 +1,12 @@
 import { Redirect } from 'expo-router';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { ErrorState, Skeleton, useTheme } from '@/design';
 import { useSession } from '@/features/auth/session';
 import { useBootstrap } from '@/features/couple/bootstrap';
-import { resolveOnboardingRoute } from '@/features/onboarding/resolve-route';
+import { resolveOnboardingRoute, shouldForgetPendingInvite } from '@/features/onboarding/resolve-route';
 import { usePendingInvite } from '@/features/onboarding/pending-invite';
 import { AppScreen } from '@/features/shell/AppScreen';
 
@@ -14,8 +15,13 @@ export default function Index() {
   const { t } = useTranslation();
   const { space } = useTheme();
   const { session } = useSession();
-  const { pendingInvite } = usePendingInvite();
+  const { pendingInvite, clear } = usePendingInvite();
   const bootstrap = useBootstrap(session?.user.id);
+  const forget = shouldForgetPendingInvite(bootstrap.data ?? null, pendingInvite);
+
+  useEffect(() => {
+    if (forget) clear();
+  }, [forget, clear]);
 
   if (!session) return <Redirect href="/welcome" />;
 

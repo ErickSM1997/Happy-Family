@@ -1,13 +1,19 @@
 /** Data (AAAA-MM-DD) de agora no fuso informado: o "hoje" do casal, não o do aparelho. */
 export function localDateIn(timeZone: string, now: Date = new Date()): string {
-  const parts = new Intl.DateTimeFormat('en-CA', {
+  const format = new Intl.DateTimeFormat('en-US', {
     timeZone,
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
-  }).formatToParts(now);
-  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? '';
-  return `${get('year')}-${get('month')}-${get('day')}`;
+  });
+  if (typeof format.formatToParts === 'function') {
+    const parts = format.formatToParts(now);
+    const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((p) => p.type === type)?.value ?? '';
+    return `${get('year')}-${get('month')}-${get('day')}`;
+  }
+  // Motores sem formatToParts: "MM/DD/AAAA" em en-US.
+  const [month = '01', day = '01', year = '1970'] = format.format(now).split('/');
+  return `${year}-${month}-${day}`;
 }
 
 const toUtcDay = (date: string): number => {

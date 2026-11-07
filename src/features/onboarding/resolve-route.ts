@@ -9,6 +9,11 @@ export type OnboardingState = {
   pendingInvite: { code: string | null } | null;
 };
 
+/** Quem já tem par não usa convite: o código guardado (de um link aberto depois) é esquecido. */
+export function shouldForgetPendingInvite(bootstrap: Bootstrap | null, pendingInvite: { code: string | null } | null): boolean {
+  return Boolean(pendingInvite && bootstrap?.couple && bootstrap.partner);
+}
+
 /** Para onde a pessoa vai, conforme o que já fez: entrar → consentir → perfil → espaço ou convite → início. */
 export function resolveOnboardingRoute({ hasSession, bootstrap, pendingInvite }: OnboardingState): OnboardingRoute {
   if (!hasSession || !bootstrap) return '/welcome';
