@@ -100,6 +100,17 @@ test('anonymous visitors see nothing and cannot call the rpcs', async () => {
   }
 });
 
+test('photo folder rule: I and my partner can see, a stranger cannot', async () => {
+  const { a, b } = await pairedCouple(db);
+  const stranger = await newUser(db);
+  const can = async (viewer: string, folder: string) =>
+    first(await query<{ ok: boolean }>(db, viewer, 'select app.is_me_or_partner_folder($1) as ok', [folder])).ok;
+  expect(await can(a, a)).toBe(true);
+  expect(await can(a, b)).toBe(true);
+  expect(await can(stranger, a)).toBe(false);
+  expect(await can(a, 'qualquer-coisa')).toBe(false);
+});
+
 async function newUserWithSpace() {
   const a = await newUser(db, { name: 'Ana' });
   await soloSpace(db, a);
