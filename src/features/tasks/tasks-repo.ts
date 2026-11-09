@@ -1,0 +1,141 @@
+// Gravações das tarefas no banco local (sobem pela fila do PowerSync).
+import type { AbstractPowerSyncDatabase } from '@powersync/common';
+import { randomUUID } from 'expo-crypto';
+
+import type { CivilDate } from '@/lib/dates/civil';
+import type { TaskRow } from '@/lib/powersync/schema';
+
+import { nextDueDate } from './model';
+
+export type TaskRepeat = 'none' | 'daily' | 'weekly' | 'monthly';
+export const TASK_REPEATS: readonly TaskRepeat[] = ['none', 'daily', 'weekly', 'monthly'];
+
+export type TaskInput = {
+  id?: string;
+  title: string;
+  note: string;
+  /** Uma pessoa do casal, ou null = os dois. */
+  assigneeId: string | null;
+  dueDate: CivilDate | null;
+  repeat: TaskRepeat;
+  repeatInterval: number;
+};
+
+export type TaskContext = { coupleId: string; userId: string };
+
+export type TaskErrors = { title?: 'required' | 'tooLong'; dueDate?: 'requiredForRepeat' };
+
+export function validateTask(input: TaskInput): TaskErrors {
+  const errors: TaskErrors = {};
+  const title = input.title.trim();
+  if (!title) errors.title = 'required';
+  else if (title.length > 120) errors.title = 'tooLong';
+  if (input.repeat !== 'none' && !input.dueDate) errors.dueDate = 'requiredForRepeat';
+  return errors;
+}
+
+export function taskFromRow(row: TaskRow): TaskInput {
+  return {
+    id: row.id,
+    title: row.title ?? '',
+    note: row.note ?? '',
+    assigneeId: row.assignee_id,
+    dueDate: row.due_date,
+    repeat: (row.repeat ?? 'none') as TaskRepeat,
+    repeatInterval: row.repeat_interval ?? 1,
+  };
+}
+
+const now = () => new Date().toISOString();
+
+export async function saveTask(db: AbstractPowerSyncDatabase, input: TaskInput, ctx: TaskContext): Promise<string> {
+  const values = {
+    title: input.title.trim(),
+    note: input.note.trim() ? input.note.trim() : null,
+    assignee_id: input.assigneeId,
+    due_date: input.dueDate,
+    repeat: input.dueDate ? input.repeat : 'none',
+    repeat_interval: input.dueDate && input.repeat !== 'none' ? input.repeatInterval : 1,
+  };
+  const columns = Object.keys(values) as (keyof typeof values)[];
+  if (input.id) {
+    await db.execute(`update tasks set ${columns.map((c) => `${c} = ?`).join(', ')} where id = ?`, [
+      ...columns.map((c) => values[c]),
+      input.id,
+    ]);
+    return input.id;
+  }
+  const id = randomUUID();
+  const stamp = now();
+  const all = ['id', 'couple_id', 'created_by', 'created_at', 'updated_at', ...columns];
+  await db.execute(`insert into tasks (${all.join(', ')}) values (${all.map(() => '?').join(', ')})`, [
+    id,
+    ctx.coupleId,
+    ctx.userId,
+    stamp,
+    stamp,
+    ...columns.map((c) => values[c]),
+  ]);
+  return id;
+}
+
+/**
+ * Marca como feita. Se repete, cria a próxima da série na mesma transação (se os dois concluírem ao
+ * mesmo tempo, o servidor fica com uma só: índice único por série e data).
+ */
+export async function completeTask(db: AbstractPowerSyncDatabase, task: TaskRow, ctx: TaskContext): Promise<void> {
+  const seriesId = task.series_id ?? task.id;
+  let next: CivilDate | null = null;
+  if (task.repeat && task.repeat !== 'none' && task.due_date) {
+    const first = task.series_id
+      ? await db.getOptional<{ due_date: string | null }>('select due_date from tasks where id = ?', [task.series_id])
+      : null;
+    next = nextDueDate(task, first?.due_date ?? null);
+  }
+  await db.writeTransaction(async (tx) => {
+    await tx.execute('update tasks set done_at = ? where id = ?', [now(), task.id]);
+    if (!next) return;
+    const stamp = now();
+    await tx.execute(
+      `insert into tasks (id, couple_id, created_by, created_at, updated_at, title, note, assignee_id, due_date, repeat, repeat_interval, series_id)
+       values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        randomUUID(),
+        ctx.coupleId,
+        ctx.userId,
+        stamp,
+        stamp,
+        task.title,
+        task.note,
+        task.assignee_id,
+        next,
+        task.repeat,
+        task.repeat_interval ?? 1,
+        seriesId,
+      ],
+    );
+  });
+}
+
+export async function reopenTask(db: AbstractPowerSyncDatabase, id: string): Promise<void> {
+  await db.execute('update tasks set done_at = null where id = ?', [id]);
+}
+
+export async function softDeleteTask(db: AbstractPowerSyncDatabase, id: string): Promise<void> {
+  await db.execute('update tasks set deleted_at = ? where id = ?', [now(), id]);
+}
+
+export async function restoreTask(db: AbstractPowerSyncDatabase, id: string): Promise<void> {
+  await db.execute('update tasks set deleted_at = null where id = ?', [id]);
+}
+
+/** Cutucada: o servidor confere o limite de 1 por hora e define o tom (nível). */
+export async function nudgeTask(db: AbstractPowerSyncDatabase, task: TaskRow, ctx: TaskContext): Promise<void> {
+  await db.execute('insert into task_nudges (id, couple_id, task_id, created_by, created_at) values (?, ?, ?, ?, ?)', [
+    randomUUID(),
+    ctx.coupleId,
+    task.id,
+    ctx.userId,
+    now(),
+  ]);
+}

@@ -1,0 +1,103 @@
+{
+  "title": "Afazeres",
+  "segments": {
+    "label": "O que mostrar",
+    "tasks": "Tarefas",
+    "lists": "Listas"
+  },
+  "groups": {
+    "today": "Hoje",
+    "week": "Esta semana",
+    "later": "Mais adiante",
+    "noDate": "Sem data",
+    "done_one": "Concluída ({{count}})",
+    "done_other": "Concluídas ({{count}})",
+    "showDone": "Mostrar concluídas",
+    "hideDone": "Esconder concluídas"
+  },
+  "empty": {
+    "title": "Tudo em dia por aqui",
+    "body": "Anotem o que precisa ser feito e dividam entre vocês. Quem concluir avisa o outro na hora.",
+    "action": "Criar tarefa"
+  },
+  "error": {
+    "title": "Não deu para abrir as tarefas",
+    "body": "Tente de novo em instantes. Nada do que vocês anotaram se perdeu."
+  },
+  "due": {
+    "today": "Hoje",
+    "tomorrow": "Amanhã",
+    "overdue": "Atrasada · {{date}}"
+  },
+  "assignee": {
+    "label": "Quem faz",
+    "me": "Você",
+    "mine": "Eu",
+    "both": "Os dois",
+    "soloHint": "Quando seu par entrar no app, dá para passar tarefas para ele ou ela."
+  },
+  "row": {
+    "complete": "Concluir",
+    "reopen": "Reabrir",
+    "delete": "Excluir",
+    "doneBy": "Feita por {{name}}",
+    "doneByMe": "Feita por você",
+    "repeats": "Repete",
+    "checkA11y": "Concluir “{{title}}”",
+    "uncheckA11y": "Reabrir “{{title}}”"
+  },
+  "form": {
+    "newTitle": "Nova tarefa",
+    "editTitle": "Editar tarefa",
+    "title": "O que precisa ser feito",
+    "titlePlaceholder": "Ex.: Pagar a conta de luz",
+    "hasDate": "Tem data",
+    "date": "Data",
+    "repeat": "Repetir",
+    "repeatOptions": {
+      "none": "Não repete",
+      "daily": "Todo dia",
+      "weekly": "Toda semana",
+      "monthly": "Todo mês"
+    },
+    "note": "Nota",
+    "notePlaceholder": "Algum detalhe que ajuda",
+    "save": "Salvar",
+    "saved": "Tarefa salva.",
+    "delete": "Excluir tarefa",
+    "deleted": "Tarefa excluída.",
+    "undo": "Desfazer",
+    "completed": "Tarefa concluída.",
+    "notFound": "Essa tarefa não existe mais.",
+    "errors": {
+      "title_required": "Escreva o que precisa ser feito.",
+      "title_tooLong": "Use até 120 letras.",
+      "dueDate_requiredForRepeat": "Para repetir, a tarefa precisa de uma data."
+    }
+  },
+  "detail": {
+    "close": "Fechar",
+    "assignee": "Quem faz",
+    "due": "Quando",
+    "noDue": "Sem data",
+    "repeat": "Repete",
+    "note": "Nota",
+    "createdBy": "Anotada por",
+    "status": "Situação",
+    "open": "Por fazer",
+    "edit": "Editar",
+    "delete": "Excluir",
+    "complete": "Concluir",
+    "reopen": "Reabrir"
+  },
+  "nudge": {
+    "button": "Cutucar {{name}}",
+    "buttonFallback": "Cutucar seu par",
+    "preview": "Vai chegar assim: “{{message}}”",
+    "sent": "Cutucada enviada!",
+    "wait": "Dá para cutucar de novo às {{time}}.",
+    "level1": "Lembrete carinhoso: {{title}}.",
+    "level2": "Psiu… “{{title}}” ainda está esperando.",
+    "level3": "Última chamada: “{{title}}” conta com você hoje!"
+  }
+}

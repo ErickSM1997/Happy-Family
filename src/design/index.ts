@@ -15,6 +15,7 @@ export { Glow } from './components/Glow';
 export { IconButton, type IconButtonProps } from './components/IconButton';
 export { ListRow, type ListRowProps } from './components/ListRow';
 export { MultiChipGroup, type MultiChipGroupProps } from './components/MultiChipGroup';
+export { type SwipeAction, SwipeRow } from './components/SwipeRow';
 export { OfflineBanner } from './components/OfflineBanner';
 export { Screen, type ScreenProps } from './components/Screen';
 export { Segmented, type SegmentedOption, type SegmentedProps } from './components/Segmented';

@@ -7,6 +7,7 @@ export default function TabsLayout() {
     <Tabs tabBar={(props) => <TabBar {...props} />} screenOptions={{ headerShown: false }}>
       <Tabs.Screen name="home" />
       <Tabs.Screen name="calendar" />
+      <Tabs.Screen name="todo" />
       <Tabs.Screen name="more" />
     </Tabs>
   );
