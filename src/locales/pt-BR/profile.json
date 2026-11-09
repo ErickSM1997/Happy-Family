@@ -28,7 +28,10 @@
     "signOut": "Sair",
     "signOutTitle": "Sair desta conta?",
     "signOutBody": "Seus dados continuam guardados. É só entrar de novo com o seu e-mail.",
-    "signOutConfirm": "Sair"
+    "signOutUnsent_one": "Uma alteração feita neste celular ainda não chegou ao servidor. Se sair agora, ela se perde. Conecte-se à internet e espere alguns segundos antes de sair.",
+    "signOutUnsent_other": "{{count}} alterações feitas neste celular ainda não chegaram ao servidor. Se sair agora, elas se perdem. Conecte-se à internet e espere alguns segundos antes de sair.",
+    "signOutConfirm": "Sair",
+    "signOutAnyway": "Sair mesmo assim"
   },
   "signIn": {
     "title": "Como você entra",

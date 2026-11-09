@@ -24,6 +24,13 @@ export type RecurrenceRule = {
 
 const MAX_OCCURRENCES = 1000;
 
+/** Gira os dias da semana marcados (bit 0 = domingo) em `shift` dias: com +1, terça vira quarta e sábado vira domingo. */
+export function shiftWeekdays(mask: number, shift: number): number {
+  const s = ((shift % 7) + 7) % 7;
+  if (mask === 0 || s === 0) return mask;
+  return ((mask << s) | (mask >> (7 - s))) & 0x7f;
+}
+
 export function occurrenceDates(rule: RecurrenceRule, start: CivilDate, from: CivilDate, to: CivilDate): CivilDate[] {
   const last = rule.until && compareCivil(rule.until, to) < 0 ? rule.until : to;
   if (compareCivil(last, from) < 0 || compareCivil(last, start) < 0) return [];

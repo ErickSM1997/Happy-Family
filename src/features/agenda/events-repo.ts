@@ -2,11 +2,11 @@
 import type { AbstractPowerSyncDatabase } from '@powersync/common';
 import { randomUUID } from 'expo-crypto';
 
-import { type CivilDate, compareCivil } from '@/lib/dates/civil';
+import { addDays, type CivilDate, compareCivil, daysBetween } from '@/lib/dates/civil';
 import { instantOf, minutesToTime, zonedParts } from '@/lib/dates/zone';
 import type { EventRow } from '@/lib/powersync/schema';
 
-import type { RepeatKind } from './recurrence';
+import { type RepeatKind, shiftWeekdays } from './recurrence';
 
 export type EventKind = 'event' | 'birthday' | 'anniversary' | 'trip' | 'reunion';
 export const EVENT_KINDS: readonly EventKind[] = ['event', 'birthday', 'anniversary', 'trip', 'reunion'];
@@ -110,13 +110,19 @@ export function validateEvent(input: EventInput): EventErrors {
   return errors;
 }
 
-/** Evento salvo → formulário, com as horas no fuso de quem está editando. */
+/**
+ * Evento salvo → formulário, com as horas no fuso de quem está editando. Se no fuso de quem edita o
+ * evento cai em outro dia, os dias da semana da repetição e a data final andam junto (terça às 22h em
+ * São Paulo é quarta à 1h em Lisboa).
+ */
 export function eventFromRow(row: EventRow, viewerTz: string): EventInput {
   const allDay = !row.start_time;
   let startDate = row.start_date ?? '';
   let endDate = row.end_date ?? startDate;
   let startTime = '20:00';
   let endTime = '21:00';
+  let repeatWeekdays = row.repeat_weekdays ?? 0;
+  let repeatUntil = row.repeat_until;
   if (!allDay && row.start_date) {
     const tz = row.timezone ?? viewerTz;
     const start = zonedParts(instantOf(row.start_date, row.start_time, tz), viewerTz);
@@ -125,6 +131,11 @@ export function eventFromRow(row: EventRow, viewerTz: string): EventInput {
     endDate = end.date;
     startTime = minutesToTime(start.minutes);
     endTime = minutesToTime(end.minutes);
+    const shift = daysBetween(row.start_date, start.date);
+    if (shift !== 0) {
+      repeatWeekdays = shiftWeekdays(repeatWeekdays, shift);
+      if (repeatUntil) repeatUntil = addDays(repeatUntil, shift);
+    }
   }
   return {
     id: row.id,
@@ -141,8 +152,8 @@ export function eventFromRow(row: EventRow, viewerTz: string): EventInput {
     ownerId: row.owner_id,
     repeat: (row.repeat ?? 'none') as RepeatKind,
     repeatInterval: row.repeat_interval ?? 1,
-    repeatWeekdays: row.repeat_weekdays ?? 0,
-    repeatUntil: row.repeat_until,
+    repeatWeekdays,
+    repeatUntil,
     reminders: row.reminders ?? 0,
   };
 }

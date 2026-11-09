@@ -1,6 +1,10 @@
 import type { AbstractPowerSyncDatabase } from '@powersync/common';
 
-import { emptyEvent, type EventInput, eventDefaults, saveEvent, softDeleteEvent, validateEvent } from './events-repo';
+import type { EventRow } from '@/lib/powersync/schema';
+
+import { emptyEvent, type EventInput, eventDefaults, eventFromRow, saveEvent, softDeleteEvent, validateEvent } from './events-repo';
+import { expandOccurrences } from './occurrences';
+import { ev } from './test-utils';
 
 jest.mock('expo-crypto', () => ({ randomUUID: () => '11111111-2222-4333-8444-555555555555' }));
 
@@ -48,6 +52,40 @@ test('saveEvent de dia inteiro grava sem hora; edição não troca autor nem cas
   expect(calls[0]?.sql).toMatch(/^update events set/);
   expect(calls[0]?.sql).not.toMatch(/created_by|couple_id/);
   expect(calls[0]?.params).toEqual(expect.arrayContaining([null, 'Europe/Lisbon', 'e1']));
+});
+
+test('editar de outro fuso leva junto os dias da semana e o fim da repetição', () => {
+  // Terça e quinta às 22h em São Paulo = quarta e sexta à 1h em Lisboa.
+  const row = ev({
+    id: 'e1',
+    start_date: '2026-11-10',
+    start_time: '22:00:00',
+    end_date: '2026-11-10',
+    end_time: '23:00:00',
+    timezone: 'America/Sao_Paulo',
+    repeat: 'weekly',
+    repeat_weekdays: (1 << 2) | (1 << 4),
+    repeat_until: '2026-12-31',
+  });
+  const input = eventFromRow(row, 'Europe/Lisbon');
+  expect(input).toEqual(
+    expect.objectContaining({ startDate: '2026-11-11', startTime: '01:00', repeatWeekdays: (1 << 3) | (1 << 5), repeatUntil: '2027-01-01' }),
+  );
+
+  // Abrir e salvar sem mexer em nada não muda nenhuma das vezes da série.
+  const saved = ev({
+    ...row,
+    start_date: input.startDate,
+    start_time: `${input.startTime}:00`,
+    end_date: input.endDate,
+    end_time: `${input.endTime}:00`,
+    timezone: 'Europe/Lisbon',
+    repeat_weekdays: input.repeatWeekdays,
+    repeat_until: input.repeatUntil,
+  });
+  const instants = (event: EventRow) => expandOccurrences([event], '2026-11-01', '2027-01-31', 'Europe/Lisbon').map((o) => o.startInstant);
+  expect(instants(saved)).toEqual(instants(row));
+  expect(instants(row)).toHaveLength(16);
 });
 
 test('excluir marca deleted_at', async () => {

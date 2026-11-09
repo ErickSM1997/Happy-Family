@@ -82,6 +82,8 @@ export async function saveTask(db: AbstractPowerSyncDatabase, input: TaskInput, 
 /**
  * Marca como feita. Se repete, cria a próxima da série na mesma transação (se os dois concluírem ao
  * mesmo tempo, o servidor fica com uma só: índice único por série e data).
+ * Concluir de novo não duplica: toque duplo (a tela ainda não viu o done_at) não faz nada, e
+ * reabrir e concluir reaproveita a próxima que já existe.
  */
 export async function completeTask(db: AbstractPowerSyncDatabase, task: TaskRow, ctx: TaskContext): Promise<void> {
   const seriesId = task.series_id ?? task.id;
@@ -93,8 +95,15 @@ export async function completeTask(db: AbstractPowerSyncDatabase, task: TaskRow,
     next = nextDueDate(task, first?.due_date ?? null);
   }
   await db.writeTransaction(async (tx) => {
+    const current = await tx.getOptional<{ done_at: string | null }>('select done_at from tasks where id = ?', [task.id]);
+    if (!current || current.done_at) return;
     await tx.execute('update tasks set done_at = ? where id = ?', [now(), task.id]);
     if (!next) return;
+    const existing = await tx.getOptional<{ id: string }>(
+      'select id from tasks where series_id = ? and due_date = ? and deleted_at is null',
+      [seriesId, next],
+    );
+    if (existing) return;
     const stamp = now();
     await tx.execute(
       `insert into tasks (id, couple_id, created_by, created_at, updated_at, title, note, assignee_id, due_date, repeat, repeat_interval, series_id)

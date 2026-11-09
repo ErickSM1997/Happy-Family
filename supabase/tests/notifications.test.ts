@@ -19,6 +19,25 @@ const enqueue = (nowIso: string) => admin<{ n: number }>(db, 'select app.enqueue
 const setPrefs = (userId: string, patch: string) => admin(db, `update public.notification_prefs set ${patch} where id = $1`, [userId]);
 const setProfile = (userId: string, patch: string) => admin(db, `update public.profiles set ${patch} where id = $1`, [userId]);
 
+/** A Edge Function de envio usa a chave de serviço (papel service_role). */
+async function asServer<T>(sql: string, params: unknown[]): Promise<T[]> {
+  await db.query('begin');
+  try {
+    await db.query('set local role service_role');
+    const { rows } = await db.query(sql, params);
+    await db.query('commit');
+    return rows as T[];
+  } catch (error) {
+    await db.query('rollback');
+    throw error;
+  }
+}
+const claim = async () => (await asServer<Row>('select id from public.claim_notifications(500)', [])).map((r) => r.id);
+const finish = (sent: string[], failed: string[]) =>
+  asServer('select public.finish_notifications($1::bigint[], $2::bigint[], $3)', [sent, failed, 'fora do ar']);
+const expireLease = (id: string) =>
+  admin(db, "update public.notification_outbox set send_after = now() - interval '1 second' where id = $1", [id]);
+
 test('tarefa passada para o par avisa só o par', async () => {
   const { a, b, coupleId } = await pairedCouple(db);
   const task = await insertRow<Row>(db, a, 'tasks', { couple_id: coupleId, title: 'Pagar a luz', assignee_id: b });
@@ -138,4 +157,54 @@ test('aparelho: cada um registra o seu; o mesmo celular passa para quem entrou p
 test('só o servidor pega a fila de envio', async () => {
   const { a } = await pairedCouple(db);
   await expect(rpc(db, a, 'claim_notifications', { p_limit: 10 })).rejects.toThrow(/permission denied/);
+});
+
+test('a próxima vez de uma tarefa repetida não chega como "passou uma tarefa para você"', async () => {
+  const { a, b, coupleId } = await pairedCouple(db);
+  const task = await insertRow<Row>(db, a, 'tasks', {
+    couple_id: coupleId,
+    title: 'Trocar a roupa de cama',
+    assignee_id: b,
+    due_date: '2026-11-10',
+    repeat: 'weekly',
+  });
+  // Ana conclui: o app marca a feita e cria a próxima da série (que continua com Bruno).
+  await query(db, a, 'update public.tasks set done_at = now() where id = $1', [task.id]);
+  await insertRow(db, a, 'tasks', {
+    couple_id: coupleId,
+    title: 'Trocar a roupa de cama',
+    assignee_id: b,
+    due_date: '2026-11-17',
+    repeat: 'weekly',
+    series_id: task.id,
+  });
+  expect((await outbox(b)).map((r) => r.type)).toEqual(['task_assigned', 'task_completed']);
+});
+
+test('duas execuções do envio ao mesmo tempo não mandam o mesmo aviso duas vezes', async () => {
+  const { a, b, coupleId } = await pairedCouple(db);
+  await insertRow(db, a, 'tasks', { couple_id: coupleId, title: 'Comprar pão', assignee_id: b });
+  // A réplica guarda a fila dos outros testes: deixa pendente só o aviso deste.
+  await admin(db, 'update public.notification_outbox set sent_at = now() where sent_at is null and user_id <> $1', [b]);
+  const [mine] = await admin<Row>(db, 'select id from public.notification_outbox where user_id = $1 and sent_at is null', [b]);
+  if (!mine) throw new Error('o aviso não entrou na fila');
+
+  expect(await claim()).toContain(mine.id);
+  // Outra execução (o aviso seguinte, ou o agendamento do minuto) chega enquanto a primeira envia.
+  expect(await claim()).not.toContain(mine.id);
+
+  // O envio falhou: volta para a fila só mais tarde.
+  await finish([], [mine.id]);
+  expect(await claim()).not.toContain(mine.id);
+  await expireLease(mine.id);
+  expect(await claim()).toContain(mine.id);
+
+  // A execução caiu sem marcar nada: passado o prazo, outra tenta de novo.
+  await expireLease(mine.id);
+  expect(await claim()).toContain(mine.id);
+
+  // Enviado: sai da fila de vez.
+  await finish([mine.id], []);
+  await expireLease(mine.id);
+  expect(await claim()).not.toContain(mine.id);
 });

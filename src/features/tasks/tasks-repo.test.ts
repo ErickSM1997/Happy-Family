@@ -1,8 +1,9 @@
 import type { AbstractPowerSyncDatabase } from '@powersync/common';
 
 import type { TaskRow } from '@/lib/powersync/schema';
+import { memoryDb } from '@/lib/powersync/test-db';
 
-import { completeTask, nudgeTask, saveTask, validateTask } from './tasks-repo';
+import { completeTask, nudgeTask, reopenTask, saveTask, validateTask } from './tasks-repo';
 
 let mockIds = 0;
 jest.mock('expo-crypto', () => ({ randomUUID: () => `id-${++mockIds}` }));
@@ -37,24 +38,56 @@ const base: TaskRow = {
 };
 const ctx = { coupleId: 'c1', userId: 'a' };
 
+async function withTask(db: AbstractPowerSyncDatabase, task: Partial<TaskRow> & { id: string }): Promise<TaskRow> {
+  const row = { ...base, ...task };
+  const columns = Object.keys(row);
+  await db.execute(`insert into tasks (${columns.join(', ')}) values (${columns.map(() => '?').join(', ')})`, Object.values(row));
+  return row;
+}
+
 test('concluir tarefa repetida marca feita e cria a próxima da série', async () => {
-  const { db, calls } = fakeDb();
-  await completeTask(db, base, ctx);
-  expect(calls[0]?.sql).toBe('update tasks set done_at = ? where id = ?');
-  expect(calls[1]?.sql).toMatch(/^insert into tasks/);
-  expect(calls[1]?.params).toEqual(expect.arrayContaining(['Lavar roupa', 'b', '2026-11-15', 'weekly', 't1']));
+  const db = memoryDb();
+  await completeTask(db, await withTask(db, { id: 't1' }), ctx);
+  expect(await db.get('select done_at is not null as done from tasks where id = ?', ['t1'])).toEqual({ done: 1 });
+  expect(await db.getAll('select title, assignee_id, due_date, repeat, series_id, done_at from tasks where id <> ?', ['t1'])).toEqual([
+    { title: 'Lavar roupa', assignee_id: 'b', due_date: '2026-11-15', repeat: 'weekly', series_id: 't1', done_at: null },
+  ]);
 });
 
 test('a próxima de uma série usa a data da primeira para não escorregar o dia', async () => {
-  const { db, calls } = fakeDb('2026-01-31');
-  await completeTask(db, { ...base, id: 't2', series_id: 't1', due_date: '2026-02-28', repeat: 'monthly' }, ctx);
-  expect(calls[1]?.params).toEqual(expect.arrayContaining(['2026-03-31', 't1']));
+  const db = memoryDb();
+  await withTask(db, { id: 't1', due_date: '2026-01-31', repeat: 'monthly', done_at: '2026-01-31T10:00:00Z' });
+  await completeTask(db, await withTask(db, { id: 't2', series_id: 't1', due_date: '2026-02-28', repeat: 'monthly' }), ctx);
+  expect(await db.getAll('select due_date, series_id from tasks where id not in (?, ?)', ['t1', 't2'])).toEqual([
+    { due_date: '2026-03-31', series_id: 't1' },
+  ]);
 });
 
 test('concluir tarefa simples só marca feita', async () => {
-  const { db, calls } = fakeDb();
-  await completeTask(db, { ...base, repeat: 'none' }, ctx);
-  expect(calls).toHaveLength(1);
+  const db = memoryDb();
+  await completeTask(db, await withTask(db, { id: 't1', repeat: 'none' }), ctx);
+  expect(await db.getAll('select id, done_at is not null as done from tasks')).toEqual([{ id: 't1', done: 1 }]);
+});
+
+test('concluir de novo (toque duplo, ou reabrir e concluir) não cria outra "próxima"', async () => {
+  const db = memoryDb();
+  await db.execute(
+    "insert into tasks (id, couple_id, title, assignee_id, due_date, repeat, repeat_interval) values ('t1', 'c1', 'Lavar roupa', 'b', '2026-11-08', 'weekly', 1)",
+  );
+  const row = () => db.get<TaskRow>('select * from tasks where id = ?', ['t1']);
+  const nexts = () => db.getAll('select due_date, done_at from tasks where series_id = ? and deleted_at is null', ['t1']);
+
+  // Toque duplo: a tela ainda tem a tarefa sem done_at quando o segundo toque chega.
+  const stale = await row();
+  await completeTask(db, stale, ctx);
+  await completeTask(db, stale, ctx);
+  expect(await nexts()).toEqual([{ due_date: '2026-11-15', done_at: null }]);
+
+  // Reabrir e concluir de novo reaproveita a próxima que já existe.
+  await reopenTask(db, 't1');
+  await completeTask(db, await row(), ctx);
+  expect(await nexts()).toEqual([{ due_date: '2026-11-15', done_at: null }]);
+  expect((await row()).done_at).not.toBeNull();
 });
 
 test('cutucar grava a cutucada da tarefa no casal', async () => {

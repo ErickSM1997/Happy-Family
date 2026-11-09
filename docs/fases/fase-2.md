@@ -154,8 +154,8 @@ Com o build de desenvolvimento nos dois e `npx expo start --dev-client` rodando:
 
 | Comando | O que faz | Onde roda |
 |---|---|---|
-| `npm run typecheck`, `npm run lint`, `npm test` | tipos, lint e os 154 testes do app (datas e fusos, repetição, grupos de tarefas, cutucada, listas, Modo à distância, envio da fila, folha de evento) | qualquer sistema |
-| `npm run stack:start` + `npm run test:db` | réplica local (agora com o PowerSync) + 80 testes de banco: privacidade das tabelas novas, regras da cutucada, avisos e lembretes nos dois fusos, mesma repetição do app | Linux (e no CI) |
+| `npm run typecheck`, `npm run lint`, `npm test` | tipos, lint e os 159 testes do app (datas e fusos, repetição, grupos de tarefas, cutucada, listas, Modo à distância, envio da fila, folha de evento) | qualquer sistema |
+| `npm run stack:start` + `npm run test:db` | réplica local (agora com o PowerSync) + 82 testes de banco: privacidade das tabelas novas, regras da cutucada, avisos e lembretes nos dois fusos, mesma repetição do app | Linux (e no CI) |
 | `npm run test:sync` | dois "celulares" de verdade sincronizando: chega em menos de 3 s, offline sobe uma vez só, outro casal nunca recebe, recusa não trava a fila | Linux (e no CI) |
 | `npm run functions:check` | confere a Edge Function de envio com o Deno | qualquer sistema |
 | `npm run e2e` | build web + 13 testes com dois navegadores (incluindo tempo real e offline) + capturas das telas | Linux |
@@ -183,6 +183,7 @@ As datas são relativas ao dia em que a réplica foi criada.
   - na repetição "a cada 2 semanas ou mais", as semanas contam a partir do domingo da semana do início.
 - **Hora digitada:** a hora dos eventos é digitada no formato 20:00, em vez de um seletor de rolagem. Funciona igual no celular e na web.
 - **Versão web:** só serve aos testes. Abrir um endereço interno direto no navegador leva ao Início, porque o app ainda está carregando a sessão. Nos celulares, o toque no aviso abre a tela certa.
+- **Sair sem internet:** sair da conta apaga o banco local deste celular. Se ainda houver alterações que não chegaram ao servidor, o app avisa antes e mostra "Sair mesmo assim".
 - **Plano grátis do PowerSync:** até 50 aparelhos conectados ao mesmo tempo. Acima disso, há o plano pago ou servidor próprio.
 
 ## Próxima fase

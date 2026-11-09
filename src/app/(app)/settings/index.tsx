@@ -1,3 +1,4 @@
+import { usePowerSync } from '@powersync/react';
 import { router } from 'expo-router';
 import { Bell, CalendarHeart, Globe, Globe2, KeyRound, LogOut, Ticket, UserPlus } from 'lucide-react-native';
 import { useState } from 'react';
@@ -21,7 +22,17 @@ export default function Settings() {
   const { remember } = usePendingInvite();
   const [confirmingSignOut, setConfirmingSignOut] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  // Alterações deste celular que ainda não chegaram ao servidor: sair apaga o banco local.
+  const [unsent, setUnsent] = useState(0);
+  const db = usePowerSync();
   const photo = usePhotoUrl(data?.profile.photoPath);
+
+  const askSignOut = () => {
+    setConfirmingSignOut(true);
+    db.getUploadQueueStats()
+      .then((stats) => setUnsent(stats.count))
+      .catch(() => setUnsent(0));
+  };
 
   if (!data?.couple) return <LoadingScreen error={bootstrap.isError} onRetry={() => bootstrap.refetch()} />;
   const { profile, couple, partner } = data;
@@ -112,7 +123,13 @@ export default function Settings() {
               value={t(`common:languages.${i18n.language}`)}
               onPress={() => router.push('/settings/language')}
             />
-            <ListRow icon={LogOut} title={t('profile:account.signOut')} tone="danger" onPress={() => setConfirmingSignOut(true)} />
+            <ListRow
+              icon={LogOut}
+              title={t('profile:account.signOut')}
+              tone="danger"
+              onPress={askSignOut}
+              testID="settings-sign-out"
+            />
           </GlassCard>
         </View>
 
@@ -120,11 +137,14 @@ export default function Settings() {
           <GlassCard>
             <View style={{ gap: space.md }} accessibilityRole="alert">
               <Text variant="title3">{t('profile:account.signOutTitle')}</Text>
-              <Text tone="muted">{t('profile:account.signOutBody')}</Text>
+              <Text tone="muted">
+                {unsent > 0 ? t('profile:account.signOutUnsent', { count: unsent }) : t('profile:account.signOutBody')}
+              </Text>
               <Button
                 variant="danger"
-                label={t('profile:account.signOutConfirm')}
+                label={t(unsent > 0 ? 'profile:account.signOutAnyway' : 'profile:account.signOutConfirm')}
                 loading={signingOut}
+                testID="settings-sign-out-confirm"
                 onPress={async () => {
                   setSigningOut(true);
                   await unregisterPush().catch(() => undefined);
