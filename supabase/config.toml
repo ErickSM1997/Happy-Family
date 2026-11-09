@@ -86,3 +86,8 @@ enable_signup = false
 enabled = false
 client_id = "com.appcasal.app"
 secret = ""
+
+# Envio dos avisos: chamada pelo pg_cron/pg_net com um segredo próprio (PUSH_DISPATCH_SECRET),
+# não com o token de quem usa o app.
+[functions.push-dispatch]
+verify_jwt = false

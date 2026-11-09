@@ -10,6 +10,7 @@ import enCommon from '@/locales/en/common.json';
 import enErrors from '@/locales/en/errors.json';
 import enHome from '@/locales/en/home.json';
 import enLists from '@/locales/en/lists.json';
+import enNotifications from '@/locales/en/notifications.json';
 import enOnboarding from '@/locales/en/onboarding.json';
 import enProfile from '@/locales/en/profile.json';
 import enTasks from '@/locales/en/tasks.json';
@@ -18,6 +19,7 @@ import esCommon from '@/locales/es/common.json';
 import esErrors from '@/locales/es/errors.json';
 import esHome from '@/locales/es/home.json';
 import esLists from '@/locales/es/lists.json';
+import esNotifications from '@/locales/es/notifications.json';
 import esOnboarding from '@/locales/es/onboarding.json';
 import esProfile from '@/locales/es/profile.json';
 import esTasks from '@/locales/es/tasks.json';
@@ -26,19 +28,20 @@ import ptCommon from '@/locales/pt-BR/common.json';
 import ptErrors from '@/locales/pt-BR/errors.json';
 import ptHome from '@/locales/pt-BR/home.json';
 import ptLists from '@/locales/pt-BR/lists.json';
+import ptNotifications from '@/locales/pt-BR/notifications.json';
 import ptOnboarding from '@/locales/pt-BR/onboarding.json';
 import ptProfile from '@/locales/pt-BR/profile.json';
 import ptTasks from '@/locales/pt-BR/tasks.json';
 
 export const DEFAULT_LANGUAGE = 'pt-BR';
-export const NAMESPACES = ['common', 'onboarding', 'home', 'profile', 'errors', 'agenda', 'tasks', 'lists'] as const;
+export const NAMESPACES = ['common', 'onboarding', 'home', 'profile', 'errors', 'agenda', 'tasks', 'lists', 'notifications'] as const;
 
 type Tree = { [key: string]: string | Tree };
 
 export const resources: Record<string, Record<(typeof NAMESPACES)[number], Tree>> = {
-  'pt-BR': { common: ptCommon, onboarding: ptOnboarding, home: ptHome, profile: ptProfile, errors: ptErrors, agenda: ptAgenda, tasks: ptTasks, lists: ptLists },
-  es: { common: esCommon, onboarding: esOnboarding, home: esHome, profile: esProfile, errors: esErrors, agenda: esAgenda, tasks: esTasks, lists: esLists },
-  en: { common: enCommon, onboarding: enOnboarding, home: enHome, profile: enProfile, errors: enErrors, agenda: enAgenda, tasks: enTasks, lists: enLists },
+  'pt-BR': { common: ptCommon, onboarding: ptOnboarding, home: ptHome, profile: ptProfile, errors: ptErrors, agenda: ptAgenda, tasks: ptTasks, lists: ptLists, notifications: ptNotifications },
+  es: { common: esCommon, onboarding: esOnboarding, home: esHome, profile: esProfile, errors: esErrors, agenda: esAgenda, tasks: esTasks, lists: esLists, notifications: esNotifications },
+  en: { common: enCommon, onboarding: enOnboarding, home: enHome, profile: enProfile, errors: enErrors, agenda: enAgenda, tasks: enTasks, lists: enLists, notifications: enNotifications },
 };
 
 function flatten(tree: Tree, prefix: string, out: Set<string>): Set<string> {

@@ -25,6 +25,7 @@
     "node_modules",
     "dist",
     ".stack",
-    "web"
+    "web",
+    "supabase/functions/*/index.ts"
   ]
 }

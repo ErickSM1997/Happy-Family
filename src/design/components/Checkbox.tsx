@@ -12,20 +12,23 @@ export type CheckboxProps = {
   label: string;
   /** Conteúdo extra abaixo do rótulo (ex.: link para ler o documento). */
   children?: ReactNode;
+  /** Mostra, mas não deixa mudar (ex.: tipo de aviso com a chave geral desligada). */
+  disabled?: boolean;
   testID?: string;
 };
 
-export function Checkbox({ checked, onChange, label, children, testID }: CheckboxProps) {
+export function Checkbox({ checked, onChange, label, children, disabled, testID }: CheckboxProps) {
   const { colors, radius, space } = useTheme();
   return (
     <View style={{ flexDirection: 'row', gap: space.md, alignItems: 'flex-start' }}>
       <Pressable
         testID={testID}
         accessibilityRole="checkbox"
-        accessibilityState={{ checked }}
+        accessibilityState={{ checked, disabled: Boolean(disabled) }}
         accessibilityLabel={label}
+        disabled={disabled}
         onPress={() => onChange(!checked)}
-        style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, flex: 1, minHeight: MIN_TOUCH }}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, flex: 1, minHeight: MIN_TOUCH, opacity: disabled ? 0.45 : 1 }}
       >
         <View
           style={{

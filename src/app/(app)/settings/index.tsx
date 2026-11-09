@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { CalendarHeart, Globe, Globe2, KeyRound, LogOut, Ticket, UserPlus } from 'lucide-react-native';
+import { Bell, CalendarHeart, Globe, Globe2, KeyRound, LogOut, Ticket, UserPlus } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -12,6 +12,7 @@ import { AppScreen } from '@/features/shell/AppScreen';
 import { LoadingScreen } from '@/features/shell/LoadingScreen';
 import { useMe } from '@/features/shell/useMe';
 import { formatLongDate } from '@/lib/format';
+import { unregisterPush } from '@/lib/notifications/register';
 
 export default function Settings() {
   const { t, i18n } = useTranslation();
@@ -100,6 +101,12 @@ export default function Settings() {
           <GlassCard padding={space.lg}>
             <ListRow icon={KeyRound} title={t('profile:account.signIn')} onPress={() => router.push('/settings/sign-in')} />
             <ListRow
+              icon={Bell}
+              title={t('notifications:settings.row')}
+              onPress={() => router.push('/settings/notifications')}
+              testID="settings-notifications"
+            />
+            <ListRow
               icon={Globe}
               title={t('profile:account.language')}
               value={t(`common:languages.${i18n.language}`)}
@@ -120,6 +127,7 @@ export default function Settings() {
                 loading={signingOut}
                 onPress={async () => {
                   setSigningOut(true);
+                  await unregisterPush().catch(() => undefined);
                   await signOut();
                 }}
               />

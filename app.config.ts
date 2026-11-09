@@ -51,12 +51,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     output: 'single',
     bundler: 'metro',
   },
-  plugins: ['expo-router', ['expo-splash-screen', { backgroundColor: '#17110E' }]],
+  plugins: ['expo-router', ['expo-splash-screen', { backgroundColor: '#17110E' }], ['expo-notifications', { color: '#F27B5E' }]],
   experiments: {
     typedRoutes: true,
     reactCompiler: true,
   },
   extra: {
     inviteBaseUrl,
+    // Projeto no EAS (avisos pelo Expo Push): `eas init` mostra o id; guarde em EAS_PROJECT_ID.
+    ...(process.env.EAS_PROJECT_ID ? { eas: { projectId: process.env.EAS_PROJECT_ID } } : {}),
   },
 });

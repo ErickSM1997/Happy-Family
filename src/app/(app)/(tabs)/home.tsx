@@ -9,6 +9,7 @@ import { usePeople, useOccurrences, useViewerTz } from '@/features/agenda/useAge
 import { dayNumberTogether } from '@/features/couple/days';
 import { usePhotoUrl } from '@/features/couple/photo';
 import { DistanceCard } from '@/features/distance/DistanceCard';
+import { PushPrompt } from '@/features/home/components/PushPrompt';
 import { Shortcuts } from '@/features/home/components/Shortcuts';
 import { TodayCard } from '@/features/home/components/TodayCard';
 import { milestoneOn } from '@/features/home/milestones';
@@ -137,6 +138,8 @@ function HomeContent() {
             </View>
           </GlassCard>
         ) : null}
+
+        {partner ? <PushPrompt /> : null}
 
         <TodayCard
           people={people}

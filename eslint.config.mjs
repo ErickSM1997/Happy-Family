@@ -24,7 +24,7 @@ const TEXT_ATTRIBUTES = [
 export default defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*', '.expo/*', '.stack/*', 'web/*', 'coverage/*', 'e2e/.results/*', 'e2e/screenshots/*', 'public/@powersync/*'],
+    ignores: ['dist/*', '.expo/*', '.stack/*', 'web/*', 'coverage/*', 'e2e/.results/*', 'e2e/screenshots/*', 'public/@powersync/*', 'supabase/functions/*/index.ts'],
   },
   {
     // i18next documenta o uso pelo export padrão (i18next.t, i18next.changeLanguage).

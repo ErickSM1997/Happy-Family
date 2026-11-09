@@ -15,6 +15,8 @@ import { PendingInviteProvider, usePendingInvite } from '@/features/onboarding/p
 import { appFonts, ThemeProvider, ToastProvider, useTheme } from '@/design';
 import { availableLanguages, i18next, initI18n, setLanguage } from '@/lib/i18n';
 import { createQueryClient, wireQueryToDevice } from '@/lib/network';
+import { pushPermission, registerForPush } from '@/lib/notifications/register';
+import { configureForegroundNotifications, useNotificationRouting } from '@/lib/notifications/routing';
 import { PowerSyncGate } from '@/lib/powersync/PowerSyncGate';
 
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -27,6 +29,8 @@ export const unstable_settings = { anchor: 'index' };
  * Três áreas protegidas: entrar (sem sessão), onboarding (com sessão) e o app em si
  * (com consentimento, nome e espaço). Mudou o estado, o roteador leva para o lugar certo.
  */
+configureForegroundNotifications();
+
 function RootNavigator() {
   const { colors, scheme } = useTheme();
   const { session, loading } = useSession();
@@ -46,6 +50,15 @@ function RootNavigator() {
     const tz = deviceTimeZone();
     if (data.profile.timezone !== tz) updateProfile(data.userId, { timezone: tz });
   }, [data]);
+
+  // Avisos: tocar abre a tela certa; com permissão já dada, renova o registro deste aparelho.
+  useNotificationRouting(onboarded);
+  useEffect(() => {
+    if (!onboarded) return;
+    pushPermission()
+      .then((status) => (status === 'granted' ? registerForPush(i18next.t('notifications:channel')) : null))
+      .catch(() => undefined);
+  }, [onboarded]);
 
   const ready = !loading && inviteLoaded;
   useEffect(() => {

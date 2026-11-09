@@ -1,0 +1,30 @@
+{
+  "channel": "Avisos",
+  "settings": {
+    "row": "Notificações",
+    "title": "Notificações",
+    "deviceOn": "Os avisos estão ligados neste celular.",
+    "deviceOff": "Os avisos estão desligados nos ajustes do celular.",
+    "openSettings": "Abrir ajustes do celular",
+    "deviceAsk": "Ative para receber os avisos neste celular.",
+    "enable": "Ativar avisos",
+    "web": "Os avisos chegam no app instalado no celular.",
+    "all": "Receber avisos",
+    "allHint": "Desligar aqui pausa todos os avisos, em todos os seus aparelhos.",
+    "typesTitle": "O que avisar",
+    "types": {
+      "task_assigned": "Tarefa passada para você",
+      "task_completed": "Tarefa concluída pelo seu par",
+      "task_nudge": "Cutucadas",
+      "event_reminder": "Lembretes de eventos",
+      "important_date": "Datas importantes",
+      "milestone": "Datas redondas do casal"
+    }
+  },
+  "prompt": {
+    "title": "Quer receber os avisos?",
+    "body": "Saiba na hora quando seu par concluir uma tarefa, te cutucar ou quando um evento estiver chegando.",
+    "enable": "Ativar avisos",
+    "later": "Agora não"
+  }
+}
