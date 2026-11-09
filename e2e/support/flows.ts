@@ -6,11 +6,16 @@ export const uniqueEmail = (name: string) =>
   `${name.toLowerCase()}.${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}@exemplo.com`;
 
 /** Último código de 6 dígitos que chegou na caixa local para `email`. */
-export async function latestCode(email: string): Promise<string> {
+async function mailbox(email: string): Promise<{ text: string }[]> {
+  const res = await fetch(`${MAIL_URL}/messages?to=${encodeURIComponent(email)}`);
+  return (await res.json()) as { text: string }[];
+}
+
+/** Código do último e-mail; com `after`, espera chegar um e-mail novo (contas fixas, como as do exemplo). */
+export async function latestCode(email: string, after = 0): Promise<string> {
   for (let i = 0; i < 40; i++) {
-    const res = await fetch(`${MAIL_URL}/messages?to=${encodeURIComponent(email)}`);
-    const messages = (await res.json()) as { text: string }[];
-    const code = messages.at(-1)?.text.match(/\b\d{6}\b/)?.[0];
+    const messages = await mailbox(email);
+    const code = messages.length > after ? messages.at(-1)?.text.match(/\b\d{6}\b/)?.[0] : undefined;
     if (code) return code;
     await new Promise((r) => setTimeout(r, 250));
   }
@@ -19,10 +24,30 @@ export async function latestCode(email: string): Promise<string> {
 
 /** Da tela de e-mail até o código digitado. */
 export async function signInWithEmail(page: Page, email: string) {
+  const before = (await mailbox(email)).length;
   await page.getByTestId('email-input').fill(email);
-  await page.getByTestId('email-submit').click();
-  await expect(page.getByText('Confira seu e-mail')).toBeVisible();
-  await page.getByLabel('Código de 6 dígitos').fill(await latestCode(email));
+  // O Auth aceita um código por minuto por e-mail: em contas fixas, espera a vez e tenta de novo.
+  // (Tentativas recusadas não mandam e-mail, então `before` continua valendo.)
+  const sent = page.getByText('Confira seu e-mail');
+  for (let attempt = 0; attempt < 16; attempt++) {
+    await page.getByTestId('email-submit').click({ timeout: 5_000 }).catch(() => undefined);
+    const ok = await sent
+      .waitFor({ state: 'visible', timeout: 4_000 })
+      .then(() => true)
+      .catch(() => false);
+    if (ok) break;
+    await page.waitForTimeout(5_000);
+  }
+  await expect(sent).toBeVisible();
+  await page.getByLabel('Código de 6 dígitos').fill(await latestCode(email, before));
+}
+
+/** Conta que já existe (ex.: Ana e Bruno do exemplo): da abertura até o Início. */
+export async function signInExisting(page: Page, email: string) {
+  await page.goto('/');
+  await page.getByTestId('welcome-start').click();
+  await signInWithEmail(page, email);
+  await expect(page.getByTestId('home')).toBeVisible({ timeout: 20_000 });
 }
 
 export async function acceptConsent(page: Page) {

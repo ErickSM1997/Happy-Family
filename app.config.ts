@@ -51,7 +51,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     output: 'single',
     bundler: 'metro',
   },
-  plugins: ['expo-router', ['expo-splash-screen', { backgroundColor: '#17110E' }], ['expo-notifications', { color: '#F27B5E' }]],
+  plugins: [
+    // Web: um pacote só (a versão web serve aos testes de ponta a ponta, inclusive offline).
+    ['expo-router', { asyncRoutes: { web: false } }],
+    ['expo-splash-screen', { backgroundColor: '#17110E' }],
+    ['expo-notifications', { color: '#F27B5E' }],
+  ],
   experiments: {
     typedRoutes: true,
     reactCompiler: true,

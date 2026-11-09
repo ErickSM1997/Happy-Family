@@ -54,6 +54,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   );
 }
 
+/** Altura da barra de abas (ou do botão no rodapé de uma folha) que o aviso não pode cobrir. */
+const TOAST_LIFT = 72;
+
 function ToastView({ toast, onDone }: { toast: ToastOptions; onDone: () => void }) {
   const { colors, radius, space, shadow } = useTheme();
   const insets = useSafeAreaInsets();
@@ -62,7 +65,8 @@ function ToastView({ toast, onDone }: { toast: ToastOptions; onDone: () => void 
       entering={FadeInDown}
       exiting={FadeOutDown}
       pointerEvents="box-none"
-      style={{ position: 'absolute', start: 0, end: 0, bottom: insets.bottom + space.xl, alignItems: 'center' }}
+      // Acima da barra de abas e dos botões fixos no rodapé das folhas.
+      style={{ position: 'absolute', start: 0, end: 0, bottom: insets.bottom + space.xl + TOAST_LIFT, alignItems: 'center' }}
     >
       <View
         accessibilityLiveRegion="polite"

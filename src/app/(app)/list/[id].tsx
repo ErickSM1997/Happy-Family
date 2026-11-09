@@ -151,6 +151,8 @@ function ListContent({ list, people }: { list: ListRow; people: People }) {
               <ListItemRow item={item} people={people} onToggle={(i) => toggleItem(db, i)} onDelete={onDelete} onMove={onMove} />
             )}
             style={{ flex: 1 }}
+            // Listas da casa são curtas: desenha tudo de uma vez (busca na página e leitor de tela acham qualquer item).
+            initialNumToRender={80}
             keyboardShouldPersistTaps="handled"
           />
         )}
