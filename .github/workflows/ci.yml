@@ -31,8 +31,14 @@ jobs:
       - name: Réplica local do Supabase
         run: npm run stack:start
 
-      - name: Testes do banco (privacidade, pareamento, convites)
+      - name: Testes do banco (privacidade, pareamento, convites, cutucada, avisos)
         run: npm run test:db
 
-      - name: Código por e-mail de ponta a ponta
+      - name: Sincronização com dois clientes (PowerSync)
+        run: npm run test:sync
+
+      - name: Edge Function de envio (Deno)
+        run: npm run functions:check
+
+      - name: Código por e-mail e PowerSync de ponta a ponta
         run: npm run stack:smoke

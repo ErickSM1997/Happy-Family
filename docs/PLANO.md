@@ -1,13 +1,13 @@
 # Plano — [NOME DO APP], app para casais
 
-*7 de novembro de 2026 · versão 1.2 · diferenciais escolhidos: Modo à distância e Retrospectiva do mês · Fase 1 concluída (detalhes em `docs/fases/fase-1.md`)*
+*8 de novembro de 2026 · versão 1.3 · diferenciais escolhidos: Modo à distância e Retrospectiva do mês · Fases 1 e 2 concluídas (detalhes em `docs/fases/`)*
 
 ## Resumo
 
 - **O que é:** um app de organização com afeto para casais (agenda, tarefas, listas, desejos, dinheiro e rituais diários). Fiel ao Krivo em escopo, regras e fluxos; original em nome, visual e textos.
 - **Como:** Expo SDK 58 (React Native 0.88), TypeScript e Expo Router no app; Supabase (Postgres, Auth, Storage, Realtime e Edge Functions) no servidor; PowerSync para funcionar offline e sincronizar em segundos; RevenueCat para a assinatura do casal.
 - **Ordem:** 7 fases, cada uma entregue funcionando, com testes automatizados e instruções para rodar com dois usuários.
-- **O que preciso de você agora:** criar o projeto no Supabase e a conta na Brevo (passo a passo em `docs/fases/fase-1.md`) para testar em dois celulares; depois, seguir para a Fase 2.
+- **O que preciso de você agora:** para testar a Fase 2 nos celulares, criar a instância no PowerSync, o projeto no EAS (build de desenvolvimento) e o projeto no Firebase (avisos no Android), com o passo a passo em `docs/fases/fase-2.md`; depois, seguir para a Fase 3.
 
 ## 1. Arquitetura
 
@@ -159,10 +159,11 @@ Meu ambiente não tem iPhone nem Android. Por isso:
 | Quando | Conta | Para quê | Para começar |
 |---|---|---|---|
 | Fim da Fase 1 | Supabase | banco, login, fotos, funções | plano grátis |
-| Fim da Fase 1 | Expo | rodar nos celulares e gerar builds | plano grátis; a Fase 1 roda no app Expo Go |
+| Fim da Fase 1 | Expo | rodar nos celulares e gerar builds | plano grátis; a Fase 1 roda no Expo Go, a partir da Fase 2 com build de desenvolvimento |
 | Fim da Fase 1 | Brevo | e-mail com o código de entrada | plano grátis |
 | Fim da Fase 1 | Domínio próprio | link de convite que abre o app ou a loja certa | registro anual |
 | Fase 2 | PowerSync | offline e sincronização | grátis até 50 aparelhos conectados ao mesmo tempo; depois, a partir de US$ 49/mês ou servidor próprio |
+| Fase 2 | Firebase | entrega dos avisos no Android (FCM, pelo Expo Push) | plano grátis |
 | Fase 2 | Apple Developer | instalar builds de teste no iPhone e publicar | pago |
 | Fase 6 | RevenueCat | assinaturas nas duas lojas | plano grátis |
 | Fase 7 | Google Play Console | publicar no Android | pago |
