@@ -5,16 +5,19 @@ import { getLocales } from 'expo-localization';
 import i18next from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
+import enAgenda from '@/locales/en/agenda.json';
 import enCommon from '@/locales/en/common.json';
 import enErrors from '@/locales/en/errors.json';
 import enHome from '@/locales/en/home.json';
 import enOnboarding from '@/locales/en/onboarding.json';
 import enProfile from '@/locales/en/profile.json';
+import esAgenda from '@/locales/es/agenda.json';
 import esCommon from '@/locales/es/common.json';
 import esErrors from '@/locales/es/errors.json';
 import esHome from '@/locales/es/home.json';
 import esOnboarding from '@/locales/es/onboarding.json';
 import esProfile from '@/locales/es/profile.json';
+import ptAgenda from '@/locales/pt-BR/agenda.json';
 import ptCommon from '@/locales/pt-BR/common.json';
 import ptErrors from '@/locales/pt-BR/errors.json';
 import ptHome from '@/locales/pt-BR/home.json';
@@ -22,14 +25,14 @@ import ptOnboarding from '@/locales/pt-BR/onboarding.json';
 import ptProfile from '@/locales/pt-BR/profile.json';
 
 export const DEFAULT_LANGUAGE = 'pt-BR';
-export const NAMESPACES = ['common', 'onboarding', 'home', 'profile', 'errors'] as const;
+export const NAMESPACES = ['common', 'onboarding', 'home', 'profile', 'errors', 'agenda'] as const;
 
 type Tree = { [key: string]: string | Tree };
 
 export const resources: Record<string, Record<(typeof NAMESPACES)[number], Tree>> = {
-  'pt-BR': { common: ptCommon, onboarding: ptOnboarding, home: ptHome, profile: ptProfile, errors: ptErrors },
-  es: { common: esCommon, onboarding: esOnboarding, home: esHome, profile: esProfile, errors: esErrors },
-  en: { common: enCommon, onboarding: enOnboarding, home: enHome, profile: enProfile, errors: enErrors },
+  'pt-BR': { common: ptCommon, onboarding: ptOnboarding, home: ptHome, profile: ptProfile, errors: ptErrors, agenda: ptAgenda },
+  es: { common: esCommon, onboarding: esOnboarding, home: esHome, profile: esProfile, errors: esErrors, agenda: esAgenda },
+  en: { common: enCommon, onboarding: enOnboarding, home: enHome, profile: enProfile, errors: enErrors, agenda: enAgenda },
 };
 
 function flatten(tree: Tree, prefix: string, out: Set<string>): Set<string> {

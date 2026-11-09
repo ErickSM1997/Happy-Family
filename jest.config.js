@@ -17,7 +17,11 @@ module.exports = {
       preset: 'jest-expo',
       resolver: 'react-native-reanimated/jest/resolver',
       testMatch: ['<rootDir>/src/**/*.test.ts?(x)'],
-      moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1' },
+      moduleNameMapper: {
+        '^@/(.*)$': '<rootDir>/src/$1',
+        // Ícones: a versão CommonJS (a ESM vem como .mjs, que o Jest do Expo não transforma).
+        '^lucide-react-native$': '<rootDir>/node_modules/lucide-react-native/dist/cjs/lucide-react-native.js',
+      },
       setupFiles: ['<rootDir>/jest.setup.js'],
       transformIgnorePatterns,
       modulePathIgnorePatterns,

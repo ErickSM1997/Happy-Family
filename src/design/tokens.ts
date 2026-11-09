@@ -179,3 +179,29 @@ export const sizes = {
   iconButton: 44,
   icon: 22,
 } as const;
+
+export type CategoryColorKey = 'coral' | 'amber' | 'rose' | 'plum' | 'sky' | 'teal' | 'olive' | 'slate';
+
+/** Cores das categorias da agenda (e dos desejos): `fill` em pontos e barras, `ink` em texto. */
+export const categoryColors: Record<ColorScheme, Record<CategoryColorKey, { fill: string; ink: string }>> = {
+  dark: {
+    coral: { fill: '#FF8C70', ink: '#FFAD97' },
+    amber: { fill: '#F4B651', ink: '#F6C26F' },
+    rose: { fill: '#F28DAA', ink: '#F8AAC1' },
+    plum: { fill: '#C49BE8', ink: '#D3B4F0' },
+    sky: { fill: '#7FB8F0', ink: '#9DCAF5' },
+    teal: { fill: '#5CC8B4', ink: '#7DD6C5' },
+    olive: { fill: '#B5C46A', ink: '#C6D28A' },
+    slate: { fill: '#A9B4C2', ink: '#BFC8D3' },
+  },
+  light: {
+    coral: { fill: '#E8694B', ink: '#A9402A' },
+    amber: { fill: '#D9902A', ink: '#8C5600' },
+    rose: { fill: '#D45C84', ink: '#A3375E' },
+    plum: { fill: '#9B6BC8', ink: '#6F3FA0' },
+    sky: { fill: '#3D8FD6', ink: '#1F5F9E' },
+    teal: { fill: '#2A9C88', ink: '#1B6E5F' },
+    olive: { fill: '#7F8F2E', ink: '#556018' },
+    slate: { fill: '#6E7B8C', ink: '#4A5563' },
+  },
+};

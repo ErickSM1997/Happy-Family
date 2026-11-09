@@ -1,0 +1,173 @@
+{
+  "title": "Agenda",
+  "views": {
+    "label": "Visão da agenda",
+    "month": "Mês",
+    "week": "Semana",
+    "list": "Lista"
+  },
+  "nav": {
+    "previousMonth": "Mês anterior",
+    "nextMonth": "Próximo mês",
+    "previousWeek": "Semana anterior",
+    "nextWeek": "Próxima semana",
+    "today": "Hoje"
+  },
+  "day": {
+    "a11y_one": "{{date}}, {{count}} compromisso",
+    "a11y_other": "{{date}}, {{count}} compromissos",
+    "a11yEmpty": "{{date}}, livre",
+    "today": "hoje",
+    "empty": "Nada marcado para este dia.",
+    "add": "Adicionar neste dia",
+    "free": "Livre"
+  },
+  "list": {
+    "emptyTitle": "A agenda de vocês está livre",
+    "emptyBody": "Marquem o próximo encontro, uma viagem ou aquela data que não pode passar em branco.",
+    "add": "Criar evento",
+    "heading": "Próximos 60 dias"
+  },
+  "error": {
+    "title": "Não deu para abrir a agenda",
+    "body": "Tente de novo em instantes. O que vocês já marcaram continua salvo."
+  },
+  "allDay": "Dia inteiro",
+  "timeRange": "{{start}}–{{end}}",
+  "partnerTime": "{{time}} para {{name}}",
+  "untilDate": "até {{date}}",
+  "kinds": {
+    "label": "Tipo",
+    "event": "Evento",
+    "birthday": "Aniversário",
+    "anniversary": "Data do casal",
+    "trip": "Viagem",
+    "reunion": "Reencontro"
+  },
+  "owner": {
+    "label": "De quem é",
+    "mine": "Meu",
+    "partner": "De {{name}}",
+    "partner_she": "Da {{name}}",
+    "partner_he": "Do {{name}}",
+    "partnerFallback": "Do seu par",
+    "ours": "Dos dois",
+    "soloHint": "Quando seu par entrar no app, dá para marcar o que é de cada um."
+  },
+  "derived": {
+    "birthdayOf": "Aniversário de {{name}}",
+    "myBirthday": "Seu aniversário",
+    "together_one": "{{count}} ano juntos",
+    "together_other": "{{count}} anos juntos",
+    "beginning": "O dia em que tudo começou"
+  },
+  "repeat": {
+    "label": "Repetir",
+    "none": "Não repete",
+    "daily": "Todo dia",
+    "weekly": "Toda semana",
+    "monthly": "Todo mês",
+    "yearly": "Todo ano",
+    "every": "A cada",
+    "everyValue": "A cada {{count}}",
+    "units": {
+      "daily_one": "dia",
+      "daily_other": "dias",
+      "weekly_one": "semana",
+      "weekly_other": "semanas",
+      "monthly_one": "mês",
+      "monthly_other": "meses",
+      "yearly_one": "ano",
+      "yearly_other": "anos"
+    },
+    "summary": {
+      "daily_one": "Todo dia",
+      "daily_other": "A cada {{count}} dias",
+      "weekly_one": "Toda semana",
+      "weekly_other": "A cada {{count}} semanas",
+      "monthly_one": "Todo mês",
+      "monthly_other": "A cada {{count}} meses",
+      "yearly_one": "Todo ano",
+      "yearly_other": "A cada {{count}} anos"
+    },
+    "onDays": "Nos dias",
+    "decrease": "Menos",
+    "increase": "Mais",
+    "ends": "Termina em uma data",
+    "until": "Até"
+  },
+  "reminders": {
+    "label": "Lembretes",
+    "none": "Sem lembrete",
+    "atTime": "Na hora",
+    "hour": "1 hora antes",
+    "day": "1 dia antes",
+    "week": "1 semana antes",
+    "allDayHint": "Em eventos de dia inteiro, o aviso chega às 9h no fuso de cada um."
+  },
+  "form": {
+    "newTitle": "Novo evento",
+    "editTitle": "Editar evento",
+    "title": "Nome",
+    "titlePlaceholder": "Ex.: Jantar com a família",
+    "allDay": "Dia inteiro",
+    "start": "Começa",
+    "end": "Termina",
+    "date": "Data",
+    "time": "Hora",
+    "timePlaceholder": "20:00",
+    "changeDate": "Trocar a data",
+    "location": "Local",
+    "locationPlaceholder": "Onde vai ser?",
+    "notes": "Notas",
+    "notesPlaceholder": "Algum detalhe para não esquecer",
+    "category": "Categoria",
+    "noCategory": "Sem categoria",
+    "newCategory": "Nova categoria",
+    "save": "Salvar",
+    "saved": "Evento salvo.",
+    "delete": "Excluir evento",
+    "deleted": "Evento excluído.",
+    "undo": "Desfazer",
+    "notFound": "Esse evento não existe mais.",
+    "errors": {
+      "title_required": "Dê um nome ao evento.",
+      "title_tooLong": "Use até 120 letras.",
+      "time_invalid": "Escreva a hora assim: 20:00.",
+      "end_beforeStart": "O fim precisa ser depois do começo.",
+      "until_beforeStart": "A repetição precisa terminar depois do começo."
+    }
+  },
+  "detail": {
+    "edit": "Editar",
+    "delete": "Excluir",
+    "when": "Quando",
+    "repeat": "Repete",
+    "reminders": "Lembretes",
+    "location": "Local",
+    "notes": "Notas",
+    "category": "Categoria",
+    "owner": "De quem é",
+    "close": "Fechar"
+  },
+  "category": {
+    "newTitle": "Nova categoria",
+    "editTitle": "Editar categoria",
+    "name": "Nome",
+    "namePlaceholder": "Ex.: Casa, Trabalho, Família",
+    "nameRequired": "Dê um nome à categoria.",
+    "color": "Cor",
+    "colors": {
+      "coral": "Coral",
+      "amber": "Âmbar",
+      "rose": "Rosa",
+      "plum": "Ameixa",
+      "sky": "Céu",
+      "teal": "Verde-água",
+      "olive": "Oliva",
+      "slate": "Ardósia"
+    },
+    "save": "Salvar categoria",
+    "saved": "Categoria criada."
+  }
+}

@@ -35,6 +35,9 @@
   },
   "tabs": {
     "home": "Início",
+    "calendar": "Agenda",
+    "todo": "Afazeres",
+    "us": "Nós",
     "more": "Mais",
     "label": "Navegação principal"
   },

@@ -8,7 +8,7 @@ export type TabId = 'home' | 'calendar' | 'todo' | 'us' | 'more';
  */
 export const TABS: readonly { id: TabId; enabled: boolean; icon: LucideIcon }[] = [
   { id: 'home', enabled: true, icon: House },
-  { id: 'calendar', enabled: false, icon: CalendarDays },
+  { id: 'calendar', enabled: true, icon: CalendarDays },
   { id: 'todo', enabled: false, icon: ListChecks },
   { id: 'us', enabled: false, icon: Heart },
   { id: 'more', enabled: true, icon: Ellipsis },

@@ -141,3 +141,52 @@ export function IllustrationCelebrate(props: IllustrationProps) {
     </Frame>
   );
 }
+
+/** Agenda livre: um calendário com dois dias marcados, um de cada. */
+export function IllustrationCalendar(props: IllustrationProps) {
+  const ink = useInk();
+  return (
+    <Frame {...props}>
+      <Rect x={40} y={34} width={120} height={104} rx={18} stroke={ink.line} strokeWidth={4} />
+      <Path d="M40 62 H160 M70 24 V44 M130 24 V44" stroke={ink.line} strokeWidth={4} />
+      <Circle cx={66} cy={86} r={4} fill={ink.soft} />
+      <Circle cx={100} cy={86} r={4} fill={ink.soft} />
+      <Circle cx={134} cy={86} r={11} fill={ink.one} fillOpacity={ink.fillOpacity + 0.3} />
+      <Circle cx={66} cy={114} r={11} fill={ink.two} fillOpacity={ink.fillOpacity + 0.3} />
+      <Circle cx={100} cy={114} r={4} fill={ink.soft} />
+      <Path d="M134 108 c3 -5 10 -5 10 1 c0 5 -10 10 -10 10 c0 0 -10 -5 -10 -10 c0 -6 7 -6 10 -1z" fill={ink.accent} stroke={ink.accent} strokeWidth={2} />
+    </Frame>
+  );
+}
+
+/** Afazeres em dia: uma prancheta com dois itens feitos, um de cada. */
+export function IllustrationTasks(props: IllustrationProps) {
+  const ink = useInk();
+  return (
+    <Frame {...props}>
+      <Rect x={52} y={30} width={96} height={114} rx={18} stroke={ink.line} strokeWidth={4} />
+      <Rect x={80} y={22} width={40} height={18} rx={8} fill={ink.accent} fillOpacity={0.25} stroke={ink.line} strokeWidth={4} />
+      <Circle cx={76} cy={70} r={10} fill={ink.one} fillOpacity={ink.fillOpacity + 0.3} />
+      <Path d="M71 70 l4 4 l7 -8" stroke={ink.line} strokeWidth={3} />
+      <Path d="M94 70 H128" stroke={ink.soft} strokeWidth={4} />
+      <Circle cx={76} cy={100} r={10} fill={ink.two} fillOpacity={ink.fillOpacity + 0.3} />
+      <Path d="M71 100 l4 4 l7 -8" stroke={ink.line} strokeWidth={3} />
+      <Path d="M94 100 H122" stroke={ink.soft} strokeWidth={4} />
+      <Path d="M150 46 l6 -10 M160 58 l12 -4 M156 72 l10 6" stroke={ink.accent} strokeWidth={3} />
+    </Frame>
+  );
+}
+
+/** Listas: uma sacola com dois itens saindo, um de cada. */
+export function IllustrationLists(props: IllustrationProps) {
+  const ink = useInk();
+  return (
+    <Frame {...props}>
+      <Path d="M50 70 H150 L140 140 H60 Z" stroke={ink.line} strokeWidth={4} />
+      <Path d="M78 70 V58 a22 22 0 0 1 44 0 V70" stroke={ink.line} strokeWidth={4} />
+      <Rect x={70} y={40} width={22} height={44} rx={8} fill={ink.one} fillOpacity={ink.fillOpacity + 0.3} stroke={ink.line} strokeWidth={3} />
+      <Circle cx={122} cy={58} r={16} fill={ink.two} fillOpacity={ink.fillOpacity + 0.3} stroke={ink.line} strokeWidth={3} />
+      <Path d="M76 104 H124 M84 122 H116" stroke={ink.soft} strokeWidth={4} />
+    </Frame>
+  );
+}
