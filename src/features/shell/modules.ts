@@ -15,7 +15,7 @@ export const TABS: readonly { id: TabId; enabled: boolean; icon: LucideIcon }[] 
 ];
 
 /** O botão "+" de criação rápida aparece quando houver algo para criar (Fase 2). */
-export const QUICK_CREATE_ENABLED = false;
+export const QUICK_CREATE_ENABLED = true;
 
 /** Altura reservada no fim das telas com abas (barra flutuante). */
 export const TAB_BAR_SPACE = 88;

@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { CalendarHeart, Globe, KeyRound, LogOut, Ticket, UserPlus } from 'lucide-react-native';
+import { CalendarHeart, Globe, Globe2, KeyRound, LogOut, Ticket, UserPlus } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -63,6 +63,13 @@ export default function Settings() {
                   title={t('profile:couple.startDate')}
                   subtitle={formatLongDate(couple.startedOn, i18n.language)}
                   onPress={() => router.push('/settings/start-date')}
+                />
+                <ListRow
+                  icon={Globe2}
+                  title={t('profile:distance.row')}
+                  subtitle={t(couple.distanceMode ? 'profile:distance.rowOn' : 'profile:distance.rowOff')}
+                  onPress={() => router.push('/settings/distance')}
+                  testID="settings-distance"
                 />
               </>
             ) : (

@@ -1,9 +1,10 @@
 import { supabase } from '@/lib/supabase';
 
-import { acceptInvite, createSpace, mapInviteError } from './couple-api';
+import { acceptInvite, createSpace, mapInviteError, updateCouple, updateProfile } from './couple-api';
 
-jest.mock('@/lib/supabase', () => ({ supabase: { rpc: jest.fn() } }));
+jest.mock('@/lib/supabase', () => ({ supabase: { rpc: jest.fn(), from: jest.fn() } }));
 const rpc = supabase.rpc as unknown as jest.Mock;
+const from = supabase.from as unknown as jest.Mock;
 
 beforeEach(() => rpc.mockReset());
 
@@ -38,4 +39,16 @@ test('createSpace maps invalid_date from the server', async () => {
   rpc.mockResolvedValueOnce({ data: 'c1', error: null });
   await expect(createSpace('2020-01-01', 'America/Sao_Paulo')).resolves.toEqual({ ok: true, value: 'c1' });
   expect(rpc).toHaveBeenLastCalledWith('create_space', { p_started_on: '2020-01-01', p_timezone: 'America/Sao_Paulo' });
+});
+
+test('Modo à distância: horário do dia vai para o perfil e a chave para o casal', async () => {
+  const eq = jest.fn(async () => ({ error: null }));
+  const update = jest.fn(() => ({ eq }));
+  from.mockReturnValue({ update });
+  await expect(updateProfile('u1', { awakeFrom: '07:30', awakeUntil: '00:30' })).resolves.toEqual({ ok: true, value: undefined });
+  expect(from).toHaveBeenLastCalledWith('profiles');
+  expect(update).toHaveBeenLastCalledWith({ awake_from: '07:30', awake_until: '00:30' });
+  await updateCouple('c1', { distanceMode: true });
+  expect(from).toHaveBeenLastCalledWith('couples');
+  expect(update).toHaveBeenLastCalledWith({ distance_mode: true });
 });

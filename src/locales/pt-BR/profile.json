@@ -54,5 +54,21 @@
     "title": "Idioma do app",
     "body": "Outros idiomas aparecem aqui assim que estiverem prontos.",
     "changed": "Idioma atualizado."
+  },
+  "distance": {
+    "row": "Modo à distância",
+    "rowOn": "Ligado",
+    "rowOff": "Desligado",
+    "title": "Modo à distância",
+    "body": "Para quem vive em cidades ou países diferentes: o Início mostra os dois relógios, a melhor hora para se falarem e a contagem para o próximo reencontro. Os lembretes de dia inteiro chegam às 9h no fuso de cada um.",
+    "toggle": "Ligar para o casal",
+    "awakeTitle": "Seu dia",
+    "awakeBody": "Quando você costuma estar acordado. Seu par ajusta o dele no próprio celular.",
+    "from": "Começa às",
+    "until": "Termina às",
+    "save": "Salvar",
+    "saved": "Pronto, guardado.",
+    "timeInvalid": "Escreva a hora assim: 07:30.",
+    "error": "Não deu para salvar agora. Confira a internet e tente de novo."
   }
 }

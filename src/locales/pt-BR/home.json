@@ -14,5 +14,57 @@
   "loadError": {
     "title": "Não conseguimos abrir o início",
     "body": "Pode ter sido a conexão. Seus dados continuam salvos."
+  },
+  "today": {
+    "title": "Hoje",
+    "empty": "Nada marcado para hoje.",
+    "emptyHint": "Que tal aproveitar para planejar algo a dois?",
+    "seeAgenda": "Ver agenda",
+    "seeTasks": "Ver afazeres",
+    "overdue": "Atrasada",
+    "done": "Feita",
+    "more_one": "E mais {{count}} item",
+    "more_other": "E mais {{count}} itens"
+  },
+  "shortcuts": {
+    "label": "Criar rápido",
+    "task": "Tarefa",
+    "event": "Evento",
+    "item": "Item de lista"
+  },
+  "milestone": {
+    "days": "{{count}} dias juntos!",
+    "years_one": "{{count}} ano juntos!",
+    "years_other": "{{count}} anos juntos!",
+    "body": "Uma data redonda merece ser lembrada. Que tal comemorar do jeito de vocês?"
+  },
+  "distance": {
+    "title": "Modo à distância",
+    "clocksA11y": "Agora são {{mine}} para você e {{theirs}} para {{name}}.",
+    "you": "Você",
+    "best": "Melhor hora para se falarem hoje: {{start}}–{{end}} (no seu horário).",
+    "none": "Hoje os horários de vocês não se cruzam.",
+    "countdownDays_one": "Falta {{count}} dia para o reencontro",
+    "countdownDays_other": "Faltam {{count}} dias para o reencontro",
+    "countdownHours_one": "Falta {{count}} hora para o reencontro",
+    "countdownHours_other": "Faltam {{count}} horas para o reencontro",
+    "countdownNow": "O reencontro é hoje!",
+    "noReunion": "Marquem a data do próximo reencontro e acompanhem a contagem aqui.",
+    "planReunion": "Marcar reencontro",
+    "suggestTitle": "Vocês estão em fusos diferentes",
+    "suggestBody": "O Modo à distância mostra os dois relógios, a melhor hora para se falarem e a contagem para o próximo reencontro.",
+    "suggestAction": "Conhecer o Modo à distância"
+  },
+  "create": {
+    "title": "Criar",
+    "task": "Tarefa",
+    "taskHint": "Algo para fazer, quem faz e quando",
+    "event": "Evento",
+    "eventHint": "Um compromisso na agenda de vocês",
+    "item": "Item de lista",
+    "itemHint": "Mercado, filmes, lugares…",
+    "chooseList": "Em qual lista?",
+    "newList": "Criar uma lista",
+    "close": "Fechar"
   }
 }

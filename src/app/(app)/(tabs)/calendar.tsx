@@ -1,7 +1,7 @@
 import { useStatus } from '@powersync/react';
 import { router } from 'expo-router';
 import { ChevronLeft, ChevronRight, Plus } from 'lucide-react-native';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -13,6 +13,7 @@ import { buildMonth } from '@/features/agenda/model';
 import { type Occurrence, occurrencesOn } from '@/features/agenda/occurrences';
 import { type People, useCategories, useOccurrences, usePeople, useViewerTz } from '@/features/agenda/useAgenda';
 import { useToday } from '@/features/home/useToday';
+import { setCalendarDay } from '@/features/shell/calendar-day';
 import { AppScreen } from '@/features/shell/AppScreen';
 import { LoadingScreen } from '@/features/shell/LoadingScreen';
 import { TAB_BAR_SPACE } from '@/features/shell/modules';
@@ -40,6 +41,10 @@ function Calendar({ people }: { people: People }) {
   const [view, setView] = useState<View3>('month');
   const [selected, setSelected] = useState<CivilDate>(today);
   const sel = parseCivil(selected);
+  useEffect(() => {
+    setCalendarDay(selected);
+    return () => setCalendarDay(null);
+  }, [selected]);
 
   const range = useMemo(() => {
     if (view === 'month') {

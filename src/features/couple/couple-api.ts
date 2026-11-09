@@ -111,6 +111,9 @@ export type ProfilePatch = {
   birthday?: string | null;
   locale?: string;
   timezone?: string;
+  /** "HH:MM" — horário do dia (Modo à distância). */
+  awakeFrom?: string;
+  awakeUntil?: string;
 };
 
 export async function updateProfile(userId: string, patch: ProfilePatch): Promise<Result<void, SaveError>> {
@@ -121,6 +124,8 @@ export async function updateProfile(userId: string, patch: ProfilePatch): Promis
   if (patch.birthday !== undefined) row.birthday = patch.birthday;
   if (patch.locale !== undefined) row.locale = patch.locale;
   if (patch.timezone !== undefined) row.timezone = patch.timezone;
+  if (patch.awakeFrom !== undefined) row.awake_from = patch.awakeFrom;
+  if (patch.awakeUntil !== undefined) row.awake_until = patch.awakeUntil;
   try {
     const { error } = await supabase.from('profiles').update(row).eq('id', userId);
     return error ? err(fromServer(error, ['invalid_date'] as const)) : ok(undefined);
@@ -131,11 +136,12 @@ export async function updateProfile(userId: string, patch: ProfilePatch): Promis
 
 export async function updateCouple(
   coupleId: string,
-  patch: { startedOn?: string; timezone?: string },
+  patch: { startedOn?: string; timezone?: string; distanceMode?: boolean },
 ): Promise<Result<void, SaveError>> {
   const row: Record<string, unknown> = {};
   if (patch.startedOn !== undefined) row.started_on = patch.startedOn;
   if (patch.timezone !== undefined) row.timezone = patch.timezone;
+  if (patch.distanceMode !== undefined) row.distance_mode = patch.distanceMode;
   try {
     const { error } = await supabase.from('couples').update(row).eq('id', coupleId);
     return error ? err(fromServer(error, ['invalid_date'] as const)) : ok(undefined);

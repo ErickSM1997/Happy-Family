@@ -1,5 +1,7 @@
 import { BlurView } from 'expo-blur';
+import { router } from 'expo-router';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
+import { Plus } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,7 +9,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Text, useTheme } from '@/design';
 import { MIN_TOUCH } from '@/design/tokens';
 
-import { TABS } from './modules';
+import { getCalendarDay } from './calendar-day';
+import { QUICK_CREATE_ENABLED, type TabId, TABS } from './modules';
+import { quickCreateTarget } from './quick-create';
+import { getTodoSegment } from './todo-segment';
 
 /** Barra de abas de vidro, flutuando sobre o fundo. */
 export function TabBar({ state, navigateToTab }: BottomTabBarProps) {
@@ -21,16 +26,17 @@ export function TabBar({ state, navigateToTab }: BottomTabBarProps) {
       style={{ position: 'absolute', start: 0, end: 0, bottom: 0, paddingBottom: Math.max(insets.bottom, space.md), alignItems: 'center' }}
     >
       <View
-        accessibilityRole="tablist"
-        accessibilityLabel={t('common:tabs.label')}
         style={{
           flexDirection: 'row',
+          alignItems: 'center',
           width: '100%',
-          maxWidth: 420,
+          maxWidth: 460,
           paddingHorizontal: space.gutter,
         }}
       >
         <View
+          accessibilityRole="tablist"
+          accessibilityLabel={t('common:tabs.label')}
           style={{
             flex: 1,
             flexDirection: 'row',
@@ -78,6 +84,30 @@ export function TabBar({ state, navigateToTab }: BottomTabBarProps) {
             );
           })}
         </View>
+        {QUICK_CREATE_ENABLED ? (
+          <Pressable
+            testID="quick-create"
+            accessibilityRole="button"
+            accessibilityLabel={t('common:quickCreate')}
+            onPress={() => {
+              const current = state.routes[state.index]?.name as TabId | undefined;
+              router.push(quickCreateTarget(current ?? 'home', getTodoSegment(), getCalendarDay()));
+            }}
+            style={({ pressed }) => ({
+              width: 60,
+              height: 60,
+              marginStart: space.sm,
+              borderRadius: 30,
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: colors.accent,
+              boxShadow: shadow.raised,
+              opacity: pressed ? 0.85 : 1,
+            })}
+          >
+            <Plus size={28} color={colors.onAccent} strokeWidth={2.6} />
+          </Pressable>
+        ) : null}
       </View>
     </View>
   );
