@@ -1,0 +1,87 @@
+{
+  "title": "Listas",
+  "new": "Nova lista",
+  "count": "{{checked}} de {{total}}",
+  "emptyList": "Vazia",
+  "open": "Abrir “{{name}}”, {{count}}",
+  "empty": {
+    "title": "Nenhuma lista ainda",
+    "body": "Mercado, filmes para ver juntos, lugares para conhecer… Criem uma lista e marquem de qualquer celular.",
+    "action": "Criar lista"
+  },
+  "error": {
+    "title": "Não deu para abrir as listas",
+    "body": "Tente de novo em instantes. Nada do que vocês anotaram se perdeu."
+  },
+  "kinds": {
+    "label": "Tipo",
+    "grocery": "Mercado",
+    "watch": "Filmes e séries",
+    "places": "Lugares",
+    "recipes": "Receitas",
+    "custom": "Personalizada"
+  },
+  "icons": {
+    "label": "Ícone",
+    "cart": "Carrinho",
+    "clapperboard": "Claquete",
+    "pin": "Alfinete",
+    "pot": "Panela",
+    "list": "Lista",
+    "gift": "Presente",
+    "heart": "Coração",
+    "plane": "Avião",
+    "book": "Livro",
+    "music": "Música",
+    "home": "Casa",
+    "paw": "Patinha",
+    "sparkles": "Brilhos",
+    "star": "Estrela"
+  },
+  "form": {
+    "newTitle": "Nova lista",
+    "editTitle": "Editar lista",
+    "name": "Nome",
+    "namePlaceholder": "Ex.: Mercado do mês",
+    "nameRequired": "Dê um nome à lista.",
+    "checkedToEnd": "Marcados vão para o fim",
+    "save": "Salvar",
+    "saved": "Lista salva.",
+    "delete": "Excluir lista",
+    "deleted": "Lista excluída.",
+    "undo": "Desfazer"
+  },
+  "detail": {
+    "back": "Voltar para Afazeres",
+    "edit": "Editar lista",
+    "uncheckAll": "Desmarcar tudo",
+    "unchecked": "Tudo desmarcado.",
+    "empty": "Lista vazia. Adicione o primeiro item aqui embaixo.",
+    "addLabel": "Novo item",
+    "addPlaceholder": "Adicionar item",
+    "addButton": "Adicionar",
+    "notFound": "Essa lista não existe mais.",
+    "close": "Fechar"
+  },
+  "item": {
+    "editTitle": "Editar item",
+    "title": "Item",
+    "titleRequired": "Escreva o item.",
+    "quantity": "Quantidade",
+    "quantityPlaceholder": "Ex.: 2 kg",
+    "note": "Nota",
+    "notePlaceholder": "Marca, onde encontrar…",
+    "save": "Salvar",
+    "delete": "Excluir item",
+    "deleted": "Item excluído.",
+    "undo": "Desfazer",
+    "addedBy": "Adicionado por {{name}}",
+    "addedByMe": "Adicionado por você",
+    "check": "Marcar “{{title}}”",
+    "uncheck": "Desmarcar “{{title}}”",
+    "drag": "Segure e arraste para mudar a ordem",
+    "moveUp": "Mover para cima",
+    "moveDown": "Mover para baixo",
+    "remove": "Excluir"
+  }
+}

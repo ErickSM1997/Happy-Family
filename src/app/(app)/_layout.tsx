@@ -14,6 +14,9 @@ export default function AppLayout() {
       <Stack.Screen name="category/edit" options={SHEET} />
       <Stack.Screen name="task/[id]" options={{ ...SHEET, sheetAllowedDetents: [0.75, 1] }} />
       <Stack.Screen name="task/edit" options={SHEET} />
+      <Stack.Screen name="list/[id]" />
+      <Stack.Screen name="list/edit" options={SHEET} />
+      <Stack.Screen name="list/item" options={SHEET} />
     </Stack>
   );
 }
