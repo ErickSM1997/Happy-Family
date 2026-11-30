@@ -41,6 +41,33 @@ export const MESSAGES: Record<string, Record<string, unknown>> = {
       "years_one": "{{count}} ano juntos hoje!",
       "years_other": "{{count}} anos juntos hoje!",
       "body": "Uma data redonda merece ser comemorada."
+    },
+    "daily_question": {
+      "title": "A pergunta de hoje chegou"
+    },
+    "question_answered": {
+      "title": "{{actor}} respondeu a pergunta de hoje",
+      "waiting": "Responda também para ver a resposta.",
+      "revealed": "As respostas de vocês dois estão liberadas."
+    },
+    "poll_created": {
+      "title": "{{actor}} quer decidir com você"
+    },
+    "poll_closed": {
+      "title": "Votação encerrada",
+      "body": "{{question}} Venha ver o resultado."
+    },
+    "idea_match": {
+      "title": "Deu match!",
+      "body": "Vocês dois curtiram “{{title}}”."
+    },
+    "plan_scheduled": {
+      "title": "{{actor}} marcou um programa",
+      "withTime": "{{title}}: {{date}}, às {{time}}.",
+      "allDay": "{{title}}: {{date}}."
+    },
+    "note_new": {
+      "title": "Recado de {{actor}}"
     }
   }
 };

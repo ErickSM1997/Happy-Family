@@ -73,9 +73,40 @@ export function renderPush(row: PushRow, messages: Messages): { title: string; b
       const key = d.kind === 'years' ? (count === 1 ? 'milestone.years_one' : 'milestone.years_other') : 'milestone.days';
       return { title: t(key, { count }), body: t('milestone.body') };
     }
+    case 'daily_question':
+      return { title: t('daily_question.title'), body: text(d.question) };
+    case 'question_answered':
+      return {
+        title: t('question_answered.title', { actor }),
+        body: t(d.revealed ? 'question_answered.revealed' : 'question_answered.waiting'),
+      };
+    case 'poll_created':
+      return { title: t('poll_created.title', { actor }), body: text(d.question) };
+    case 'poll_closed':
+      return { title: t('poll_closed.title'), body: t('poll_closed.body', { question: text(d.question) }) };
+    case 'idea_match':
+      return { title: t('idea_match.title'), body: t('idea_match.body', { title }) };
+    case 'plan_scheduled': {
+      const date = typeof d.date === 'string' ? longDate(d.date, locale) : '';
+      const key = d.time ? 'plan_scheduled.withTime' : 'plan_scheduled.allDay';
+      return { title: t('plan_scheduled.title', { actor }), body: t(key, { title, date, time: d.time }) };
+    }
+    case 'note_new':
+      return { title: t('note_new.title', { actor }), body: text(d.preview) };
     default:
       return { title: '', body: '' };
   }
+}
+
+function text(value: unknown): string {
+  return typeof value === 'string' ? value : '';
+}
+
+/** "sábado, 12 de dezembro" no idioma de quem recebe (a data já vem no fuso dessa pessoa). */
+function longDate(date: string, locale: string): string {
+  const parsed = new Date(`${date}T12:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return date;
+  return new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(parsed);
 }
 
 /** Uma mensagem por aparelho de cada pessoa (com o link profundo). */
