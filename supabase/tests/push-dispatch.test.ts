@@ -42,6 +42,46 @@ test('textos em pt-BR com nome e título', () => {
   expect(renderPush(row({ type: 'milestone', data: { kind: 'days', value: 100 } }), MESSAGES).title).toBe('100 dias juntos hoje!');
 });
 
+test('textos da conexão', () => {
+  const render = (type: string, data: Record<string, unknown>) => renderPush(row({ type, data }), MESSAGES);
+  expect(render('daily_question', { question: 'Que música marcou a sua adolescência?' })).toEqual({
+    title: 'A pergunta de hoje chegou',
+    body: 'Que música marcou a sua adolescência?',
+  });
+  expect(render('question_answered', { actor: 'Ana', revealed: false })).toEqual({
+    title: 'Ana respondeu a pergunta de hoje',
+    body: 'Responda também para ver a resposta.',
+  });
+  expect(render('question_answered', { actor: 'Bruno', revealed: true })).toEqual({
+    title: 'Bruno respondeu a pergunta de hoje',
+    body: 'As respostas de vocês dois estão liberadas.',
+  });
+  expect(render('poll_created', { actor: 'Ana', question: 'Pizza ou hambúrguer?' })).toEqual({
+    title: 'Ana quer decidir com você',
+    body: 'Pizza ou hambúrguer?',
+  });
+  expect(render('poll_closed', { question: 'Pizza ou hambúrguer?' })).toEqual({
+    title: 'Votação encerrada',
+    body: 'Pizza ou hambúrguer? Venha ver o resultado.',
+  });
+  expect(render('idea_match', { title: 'Noite de jogos de tabuleiro' })).toEqual({
+    title: 'Deu match!',
+    body: 'Vocês dois curtiram “Noite de jogos de tabuleiro”.',
+  });
+  expect(render('plan_scheduled', { actor: 'Ana', title: 'Karaokê na sala', date: '2026-12-12', time: '20:00' })).toEqual({
+    title: 'Ana marcou um programa',
+    body: 'Karaokê na sala: sábado, 12 de dezembro, às 20:00.',
+  });
+  expect(render('plan_scheduled', { actor: 'Ana', title: 'Dia de praia', date: '2026-12-13', time: null })).toEqual({
+    title: 'Ana marcou um programa',
+    body: 'Dia de praia: domingo, 13 de dezembro.',
+  });
+  expect(render('note_new', { actor: 'Bruno', preview: 'Deixei café pronto pra você.' })).toEqual({
+    title: 'Recado de Bruno',
+    body: 'Deixei café pronto pra você.',
+  });
+});
+
 test('idioma sem tradução usa pt-BR; sem nome, "Seu par"', () => {
   expect(renderPush(row({ locale: 'en', data: { title: 'Pagar a luz', actor: null } }), MESSAGES).title).toBe(
     'Seu par passou uma tarefa para você',

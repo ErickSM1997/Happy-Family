@@ -4,7 +4,7 @@ App para casais: um espaço privado e compartilhado para organizar a vida a dois
 
 - **Plano e arquitetura:** [`docs/PLANO.md`](docs/PLANO.md)
 - **Decisões tomadas:** [`DECISOES.md`](DECISOES.md)
-- **Fase atual e como rodar, testar e publicar:** [`docs/fases/fase-2.md`](docs/fases/fase-2.md) (anterior: [`fase-1.md`](docs/fases/fase-1.md))
+- **Fase atual e como rodar, testar e publicar:** [`docs/fases/fase-3.md`](docs/fases/fase-3.md) (anteriores: [`fase-1.md`](docs/fases/fase-1.md), [`fase-2.md`](docs/fases/fase-2.md))
 
 ## Stack
 

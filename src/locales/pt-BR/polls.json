@@ -1,0 +1,54 @@
+{
+  "title": "Decidir juntos",
+  "list": {
+    "new": "Nova enquete",
+    "needsVote": "Esperando seu voto",
+    "waiting": "Esperando {{name}}",
+    "results": "Resultados",
+    "empty": {
+      "title": "Nenhuma enquete por aqui",
+      "body": "Pizza ou hambúrguer? Praia ou serra? Criem uma enquete, e cada um vota em segredo."
+    }
+  },
+  "new": {
+    "title": "Nova enquete",
+    "question": "Pergunta",
+    "questionPlaceholder": "Pizza ou hambúrguer?",
+    "option": "Opção {{n}}",
+    "addOption": "Adicionar opção",
+    "removeOption": "Tirar a opção {{n}}",
+    "create": "Criar enquete",
+    "errors": {
+      "required": "Escreva a pergunta.",
+      "tooFew": "Coloque pelo menos duas opções.",
+      "tooMany": "No máximo quatro opções.",
+      "duplicate": "As opções precisam ser diferentes."
+    }
+  },
+  "vote": {
+    "hint": "Seu voto fica em segredo até {{name}} votar.",
+    "saved": "Voto guardado em segredo.",
+    "waiting": "Esperando {{name}} votar",
+    "change": "Dá para trocar o voto até {{name}} votar.",
+    "a11yOption": "Votar em {{label}}",
+    "a11ySelected": "{{label}}, seu voto"
+  },
+  "result": {
+    "agreed": "Vocês dois escolheram",
+    "tie": "Deu empate",
+    "tieBody": "Cada um votou numa opção. Que tal deixar a sorte decidir?",
+    "you": "Você",
+    "draw": "Sortear",
+    "drawn": "A sorte escolheu",
+    "drawOffline": "Para sortear, o app precisa de internet: assim os dois veem o mesmo resultado.",
+    "drawError": "Não deu para sortear agora. Tente de novo."
+  },
+  "solo": {
+    "title": "Decidir juntos é a dois",
+    "body": "Chame seu amor para votar com você.",
+    "cta": "Convidar meu amor"
+  },
+  "delete": "Excluir enquete",
+  "deleted": "Enquete excluída.",
+  "notFound": "Essa enquete não existe mais."
+}

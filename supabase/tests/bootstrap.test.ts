@@ -28,6 +28,7 @@ test('bootstrap returns partner null when solo and partner data when paired', as
   const coupleId = await soloSpace(db, ana, '2016-02-29');
   const invite = await rpc<InviteResult>(db, ana, 'create_invite');
   const solo = await rpc<Bootstrap>(db, ana, 'get_bootstrap');
+  const { today } = first(await admin<{ today: string }>(db, `select app.local_today('America/Sao_Paulo') as today`));
   expect(solo.couple).toEqual({
     id: coupleId,
     started_on: '2016-02-29',
@@ -35,6 +36,7 @@ test('bootstrap returns partner null when solo and partner data when paired', as
     my_slot: 1,
     premium: false,
     distance_mode: false,
+    created_on: today,
   });
   expect(solo.partner).toBeNull();
   expect(solo.invite?.code).toBe(invite.code);

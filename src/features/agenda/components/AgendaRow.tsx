@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Cake, Heart, type LucideIcon, Plane, PlaneLanding } from 'lucide-react-native';
+import { Cake, Heart, type LucideIcon, Plane, PlaneLanding, Sparkles } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
@@ -11,7 +11,13 @@ import type { Occurrence } from '../occurrences';
 import type { People } from '../useAgenda';
 import { ColorBar } from './ColorBar';
 
-const KIND_ICON: Record<string, LucideIcon | undefined> = { birthday: Cake, anniversary: Heart, trip: Plane, reunion: PlaneLanding };
+const KIND_ICON: Record<string, LucideIcon | undefined> = {
+  birthday: Cake,
+  anniversary: Heart,
+  trip: Plane,
+  reunion: PlaneLanding,
+  plan: Sparkles,
+};
 
 type Props = { occurrence: Occurrence; people: People; color: string | 'both'; viewerTz: string };
 

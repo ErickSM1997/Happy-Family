@@ -1,13 +1,13 @@
 # Plano — [NOME DO APP], app para casais
 
-*8 de novembro de 2026 · versão 1.3 · diferenciais escolhidos: Modo à distância e Retrospectiva do mês · Fases 1 e 2 concluídas (detalhes em `docs/fases/`)*
+*30 de novembro de 2026 · versão 1.4 · diferenciais escolhidos: Modo à distância e Retrospectiva do mês · Fases 1, 2 e 3 concluídas (detalhes em `docs/fases/`)*
 
 ## Resumo
 
 - **O que é:** um app de organização com afeto para casais (agenda, tarefas, listas, desejos, dinheiro e rituais diários). Fiel ao Krivo em escopo, regras e fluxos; original em nome, visual e textos.
 - **Como:** Expo SDK 58 (React Native 0.88), TypeScript e Expo Router no app; Supabase (Postgres, Auth, Storage, Realtime e Edge Functions) no servidor; PowerSync para funcionar offline e sincronizar em segundos; RevenueCat para a assinatura do casal.
 - **Ordem:** 7 fases, cada uma entregue funcionando, com testes automatizados e instruções para rodar com dois usuários.
-- **O que preciso de você agora:** para testar a Fase 2 nos celulares, criar a instância no PowerSync, o projeto no EAS (build de desenvolvimento) e o projeto no Firebase (avisos no Android), com o passo a passo em `docs/fases/fase-2.md`; depois, seguir para a Fase 3.
+- **O que preciso de você agora:** para testar nos celulares, os serviços da Fase 2 (PowerSync, EAS e Firebase) e, desta fase, aplicar as migrações, reenviar as regras do PowerSync e a função de avisos (passo a passo em `docs/fases/fase-3.md`); depois, seguir para a Fase 4.
 
 ## 1. Arquitetura
 

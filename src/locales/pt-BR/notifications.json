@@ -18,8 +18,18 @@
       "task_nudge": "Cutucadas",
       "event_reminder": "Lembretes de eventos",
       "important_date": "Datas importantes",
-      "milestone": "Datas redondas do casal"
-    }
+      "milestone": "Datas redondas do casal",
+      "daily_question": "Pergunta do dia",
+      "question_answered": "Seu par respondeu a pergunta",
+      "poll_created": "Nova enquete",
+      "poll_closed": "Resultado da enquete",
+      "idea_match": "Match de ideias",
+      "plan_scheduled": "Programa agendado",
+      "note_new": "Novo recado"
+    },
+    "connectionTitle": "Conexão",
+    "questionTime": "Horário da pergunta do dia",
+    "questionTimeInvalid": "Use o formato 24 h, como 20:00."
   },
   "prompt": {
     "title": "Quer receber os avisos?",

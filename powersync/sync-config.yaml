@@ -2,9 +2,11 @@
 # O PowerSync lê o Postgres por replicação e não passa pelas regras de acesso (RLS) do Supabase,
 # por isso a regra de "quem vê o quê" precisa estar aqui também (decisão 6 do DECISOES.md).
 #
+#   global     → catálogos iguais para todos (perguntas do dia e ideias de programas);
 #   por_casal  → o conteúdo do espaço em que a pessoa está hoje (inclusive o que foi excluído há
 #                pouco, para o "Desfazer" e para os "Excluídos recentemente");
-#   por_pessoa → o que é só dela.
+#   por_pessoa → o que é só dela: preferências e os segredos até os dois participarem (respostas,
+#                votos e curtidas). O resultado chega ao casal por daily_questions, polls e plans.
 config:
   edition: 3
 
@@ -21,6 +23,24 @@ streams:
       - SELECT * FROM task_nudges WHERE couple_id IN meu_casal
       - SELECT * FROM lists WHERE couple_id IN meu_casal
       - SELECT * FROM list_items WHERE couple_id IN meu_casal
+      - SELECT * FROM daily_questions WHERE couple_id IN meu_casal
+      - SELECT * FROM polls WHERE couple_id IN meu_casal
+      - SELECT * FROM poll_options WHERE couple_id IN meu_casal
+      - SELECT * FROM couple_ideas WHERE couple_id IN meu_casal
+      - SELECT * FROM plans WHERE couple_id IN meu_casal
+      - SELECT * FROM notes WHERE couple_id IN meu_casal
+      - SELECT * FROM know_cards WHERE couple_id IN meu_casal
+      - SELECT * FROM stories WHERE couple_id IN meu_casal
+      - SELECT * FROM story_photos WHERE couple_id IN meu_casal
   por_pessoa:
     auto_subscribe: true
-    query: SELECT * FROM notification_prefs WHERE id = auth.user_id()
+    queries:
+      - SELECT * FROM notification_prefs WHERE id = auth.user_id()
+      - SELECT * FROM question_answers WHERE user_id = auth.user_id()
+      - SELECT * FROM poll_votes WHERE user_id = auth.user_id()
+      - SELECT * FROM idea_swipes WHERE user_id = auth.user_id()
+  global:
+    auto_subscribe: true
+    queries:
+      - SELECT * FROM questions
+      - SELECT * FROM idea_cards

@@ -129,3 +129,24 @@ export async function outsider(client: Client): Promise<{ c: string; coupleId: s
   const coupleId = await soloSpace(client, c);
   return { c, coupleId };
 }
+
+/** Pessoa com espaço próprio e sem par (modo solo). */
+export async function soloCouple(client: Client): Promise<{ s: string; coupleId: string }> {
+  const s = await newUser(client, { name: 'Sol' });
+  const coupleId = await soloSpace(client, s);
+  return { s, coupleId };
+}
+
+/**
+ * Abre uma transação como a pessoa `userId` numa conexão própria, para testar duas pessoas
+ * agindo ao mesmo tempo. Quem chama decide quando fazer `commit` (ou `rollback`) e fechar.
+ */
+export async function beginAs(userId: string): Promise<Client> {
+  const client = await connect();
+  await client.query('begin');
+  await client.query('set local role authenticated');
+  await client.query(`select set_config('request.jwt.claims', $1, true)`, [
+    JSON.stringify({ sub: userId, role: 'authenticated', aud: 'authenticated' }),
+  ]);
+  return client;
+}

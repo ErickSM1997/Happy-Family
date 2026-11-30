@@ -1,0 +1,115 @@
+{
+  "title": "Fazer juntos",
+  "tabs": {
+    "swipe": "Deslizar",
+    "catalog": "Catálogo",
+    "plans": "Planos"
+  },
+  "duration": {
+    "label": "Tempo",
+    "short": "30 min",
+    "evening": "Uma noite",
+    "day": "Um dia"
+  },
+  "energy": {
+    "label": "Energia",
+    "low": "Calminho",
+    "medium": "Animado",
+    "high": "Muita energia"
+  },
+  "place": {
+    "label": "Lugar",
+    "home": "Em casa",
+    "talk": "Para conversar",
+    "out": "Fora",
+    "full_day": "Dia inteiro"
+  },
+  "cost": {
+    "free": "Grátis",
+    "cheap": "Barato",
+    "splurge": "Um pouco mais"
+  },
+  "card": {
+    "why": "Por que funciona",
+    "how": "Como fazer"
+  },
+  "swipe": {
+    "like": "Curtir",
+    "pass": "Dispensar",
+    "hint": "Cada um desliza no próprio celular. Quando os dois curtem a mesma ideia, dá match.",
+    "empty": {
+      "title": "Vocês viram tudo por aqui",
+      "body": "Troquem os filtros ou deem uma olhada no catálogo inteiro."
+    },
+    "liked": "Curtida guardada.",
+    "match": "Deu match: {{title}}!"
+  },
+  "filters": {
+    "title": "Filtros",
+    "clear": "Limpar filtros"
+  },
+  "catalog": {
+    "ours": "Ideias de vocês",
+    "newIdea": "Criar uma ideia nossa",
+    "all": "Todas as ideias",
+    "liked": "Você curtiu",
+    "passed": "Você dispensou",
+    "empty": "Nenhuma ideia com esses filtros."
+  },
+  "detail": {
+    "schedule": "Agendar",
+    "like": "Curtir",
+    "unlike": "Tirar a curtida",
+    "notFound": "Essa ideia não existe mais."
+  },
+  "new": {
+    "title": "Ideia de vocês",
+    "name": "O que fazer",
+    "namePlaceholder": "Aula de cerâmica",
+    "note": "Nota",
+    "notePlaceholder": "Aquela perto do trabalho",
+    "place": "Tipo de programa",
+    "save": "Guardar ideia",
+    "required": "Escreva a ideia."
+  },
+  "plans": {
+    "matched": "Deu match",
+    "scheduled": "Marcados",
+    "review": "Contem como foi",
+    "done": "Feitos",
+    "empty": {
+      "title": "Nenhum plano ainda",
+      "body": "Deslizem pelos cartões: quando os dois curtem a mesma ideia, ela vira um plano aqui."
+    },
+    "when": "{{date}} às {{time}}",
+    "fromMatch": "Vocês dois curtiram",
+    "fromUs": "Ideia de vocês"
+  },
+  "plan": {
+    "title": "Plano",
+    "schedule": "Agendar",
+    "openEvent": "Ver na agenda",
+    "howWasIt": "Como foi?",
+    "reviewLabel": "Uma linha sobre como foi",
+    "reviewPlaceholder": "Rimos até doer a barriga.",
+    "finish": "Marcar como feito",
+    "done": "Feito em {{date}}",
+    "notFound": "Esse plano não existe mais.",
+    "delete": "Excluir plano",
+    "deleted": "Plano excluído."
+  },
+  "scheduleSheet": {
+    "title": "Agendar",
+    "date": "Dia",
+    "time": "Hora",
+    "timePlaceholder": "20:00",
+    "save": "Pôr na agenda",
+    "timeInvalid": "Digite a hora como 20:00.",
+    "saved": "Está na agenda de vocês."
+  },
+  "solo": {
+    "title": "Fazer juntos é a dois",
+    "body": "Chame seu amor para deslizar pelas ideias com você. Enquanto isso, dá para olhar o catálogo e guardar ideias.",
+    "cta": "Convidar meu amor"
+  }
+}

@@ -97,11 +97,12 @@
     "check": "npm run typecheck && npm run lint && npm test && npm run test:db",
     "web:build": "node scripts/build-legal.mjs",
     "web:serve": "node scripts/serve-web.mjs",
-    "test:sync": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-concurrency=1 tests/sync/sync.test.ts",
+    "test:sync": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test --test-concurrency=1 tests/sync/sync.test.ts tests/sync/connection.test.ts",
     "web:assets": "powersync-web copy-assets -o public",
     "postinstall": "powersync-web copy-assets -o public",
     "push:messages": "node scripts/build-push-messages.mjs",
-    "functions:check": "deno check supabase/functions/push-dispatch/index.ts"
+    "functions:check": "deno check supabase/functions/push-dispatch/index.ts",
+    "catalog:build": "node scripts/build-catalog.mjs"
   },
   "private": true
 }

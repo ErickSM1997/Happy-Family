@@ -17,7 +17,7 @@ const boot = (over: { myBirthday?: string | null; partnerBirthday?: string | nul
     awakeUntil: '23:00',
   },
   consent: { needed: false, termsVersion: 'v', privacyVersion: 'v' },
-  couple: { id: 'c1', startedOn: '2021-03-14', timezone: 'America/Sao_Paulo', mySlot: 1, premium: false, distanceMode: false },
+  couple: { id: 'c1', startedOn: '2021-03-14', timezone: 'America/Sao_Paulo', mySlot: 1, premium: false, distanceMode: false, createdOn: null },
   partner:
     over.partner === false
       ? null
