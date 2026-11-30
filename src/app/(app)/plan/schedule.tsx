@@ -46,7 +46,9 @@ export default function SchedulePlan() {
           ? await schedulePlan(db, { ...base, coupleIdeaId: params.coupleIdeaId })
           : await schedulePlan(db, { ...base, ideaId: Number(params.ideaId) });
       toast.show({ message: t('ideas:scheduleSheet.saved') });
-      router.replace({ pathname: '/plan/[id]', params: { id: planId } });
+      // Vindo do plano, volta para ele (já mostra o horário); vindo do catálogo, abre o plano novo.
+      if (params.planId) router.back();
+      else router.replace({ pathname: '/plan/[id]', params: { id: planId } });
     } finally {
       setSaving(false);
     }
