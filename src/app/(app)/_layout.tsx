@@ -18,6 +18,7 @@ export default function AppLayout() {
       <Stack.Screen name="list/edit" options={SHEET} />
       <Stack.Screen name="list/item" options={SHEET} />
       <Stack.Screen name="create" options={{ ...SHEET, sheetAllowedDetents: [0.6, 1] }} />
+      <Stack.Screen name="poll/new" options={SHEET} />
     </Stack>
   );
 }
