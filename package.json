@@ -101,7 +101,8 @@
     "web:assets": "powersync-web copy-assets -o public",
     "postinstall": "powersync-web copy-assets -o public",
     "push:messages": "node scripts/build-push-messages.mjs",
-    "functions:check": "deno check supabase/functions/push-dispatch/index.ts"
+    "functions:check": "deno check supabase/functions/push-dispatch/index.ts",
+    "catalog:build": "node scripts/build-catalog.mjs"
   },
   "private": true
 }
