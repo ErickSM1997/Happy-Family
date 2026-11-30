@@ -40,6 +40,7 @@ const raw = {
     my_slot: 1 as const,
     premium: false,
     distance_mode: true,
+    created_on: '2026-11-01',
   },
   partner: {
     id: 'u2',
@@ -60,14 +61,16 @@ test('parseBootstrap traz horários acordados e modo à distância', () => {
   expect(boot.profile).toEqual(expect.objectContaining({ awakeFrom: '07:30', awakeUntil: '23:00' }));
   expect(boot.partner).toEqual(expect.objectContaining({ awakeFrom: '06:00', awakeUntil: '22:00', timezone: 'Europe/Lisbon' }));
   expect(boot.couple?.distanceMode).toBe(true);
+  expect(boot.couple?.createdOn).toBe('2026-11-01');
 });
 
 test('parseBootstrap usa 08:00–23:00 e modo desligado quando o servidor ainda não manda', () => {
   const { awake_from: _f, awake_until: _u, ...profile } = raw.profile;
-  const { distance_mode: _d, ...couple } = raw.couple;
+  const { distance_mode: _d, created_on: _c, ...couple } = raw.couple;
   const boot = parseBootstrap({ ...raw, profile, couple, partner: null });
   expect(boot.profile).toEqual(expect.objectContaining({ awakeFrom: '08:00', awakeUntil: '23:00' }));
   expect(boot.couple?.distanceMode).toBe(false);
+  expect(boot.couple?.createdOn).toBeNull();
 });
 
 test('bootstrap em cache abre o app offline', async () => {

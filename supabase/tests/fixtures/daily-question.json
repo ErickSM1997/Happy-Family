@@ -1,0 +1,13 @@
+{
+  "_comment": "Qual pergunta cai em cada dia: o app (src/features/questions/daily.ts) e o banco (app.question_index) usam estes mesmos casos.",
+  "cases": [
+    { "name": "primeiro dia do casal", "firstDay": "2026-11-01", "day": "2026-11-01", "count": 372, "expected": 1 },
+    { "name": "dia seguinte", "firstDay": "2026-11-01", "day": "2026-11-02", "count": 372, "expected": 2 },
+    { "name": "uma semana depois", "firstDay": "2026-11-01", "day": "2026-11-08", "count": 372, "expected": 8 },
+    { "name": "última do banco", "firstDay": "2026-11-01", "day": "2027-11-07", "count": 372, "expected": 372 },
+    { "name": "recomeça depois da última", "firstDay": "2026-11-01", "day": "2027-11-08", "count": 372, "expected": 1 },
+    { "name": "véspera do primeiro dia", "firstDay": "2026-11-01", "day": "2026-10-31", "count": 372, "expected": 372 },
+    { "name": "29 de fevereiro conta como um dia", "firstDay": "2028-02-28", "day": "2028-03-01", "count": 372, "expected": 3 },
+    { "name": "banco pequeno dá a volta", "firstDay": "2026-01-01", "day": "2026-12-31", "count": 6, "expected": 5 }
+  ]
+}

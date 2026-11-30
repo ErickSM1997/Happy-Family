@@ -32,6 +32,8 @@ export type Couple = {
   premium: boolean;
   /** Modo à distância ligado para o casal. */
   distanceMode: boolean;
+  /** Primeiro dia do espaço do casal, no fuso do casal (a pergunta do dia conta a partir dele). Nulo em cache antigo. */
+  createdOn: string | null;
 };
 
 /** Tudo o que o app precisa para decidir a tela e mostrar o casal (get_bootstrap no servidor). */
@@ -68,6 +70,7 @@ type RawBootstrap = {
     my_slot: Slot;
     premium: boolean;
     distance_mode?: boolean;
+    created_on?: string;
   } | null;
   partner: RawProfile | null;
   invite: { code: string; expires_at: string } | null;
@@ -100,6 +103,7 @@ export function parseBootstrap(raw: RawBootstrap): Bootstrap {
           mySlot: raw.couple.my_slot,
           premium: raw.couple.premium,
           distanceMode: raw.couple.distance_mode ?? false,
+          createdOn: raw.couple.created_on ?? null,
         }
       : null,
     partner: raw.partner ? { ...person(raw.partner), slot: raw.partner.slot ?? (raw.couple?.my_slot === 1 ? 2 : 1) } : null,
