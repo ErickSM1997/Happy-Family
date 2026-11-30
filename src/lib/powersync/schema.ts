@@ -42,6 +42,9 @@ const tasks = new Table(
   {
     ...shared,
     title: column.text,
+    effort: column.integer,
+    rotation: column.text,
+    logged: column.integer,
     note: column.text,
     assignee_id: column.text,
     due_date: column.text,
