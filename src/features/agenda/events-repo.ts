@@ -8,7 +8,8 @@ import type { EventRow } from '@/lib/powersync/schema';
 
 import { type RepeatKind, shiftWeekdays } from './recurrence';
 
-export type EventKind = 'event' | 'birthday' | 'anniversary' | 'trip' | 'reunion';
+/** 'plan' só nasce de um plano de "Fazer juntos" (não aparece na escolha de tipo). */
+export type EventKind = 'event' | 'birthday' | 'anniversary' | 'trip' | 'reunion' | 'plan';
 export const EVENT_KINDS: readonly EventKind[] = ['event', 'birthday', 'anniversary', 'trip', 'reunion'];
 
 export type CategoryColor = 'coral' | 'amber' | 'rose' | 'plum' | 'sky' | 'teal' | 'olive' | 'slate';
