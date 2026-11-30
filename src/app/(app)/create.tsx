@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { CalendarPlus, ChevronRight, ListPlus, type LucideIcon, Plus, SquareCheck } from 'lucide-react-native';
+import { BookHeart, CalendarPlus, ChevronRight, ListPlus, type LucideIcon, MessageCircleHeart, Plus, Sparkles, SquareCheck, Vote } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -8,6 +8,7 @@ import { ListRow, ScreenHeader, Text, useTheme } from '@/design';
 import { listIcon } from '@/features/lists/icons';
 import { useLists } from '@/features/lists/useLists';
 import { AppScreen } from '@/features/shell/AppScreen';
+import { useMe } from '@/features/shell/useMe';
 
 function Option({ icon: Icon, title, hint, onPress, testID }: { icon: LucideIcon; title: string; hint: string; onPress: () => void; testID: string }) {
   const { colors, radius, space } = useTheme();
@@ -40,17 +41,39 @@ function Option({ icon: Icon, title, hint, onPress, testID }: { icon: LucideIcon
   );
 }
 
-/** Criação rápida (o "+" do Início): tarefa, evento ou item de lista. */
+/** O "+" da aba Nós: o que se cria a dois (sem par, só a história). */
+function UsOptions() {
+  const { t } = useTranslation();
+  const { space } = useTheme();
+  const { data: me } = useMe();
+  const together = Boolean(me?.partner);
+  return (
+    <View style={{ gap: space.md }}>
+      {together ? (
+        <>
+          <Option icon={MessageCircleHeart} title={t('us:create.note')} hint={t('us:create.noteHint')} onPress={() => router.replace('/note/new')} testID="create-note" />
+          <Option icon={Vote} title={t('us:create.poll')} hint={t('us:create.pollHint')} onPress={() => router.replace('/poll/new')} testID="create-poll" />
+          <Option icon={Sparkles} title={t('us:create.idea')} hint={t('us:create.ideaHint')} onPress={() => router.replace('/idea/new')} testID="create-idea" />
+        </>
+      ) : null}
+      <Option icon={BookHeart} title={t('us:create.story')} hint={t('us:create.storyHint')} onPress={() => router.replace('/story/edit')} testID="create-story" />
+    </View>
+  );
+}
+
+/** Criação rápida (o "+"): tarefa, evento ou item de lista; na aba Nós, recado, enquete, ideia ou história. */
 export default function CreateSheet() {
   const { t } = useTranslation();
   const { space } = useTheme();
-  const { step } = useLocalSearchParams<{ step?: string }>();
+  const { step, scope } = useLocalSearchParams<{ step?: string; scope?: string }>();
   const [choosingList, setChoosingList] = useState(step === 'item');
   const lists = useLists();
 
   return (
     <AppScreen header={<ScreenHeader onBack={() => router.back()} backLabel={t('home:create.close')} title={t('home:create.title')} />} testID="create-sheet">
-      {choosingList ? (
+      {scope === 'us' ? (
+        <UsOptions />
+      ) : choosingList ? (
         <View style={{ gap: space.md }}>
           <Text variant="title3">{t('home:create.chooseList')}</Text>
           {lists.data.map((list) => (

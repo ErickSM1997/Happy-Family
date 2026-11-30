@@ -1,1 +1,40 @@
-{}
+{
+  "title": "O que saber",
+  "partnerTab": "Sobre {{name}}",
+  "mineTab": "Sobre mim",
+  "edit": "Editar o meu",
+  "save": "Salvar",
+  "saved": "Salvo. {{name}} já pode ver.",
+  "editTitle": "O que saber sobre mim",
+  "hint": "Tamanhos, gostos e o que evitar. Só vocês dois veem.",
+  "emptyPartner": {
+    "title": "{{name}} ainda não preencheu",
+    "body": "Quando preencher, aparece aqui."
+  },
+  "emptyMine": {
+    "title": "Conte o que seu par precisa saber",
+    "body": "Tamanho de roupa, pedido de café, flores preferidas…"
+  },
+  "fields": {
+    "clothing_size": "Tamanho de roupa",
+    "shoe_size": "Número do calçado",
+    "ring_size": "Tamanho do anel",
+    "coffee_order": "Pedido de café",
+    "favorite_foods": "Comidas preferidas",
+    "food_restrictions": "Restrições alimentares",
+    "flowers": "Flores preferidas",
+    "dislikes": "O que não gosto",
+    "notes": "Outras coisas"
+  },
+  "placeholders": {
+    "clothing_size": "Ex.: M",
+    "shoe_size": "Ex.: 38",
+    "ring_size": "Ex.: 14",
+    "coffee_order": "Ex.: Cappuccino sem açúcar",
+    "favorite_foods": "Ex.: Lasanha, sushi",
+    "food_restrictions": "Ex.: Sem lactose",
+    "flowers": "Ex.: Girassol",
+    "dislikes": "Ex.: Surpresas em público",
+    "notes": "O que mais vale saber"
+  }
+}

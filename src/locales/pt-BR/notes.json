@@ -1,1 +1,27 @@
-{}
+{
+  "title": "Recados",
+  "new": "Deixar um recado",
+  "empty": {
+    "title": "Nenhum recado ainda",
+    "body": "Um bilhete na geladeira, só que no celular. Escreva algo para {{name}} encontrar."
+  },
+  "fromMe": "Você",
+  "delete": "Apagar recado",
+  "deleted": "Recado apagado.",
+  "sheet": {
+    "title": "Novo recado",
+    "label": "Recado para {{name}}",
+    "placeholder": "Ex.: Deixei café pronto. Bom dia!",
+    "save": "Deixar recado",
+    "required": "Escreva o recado."
+  },
+  "home": {
+    "title": "Recado de {{name}}",
+    "all": "Ver recados"
+  },
+  "solo": {
+    "title": "Recados são a dois",
+    "body": "Convide seu par para deixar e receber recados.",
+    "cta": "Convidar meu par"
+  }
+}

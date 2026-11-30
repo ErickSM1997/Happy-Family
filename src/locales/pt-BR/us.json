@@ -1,1 +1,34 @@
-{}
+{
+  "title": "Nós",
+  "subtitle": "O espaço de vocês dois.",
+  "polls": {
+    "title": "Decidir juntos",
+    "hint": "Enquetes rápidas e sorteio"
+  },
+  "ideas": {
+    "title": "Fazer juntos",
+    "hint": "Ideias de programas e planos"
+  },
+  "notes": {
+    "title": "Recados",
+    "hint": "Bilhetes um para o outro"
+  },
+  "stories": {
+    "title": "Nossas histórias",
+    "hint": "Momentos com fotos e marcos"
+  },
+  "know": {
+    "title": "O que saber",
+    "hint": "Tamanhos, gostos e o que evitar"
+  },
+  "create": {
+    "note": "Recado",
+    "noteHint": "Um bilhete para seu par",
+    "poll": "Enquete",
+    "pollHint": "Decidam juntos",
+    "idea": "Ideia",
+    "ideaHint": "Um programa para fazer juntos",
+    "story": "História",
+    "storyHint": "Guarde um momento"
+  }
+}

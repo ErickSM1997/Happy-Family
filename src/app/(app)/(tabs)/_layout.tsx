@@ -8,6 +8,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="home" />
       <Tabs.Screen name="calendar" />
       <Tabs.Screen name="todo" />
+      <Tabs.Screen name="us" />
       <Tabs.Screen name="more" />
     </Tabs>
   );

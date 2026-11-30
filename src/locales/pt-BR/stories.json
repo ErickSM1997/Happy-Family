@@ -1,1 +1,42 @@
-{}
+{
+  "title": "Nossas histórias",
+  "new": "Nova história",
+  "empty": {
+    "title": "A história de vocês começa aqui",
+    "body": "Guarde o primeiro encontro, viagens e momentos com fotos."
+  },
+  "milestone": {
+    "start": "O começo de vocês",
+    "days": "Dia {{count}} juntos",
+    "years_one": "{{count}} ano juntos",
+    "years_other": "{{count}} anos juntos"
+  },
+  "photos_one": "{{count}} foto",
+  "photos_other": "{{count}} fotos",
+  "edit": {
+    "titleNew": "Nova história",
+    "titleEdit": "Editar história",
+    "name": "Título",
+    "namePlaceholder": "Ex.: Primeira viagem",
+    "date": "Quando foi",
+    "place": "Onde",
+    "placePlaceholder": "Opcional",
+    "body": "O que aconteceu",
+    "bodyPlaceholder": "Conte com as palavras de vocês",
+    "save": "Salvar",
+    "required": "Dê um título."
+  },
+  "detail": {
+    "notFound": "História não encontrada.",
+    "addPhoto": "Adicionar foto",
+    "maxPhotos": "Até {{count}} fotos por história.",
+    "uploading": "Enviando foto…",
+    "offline": "Sem internet: a foto não foi enviada. Tente de novo quando conectar.",
+    "failed": "Não deu para enviar a foto.",
+    "removePhoto": "Tirar foto",
+    "edit": "Editar",
+    "delete": "Apagar história",
+    "deleted": "História apagada.",
+    "photo": "Foto {{n}} de {{count}}"
+  }
+}

@@ -14,6 +14,7 @@ import { Shortcuts } from '@/features/home/components/Shortcuts';
 import { TodayCard } from '@/features/home/components/TodayCard';
 import { milestoneOn } from '@/features/home/milestones';
 import { useToday } from '@/features/home/useToday';
+import { LastNoteCard } from '@/features/notes/LastNoteCard';
 import { QuestionCard } from '@/features/questions/components/QuestionCard';
 import { useDailyQuestion } from '@/features/questions/useDailyQuestion';
 import { AppScreen } from '@/features/shell/AppScreen';
@@ -108,6 +109,8 @@ function HomeContent() {
         </GlassCard>
 
         <QuestionCard q={question} />
+
+        <LastNoteCard />
 
         <Shortcuts />
 

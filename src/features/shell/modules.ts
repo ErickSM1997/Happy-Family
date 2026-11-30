@@ -10,7 +10,7 @@ export const TABS: readonly { id: TabId; enabled: boolean; icon: LucideIcon }[] 
   { id: 'home', enabled: true, icon: House },
   { id: 'calendar', enabled: true, icon: CalendarDays },
   { id: 'todo', enabled: true, icon: ListChecks },
-  { id: 'us', enabled: false, icon: Heart },
+  { id: 'us', enabled: true, icon: Heart },
   { id: 'more', enabled: true, icon: Ellipsis },
 ];
 

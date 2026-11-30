@@ -9,5 +9,6 @@ import type { TodoSegment } from './todo-segment';
 export function quickCreateTarget(tab: TabId, segment: TodoSegment, calendarDay: CivilDate | null): Href {
   if (tab === 'calendar') return { pathname: '/event/edit', params: calendarDay ? { date: calendarDay } : {} };
   if (tab === 'todo') return segment === 'lists' ? '/list/edit' : '/task/edit';
+  if (tab === 'us') return { pathname: '/create', params: { scope: 'us' } };
   return '/create';
 }

@@ -8,3 +8,7 @@ test('o "+" de cada aba leva para a criação certa', () => {
   expect(quickCreateTarget('todo', 'tasks', null)).toBe('/task/edit');
   expect(quickCreateTarget('todo', 'lists', null)).toBe('/list/edit');
 });
+
+test('na aba Nós o "+" abre a criação com as opções do casal', () => {
+  expect(quickCreateTarget('us', 'tasks', null)).toEqual({ pathname: '/create', params: { scope: 'us' } });
+});

@@ -21,6 +21,9 @@ export default function AppLayout() {
       <Stack.Screen name="poll/new" options={SHEET} />
       <Stack.Screen name="idea/new" options={SHEET} />
       <Stack.Screen name="plan/schedule" options={SHEET} />
+      <Stack.Screen name="note/new" options={SHEET} />
+      <Stack.Screen name="know/edit" options={SHEET} />
+      <Stack.Screen name="story/edit" options={SHEET} />
     </Stack>
   );
 }
