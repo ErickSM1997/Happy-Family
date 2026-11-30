@@ -14,6 +14,8 @@ import { Shortcuts } from '@/features/home/components/Shortcuts';
 import { TodayCard } from '@/features/home/components/TodayCard';
 import { milestoneOn } from '@/features/home/milestones';
 import { useToday } from '@/features/home/useToday';
+import { QuestionCard } from '@/features/questions/components/QuestionCard';
+import { useDailyQuestion } from '@/features/questions/useDailyQuestion';
 import { AppScreen } from '@/features/shell/AppScreen';
 import { LoadingScreen } from '@/features/shell/LoadingScreen';
 import { TAB_BAR_SPACE } from '@/features/shell/modules';
@@ -44,6 +46,7 @@ function HomeContent() {
   const distanceOn = Boolean(couple?.distanceMode && partner);
   const { occurrences } = useOccurrences(localToday, addDays(localToday, distanceOn ? 365 : 0));
   const tasks = useTasks();
+  const question = useDailyQuestion();
   if (!couple || !profile || !people) return null;
   const milestone = partner ? milestoneOn(couple.startedOn, today) : null;
   const differentZones = Boolean(partner && partner.timezone !== profile.timezone);
@@ -103,6 +106,8 @@ function HomeContent() {
             )}
           </View>
         </GlassCard>
+
+        <QuestionCard q={question} />
 
         <Shortcuts />
 

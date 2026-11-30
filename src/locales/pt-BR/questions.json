@@ -1,0 +1,59 @@
+{
+  "title": "Pergunta do dia",
+  "themes": {
+    "memories": "Lembranças",
+    "daily": "Dia a dia",
+    "feelings": "Sentimentos",
+    "dreams": "Sonhos",
+    "us": "Nós dois",
+    "gratitude": "Gratidão"
+  },
+  "card": {
+    "answer": "Responder",
+    "partnerAnswered": "{{name}} já respondeu. Responda para ver.",
+    "waiting": "Esperando {{name}} responder",
+    "revealed": "As respostas de vocês estão aqui",
+    "open": "Abrir a pergunta do dia"
+  },
+  "streak": {
+    "current_one": "{{count}} dia seguido",
+    "current_other": "{{count}} dias seguidos",
+    "record": "Recorde: {{count}}",
+    "none": "Respondam juntos para começar uma sequência"
+  },
+  "answer": {
+    "label": "Sua resposta",
+    "placeholder": "Escreva com calma, do seu jeito.",
+    "send": "Enviar resposta",
+    "save": "Salvar",
+    "edit": "Editar minha resposta",
+    "cancel": "Cancelar",
+    "saved": "Resposta guardada.",
+    "error": "Não deu para guardar agora. Tente de novo."
+  },
+  "waiting": {
+    "body": "Assim que {{name}} responder, as duas respostas aparecem aqui."
+  },
+  "revealed": {
+    "mine": "Você",
+    "partner": "{{name}}"
+  },
+  "history": {
+    "title": "Histórico",
+    "open": "Ver histórico",
+    "all": "Todos",
+    "filter": "Filtrar por tema",
+    "empty": {
+      "title": "O histórico começa hoje",
+      "body": "As perguntas que vocês responderem ficam aqui para reler quando quiserem."
+    },
+    "onlyMe": "Só você respondeu",
+    "onlyPartner": "Só {{name}} respondeu"
+  },
+  "solo": {
+    "title": "A pergunta do dia é para vocês dois",
+    "body": "Chame seu amor para responderem juntos, um pouquinho por dia.",
+    "cta": "Convidar meu amor"
+  },
+  "needsSync": "A pergunta de hoje aparece assim que o app se conectar."
+}
