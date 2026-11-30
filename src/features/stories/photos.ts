@@ -17,12 +17,21 @@ export function storyPhotoPath(coupleId: string, storyId: string, photoId: strin
 
 const isOffline = (e: unknown) => /network|fetch|offline|internet/i.test(e instanceof Error ? e.message : String(e));
 
-/** Reduz para no máximo 1600 px (JPEG), envia para a pasta do casal e devolve caminho e tamanho. */
-export async function uploadStoryPhoto(input: { coupleId: string; storyId: string; uri: string }): Promise<{ path: string; width: number; height: number }> {
+/**
+ * Reduz para no máximo 1600 px no lado maior (JPEG), envia para a pasta do casal e devolve caminho e tamanho.
+ * width/height são os da foto escolhida (a galeria já informa); foto menor não é ampliada.
+ */
+export async function uploadStoryPhoto(input: {
+  coupleId: string;
+  storyId: string;
+  uri: string;
+  width?: number;
+  height?: number;
+}): Promise<{ path: string; width: number; height: number }> {
   const context = ImageManipulator.manipulate(input.uri);
-  const rendered = await context.renderAsync();
-  if (Math.max(rendered.width, rendered.height) > MAX_SIDE) {
-    context.resize(rendered.width >= rendered.height ? { width: MAX_SIDE, height: null } : { width: null, height: MAX_SIDE });
+  const { width = 0, height = 0 } = input;
+  if (Math.max(width, height) > MAX_SIDE) {
+    context.resize(width >= height ? { width: MAX_SIDE, height: null } : { width: null, height: MAX_SIDE });
   }
   const image = await context.renderAsync();
   const saved = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.8 });

@@ -72,7 +72,7 @@ export default function StoryDetail() {
     if (!asset) return;
     setUploading(true);
     try {
-      const uploaded = await uploadStoryPhoto({ coupleId: couple.id, storyId: story.id, uri: asset.uri });
+      const uploaded = await uploadStoryPhoto({ coupleId: couple.id, storyId: story.id, uri: asset.uri, width: asset.width, height: asset.height });
       await addStoryPhoto(db, { storyId: story.id, coupleId: couple.id, userId: me.userId, ...uploaded });
     } catch (e) {
       toast.show({ message: t(e instanceof PhotoOfflineError ? 'stories:detail.offline' : 'stories:detail.failed') });
