@@ -28,10 +28,13 @@ jobs:
       - name: Testes do app
         run: npm test
 
+      - name: Catálogo de perguntas e ideias em dia
+        run: npm run catalog:build -- --check
+
       - name: Réplica local do Supabase
         run: npm run stack:start
 
-      - name: Testes do banco (privacidade, pareamento, convites, cutucada, avisos)
+      - name: Testes do banco (privacidade, revelação mútua, pareamento, convites, cutucada, avisos)
         run: npm run test:db
 
       - name: Sincronização com dois clientes (PowerSync)
