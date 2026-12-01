@@ -56,7 +56,7 @@ Com A e B no mesmo casal:
 | Comando | O que faz | Onde roda |
 |---|---|---|
 | `npm run typecheck`, `npm run lint`, `npm test` | tipos, lint e os 223 testes do app (sugestão de peso, rodízio, os casos do equilíbrio, mensagem do cartão, "Eu que lembrei") | qualquer sistema |
-| `npm run stack:start` + `npm run test:db` | 133 testes de banco, incluindo peso de 1 a 3, rodízio só em tarefa repetida e "quem fez" que não dá para forjar | Linux (e no CI) |
+| `npm run stack:start` + `npm run test:db` | 132 testes de banco, incluindo peso de 1 a 3, rodízio só em tarefa repetida e "quem fez" que não dá para forjar | Linux (e no CI) |
 | `npm run test:sync` | 10 testes de sincronização com dois "celulares" | Linux (e no CI) |
 | `npm run e2e` | build web e 27 testes com dois navegadores (equilíbrio nos dois, "Eu que lembrei" mudando o cartão do par, rodízio) e capturas | Linux |
 
