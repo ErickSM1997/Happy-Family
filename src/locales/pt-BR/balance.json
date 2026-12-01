@@ -1,0 +1,29 @@
+{
+  "title": "Equilíbrio da semana",
+  "doing": "Fazer",
+  "remembering": "Lembrar",
+  "share": "{{name}} {{pct}}%",
+  "you": "Você",
+  "even": "Vocês dividiram bem esta semana.",
+  "unevenMe": "Esta semana você segurou mais.",
+  "unevenPartner": "Esta semana {{name}} segurou mais.",
+  "suggestMe": "Que tal você puxar “{{task}}”?",
+  "suggestPartner": "Que tal {{name}} puxar “{{task}}”?",
+  "nothing": "Ainda nada nesta semana.",
+  "a11y": "{{category}}: {{me}} {{mePct}}%, {{partner}} {{partnerPct}}%",
+  "open": "Ver o equilíbrio",
+  "detail": {
+    "title": "Equilíbrio",
+    "weeks": "Últimas 4 semanas",
+    "thisWeek": "Esta semana",
+    "week": "{{start}} – {{end}}",
+    "points_one": "{{count}} ponto",
+    "points_other": "{{count}} pontos",
+    "empty": "Nada contado ainda nesta semana. Conclua tarefas, marque itens da lista ou use “Eu que lembrei”.",
+    "howTitle": "Como conta",
+    "how": "Fazer: cada tarefa concluída vale o peso dela (leve 1, média 2, pesada 3) para quem concluiu; fazer a compra (3 ou mais itens da lista no mesmo dia) vale 2. Lembrar: quem criou a tarefa, o compromisso ou os itens da lista ganha 1 quando a coisa acontece.",
+    "list": "Lista: {{name}}",
+    "sourceDoing": "+{{count}} fazer",
+    "sourceRemembering": "+{{count}} lembrar"
+  }
+}

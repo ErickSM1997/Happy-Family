@@ -32,7 +32,7 @@ export function TasksPane({ people, today }: { people: People; today: CivilDate 
   const week = useMemo(() => firstWeekday(), []);
   const groups = useMemo(() => groupTasks(data, today, week), [data, today, week]);
 
-  const ctx = me?.couple ? { coupleId: me.couple.id, userId: me.userId } : null;
+  const ctx = me?.couple ? { coupleId: me.couple.id, userId: me.userId, partnerId: me.partner?.id ?? null } : null;
   const onComplete = (task: Task) => {
     if (ctx) completeTask(db, task, ctx).catch(() => undefined);
   };

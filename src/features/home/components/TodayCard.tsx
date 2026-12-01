@@ -30,7 +30,7 @@ export function TodayCard({ people, today, occurrences, tasks, viewerTz, coupleI
   const categoryMap = useMemo(() => new Map(categories.data.map((c) => [c.id, c])), [categories.data]);
   const items = useMemo(() => todayItems(occurrences, tasks, today), [occurrences, tasks, today]);
   const shown = items.slice(0, MAX_ITEMS);
-  const ctx = { coupleId, userId: people.me.id };
+  const ctx = { coupleId, userId: people.me.id, partnerId: people.partner?.id ?? null };
 
   const onDelete = (task: Task) => {
     softDeleteTask(db, task.id).catch(() => undefined);

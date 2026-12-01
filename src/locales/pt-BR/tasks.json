@@ -99,5 +99,29 @@
     "level1": "Lembrete carinhoso: {{title}}.",
     "level2": "Psiu… “{{title}}” ainda está esperando.",
     "level3": "Última chamada: “{{title}}” conta com você hoje!"
+  },
+  "effort": {
+    "label": "Peso",
+    "hint": "Conta no equilíbrio da semana de quem fizer.",
+    "levels": {
+      "1": "Leve",
+      "2": "Média",
+      "3": "Pesada"
+    }
+  },
+  "rotation": {
+    "label": "Rodízio",
+    "hint": "A cada vez, a próxima fica com quem não fez a última (você e {{name}} se revezam)."
+  },
+  "log": {
+    "option": "Eu que lembrei",
+    "optionHint": "Algo que você resolveu fora do app",
+    "title": "Eu que lembrei",
+    "name": "O que você resolveu?",
+    "namePlaceholder": "Ex.: Paguei a conta de luz",
+    "save": "Registrar",
+    "saved": "Registrado. Conta no equilíbrio da semana.",
+    "required": "Conte o que foi resolvido.",
+    "hint": "Conta como lembrar e como fazer, com o peso escolhido."
   }
 }

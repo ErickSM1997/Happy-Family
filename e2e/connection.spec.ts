@@ -59,8 +59,8 @@ async function toTabs(page: Page) {
 
 async function openUs(page: Page, row?: 'polls' | 'ideas' | 'notes' | 'stories' | 'know') {
   await toTabs(page);
-  await page.getByTestId('tab-us').click();
-  await expect(page.getByTestId('us-tab')).toBeVisible();
+  await page.getByTestId('tab-more').click();
+  await expect(page.getByTestId('us-section')).toBeVisible();
   if (row) await page.getByTestId(`us-${row}`).click();
 }
 
@@ -68,14 +68,16 @@ test('pergunta do dia: a resposta só aparece quando os dois respondem', async (
   const anaText = `Que você sempre guarda o último pedaço para mim ${stamp()}`;
   const brunoText = `Seu abraço quando eu chego em casa ${stamp()}`;
 
-  await openUs(ana);
-  await ana.getByTestId('us-tab').getByTestId('home-question').click();
+  await toTabs(ana);
+  await ana.getByTestId('tab-home').click();
+  await ana.getByTestId('home-question').click();
   await ana.getByTestId('question-input').fill(anaText);
   await ana.getByTestId('question-send').click();
   await expect(ana.getByTestId('question-mine')).toContainText(anaText);
 
-  await openUs(bruno);
-  await bruno.getByTestId('us-tab').getByTestId('home-question').click();
+  await toTabs(bruno);
+  await bruno.getByTestId('tab-home').click();
+  await bruno.getByTestId('home-question').click();
   await expect(bruno.getByTestId('question-partner-answered')).toBeVisible();
   await expect(bruno.getByText(anaText)).toHaveCount(0);
 

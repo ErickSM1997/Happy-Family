@@ -7,6 +7,7 @@ import { GlassCard, ListRow, Text, useTheme } from '@/design';
 import { AppScreen } from '@/features/shell/AppScreen';
 import { TAB_BAR_SPACE } from '@/features/shell/modules';
 import { useMe } from '@/features/shell/useMe';
+import { UsLinks } from '@/features/us/UsLinks';
 
 export default function More() {
   const { t } = useTranslation('profile');
@@ -25,6 +26,7 @@ export default function More() {
             onPress={() => router.push('/settings')}
           />
         </GlassCard>
+        {data?.couple ? <UsLinks /> : null}
       </View>
     </AppScreen>
   );

@@ -3,7 +3,9 @@ import type { AbstractPowerSyncDatabase } from '@powersync/common';
 import type { TaskRow } from '@/lib/powersync/schema';
 import { memoryDb } from '@/lib/powersync/test-db';
 
-import { completeTask, nudgeTask, reopenTask, saveTask, validateTask } from './tasks-repo';
+import { computeBalance, weekRange } from '@/features/balance/balance';
+
+import { completeTask, logDone, nudgeTask, reopenTask, saveTask, validateTask } from './tasks-repo';
 
 let mockIds = 0;
 jest.mock('expo-crypto', () => ({ randomUUID: () => `id-${++mockIds}` }));
@@ -24,6 +26,9 @@ const base: TaskRow = {
   couple_id: 'c1',
   created_by: 'a',
   created_at: '2026-11-01T00:00:00Z',
+  effort: 2,
+  rotation: 'none',
+  logged: 0,
   updated_at: '2026-11-01T00:00:00Z',
   deleted_at: null,
   title: 'Lavar roupa',
@@ -36,7 +41,7 @@ const base: TaskRow = {
   done_at: null,
   done_by: null,
 };
-const ctx = { coupleId: 'c1', userId: 'a' };
+const ctx = { coupleId: 'c1', userId: 'a', partnerId: 'b' };
 
 async function withTask(db: AbstractPowerSyncDatabase, task: Partial<TaskRow> & { id: string }): Promise<TaskRow> {
   const row = { ...base, ...task };
@@ -98,7 +103,7 @@ test('cutucar grava a cutucada da tarefa no casal', async () => {
 });
 
 test('valida título e data da repetição', () => {
-  const ok = { title: 'Pagar a luz', note: '', assigneeId: null, dueDate: null, repeat: 'none' as const, repeatInterval: 1 };
+  const ok = { title: 'Pagar a luz', note: '', assigneeId: null, dueDate: null, repeat: 'none' as const, repeatInterval: 1, effort: 2 as const, rotation: 'none' as const };
   expect(validateTask(ok)).toEqual({});
   expect(validateTask({ ...ok, title: ' ' })).toEqual({ title: 'required' });
   expect(validateTask({ ...ok, repeat: 'weekly' })).toEqual({ dueDate: 'requiredForRepeat' });
@@ -106,7 +111,61 @@ test('valida título e data da repetição', () => {
 
 test('salvar tarefa nova grava no casal com quem criou', async () => {
   const { db, calls } = fakeDb();
-  const id = await saveTask(db, { title: ' Pagar a luz ', note: '', assigneeId: 'b', dueDate: '2026-11-10', repeat: 'none', repeatInterval: 1 }, ctx);
+  const id = await saveTask(db, { title: ' Pagar a luz ', note: '', assigneeId: 'b', dueDate: '2026-11-10', repeat: 'none', repeatInterval: 1, effort: 1, rotation: 'none' }, ctx);
   expect(id).toMatch(/^id-/);
   expect(calls[0]?.params).toEqual(expect.arrayContaining([id, 'c1', 'a', 'Pagar a luz', 'b', '2026-11-10', null]));
+});
+
+test('rodízio: quem concluiu passa a próxima para o par, com o mesmo peso', async () => {
+  const db = memoryDb();
+  await completeTask(db, await withTask(db, { id: 't1', assignee_id: 'a', effort: 3, rotation: 'alternate' }), ctx);
+  expect(await db.getAll('select assignee_id, effort, rotation from tasks where series_id = ?', ['t1'])).toEqual([
+    { assignee_id: 'b', effort: 3, rotation: 'alternate' },
+  ]);
+});
+
+test('rodízio segue alternando mesmo se a tarefa estava com o par e eu concluí', async () => {
+  const db = memoryDb();
+  await completeTask(db, await withTask(db, { id: 't1', assignee_id: 'b', rotation: 'alternate' }), ctx);
+  expect(await db.get('select assignee_id from tasks where series_id = ?', ['t1'])).toEqual({ assignee_id: 'b' });
+});
+
+test('rodízio sem par mantém o responsável', async () => {
+  const db = memoryDb();
+  await completeTask(db, await withTask(db, { id: 't1', assignee_id: 'a', rotation: 'alternate' }), { ...ctx, partnerId: null });
+  expect(await db.get('select assignee_id from tasks where series_id = ?', ['t1'])).toEqual({ assignee_id: 'a' });
+});
+
+test('concluir grava quem fez já no aparelho (conta offline)', async () => {
+  const db = memoryDb();
+  await completeTask(db, await withTask(db, { id: 't1', repeat: 'none' }), ctx);
+  expect(await db.get('select done_by from tasks where id = ?', ['t1'])).toEqual({ done_by: 'a' });
+});
+
+test('salvar sem repetição desliga o rodízio e guarda o peso', async () => {
+  const db = memoryDb();
+  const id = await saveTask(
+    db,
+    { title: 'Faxina', note: '', assigneeId: null, dueDate: null, repeat: 'none', repeatInterval: 1, effort: 3, rotation: 'alternate' },
+    ctx,
+  );
+  expect(await db.get('select effort, rotation from tasks where id = ?', [id])).toEqual({ effort: 3, rotation: 'none' });
+});
+
+test('"Eu que lembrei" grava uma tarefa já feita, marcada como registro, que conta lembrar e fazer', async () => {
+  const db = memoryDb();
+  const id = await logDone(db, { title: ' Paguei a conta de luz ', effort: 3 }, ctx);
+  const row = await db.get<TaskRow>('select * from tasks where id = ?', [id]);
+  expect(row).toMatchObject({ title: 'Paguei a conta de luz', logged: 1, effort: 3, created_by: 'a', done_by: 'a', assignee_id: 'a', repeat: 'none' });
+  expect(row.done_at).not.toBeNull();
+  const points = computeBalance({
+    tasks: [row],
+    events: [],
+    items: [],
+    people: ['a', 'b'],
+    weekStart: weekRange(row.done_at!.slice(0, 10), 1).start,
+    today: row.done_at!.slice(0, 10),
+    timeZone: 'UTC',
+  });
+  expect(points.a).toEqual({ doing: 3, remembering: 1 });
 });

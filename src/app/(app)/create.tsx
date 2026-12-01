@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { BookHeart, CalendarPlus, ChevronRight, ListPlus, type LucideIcon, MessageCircleHeart, Plus, Sparkles, SquareCheck, Vote } from 'lucide-react-native';
+import { BookHeart, CalendarPlus, HandHeart, ChevronRight, ListPlus, type LucideIcon, MessageCircleHeart, Plus, Sparkles, SquareCheck, Vote } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
@@ -92,6 +92,7 @@ export default function CreateSheet() {
           <Option icon={SquareCheck} title={t('home:create.task')} hint={t('home:create.taskHint')} onPress={() => router.replace('/task/edit')} testID="create-task" />
           <Option icon={CalendarPlus} title={t('home:create.event')} hint={t('home:create.eventHint')} onPress={() => router.replace('/event/edit')} testID="create-event" />
           <Option icon={ListPlus} title={t('home:create.item')} hint={t('home:create.itemHint')} onPress={() => setChoosingList(true)} testID="create-item" />
+          <Option icon={HandHeart} title={t('tasks:log.option')} hint={t('tasks:log.optionHint')} onPress={() => router.replace('/task/log')} testID="create-log" />
         </View>
       )}
     </AppScreen>

@@ -5,6 +5,7 @@ import { randomUUID } from 'expo-crypto';
 import type { CivilDate } from '@/lib/dates/civil';
 import type { TaskRow } from '@/lib/powersync/schema';
 
+import type { Effort } from './effort';
 import { nextDueDate } from './model';
 
 export type TaskRepeat = 'none' | 'daily' | 'weekly' | 'monthly';
@@ -19,9 +20,15 @@ export type TaskInput = {
   dueDate: CivilDate | null;
   repeat: TaskRepeat;
   repeatInterval: number;
+  effort: Effort;
+  /** Rodízio: só nas tarefas repetidas; a próxima vez vai para o par de quem concluiu. */
+  rotation: TaskRotation;
 };
 
-export type TaskContext = { coupleId: string; userId: string };
+export type TaskRotation = 'none' | 'alternate';
+
+/** partnerId: o par (null no modo solo), usado pelo rodízio. */
+export type TaskContext = { coupleId: string; userId: string; partnerId?: string | null };
 
 export type TaskErrors = { title?: 'required' | 'tooLong'; dueDate?: 'requiredForRepeat' };
 
@@ -43,6 +50,8 @@ export function taskFromRow(row: TaskRow): TaskInput {
     dueDate: row.due_date,
     repeat: (row.repeat ?? 'none') as TaskRepeat,
     repeatInterval: row.repeat_interval ?? 1,
+    effort: (row.effort ?? 2) as Effort,
+    rotation: (row.rotation ?? 'none') as TaskRotation,
   };
 }
 
@@ -56,6 +65,8 @@ export async function saveTask(db: AbstractPowerSyncDatabase, input: TaskInput, 
     due_date: input.dueDate,
     repeat: input.dueDate ? input.repeat : 'none',
     repeat_interval: input.dueDate && input.repeat !== 'none' ? input.repeatInterval : 1,
+    effort: input.effort,
+    rotation: input.dueDate && input.repeat !== 'none' ? input.rotation : 'none',
   };
   const columns = Object.keys(values) as (keyof typeof values)[];
   if (input.id) {
@@ -97,7 +108,7 @@ export async function completeTask(db: AbstractPowerSyncDatabase, task: TaskRow,
   await db.writeTransaction(async (tx) => {
     const current = await tx.getOptional<{ done_at: string | null }>('select done_at from tasks where id = ?', [task.id]);
     if (!current || current.done_at) return;
-    await tx.execute('update tasks set done_at = ? where id = ?', [now(), task.id]);
+    await tx.execute('update tasks set done_at = ?, done_by = ? where id = ?', [now(), ctx.userId, task.id]);
     if (!next) return;
     const existing = await tx.getOptional<{ id: string }>(
       'select id from tasks where series_id = ? and due_date = ? and deleted_at is null',
@@ -105,9 +116,10 @@ export async function completeTask(db: AbstractPowerSyncDatabase, task: TaskRow,
     );
     if (existing) return;
     const stamp = now();
+    const rotates = task.rotation === 'alternate' && ctx.partnerId;
     await tx.execute(
-      `insert into tasks (id, couple_id, created_by, created_at, updated_at, title, note, assignee_id, due_date, repeat, repeat_interval, series_id)
-       values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `insert into tasks (id, couple_id, created_by, created_at, updated_at, title, note, assignee_id, due_date, repeat, repeat_interval, series_id, effort, rotation)
+       values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         randomUUID(),
         ctx.coupleId,
@@ -116,11 +128,13 @@ export async function completeTask(db: AbstractPowerSyncDatabase, task: TaskRow,
         stamp,
         task.title,
         task.note,
-        task.assignee_id,
+        rotates ? ctx.partnerId : task.assignee_id,
         next,
         task.repeat,
         task.repeat_interval ?? 1,
         seriesId,
+        task.effort ?? 2,
+        task.rotation ?? 'none',
       ],
     );
   });
@@ -147,4 +161,16 @@ export async function nudgeTask(db: AbstractPowerSyncDatabase, task: TaskRow, ct
     ctx.userId,
     now(),
   ]);
+}
+
+/** "Eu que lembrei": registra algo resolvido fora do app, já como feito por mim (conta lembrar e fazer). */
+export async function logDone(db: AbstractPowerSyncDatabase, input: { title: string; effort: Effort }, ctx: TaskContext): Promise<string> {
+  const id = randomUUID();
+  const stamp = now();
+  await db.execute(
+    `insert into tasks (id, couple_id, created_by, created_at, updated_at, title, assignee_id, repeat, repeat_interval, effort, rotation, logged, done_at, done_by)
+     values (?, ?, ?, ?, ?, ?, ?, 'none', 1, ?, 'none', 1, ?, ?)`,
+    [id, ctx.coupleId, ctx.userId, stamp, stamp, input.title.trim(), ctx.userId, input.effort, stamp, ctx.userId],
+  );
+  return id;
 }

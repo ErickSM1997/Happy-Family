@@ -65,8 +65,10 @@ export async function saveItem(db: AbstractPowerSyncDatabase, id: string, input:
   ]);
 }
 
-export async function toggleItem(db: AbstractPowerSyncDatabase, item: Pick<ListItemRow, 'id' | 'checked_at'>): Promise<void> {
-  await db.execute('update list_items set checked_at = ? where id = ?', [item.checked_at ? null : now(), item.id]);
+/** Marca (com quem marcou, para contar offline) ou desmarca. */
+export async function toggleItem(db: AbstractPowerSyncDatabase, item: Pick<ListItemRow, 'id' | 'checked_at'>, userId: string): Promise<void> {
+  const checking = !item.checked_at;
+  await db.execute('update list_items set checked_at = ?, checked_by = ? where id = ?', [checking ? now() : null, checking ? userId : null, item.id]);
 }
 
 export async function moveItem(db: AbstractPowerSyncDatabase, id: string, position: number): Promise<void> {

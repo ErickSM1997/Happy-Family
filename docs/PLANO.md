@@ -1,13 +1,14 @@
 # Plano — [NOME DO APP], app para casais
 
-*30 de novembro de 2026 · versão 1.4 · diferenciais escolhidos: Modo à distância e Retrospectiva do mês · Fases 1, 2 e 3 concluídas (detalhes em `docs/fases/`)*
+*1 de dezembro de 2026 · versão 2.0 · **novo foco: a casa** (divisão justa das tarefas e dinheiro do casal) · Fases 1 a 4 concluídas (detalhes em `docs/fases/`)*
 
 ## Resumo
 
-- **O que é:** um app de organização com afeto para casais (agenda, tarefas, listas, desejos, dinheiro e rituais diários). Fiel ao Krivo em escopo, regras e fluxos; original em nome, visual e textos.
+- **O que é (desde a versão 2.0):** um app para casais acima de 26 anos, no corre do dia a dia, dividirem **a casa de forma justa** (o fazer e o lembrar) e saberem **para onde vai o dinheiro** (principalmente o cartão de crédito e as compras parceladas). O que veio do Krivo (agenda, tarefas, listas, pergunta do dia, enquetes, ideias, recados, histórias) continua, em segundo plano. Original em nome, visual e textos.
+- **Anti-objetivos:** virar placar ou motivo de briga (sem ranking, sem "perdedor", sem cobrança); mostrar os gastos de um ao outro sem o "sim" dos dois.
 - **Como:** Expo SDK 58 (React Native 0.88), TypeScript e Expo Router no app; Supabase (Postgres, Auth, Storage, Realtime e Edge Functions) no servidor; PowerSync para funcionar offline e sincronizar em segundos; RevenueCat para a assinatura do casal.
-- **Ordem:** 7 fases, cada uma entregue funcionando, com testes automatizados e instruções para rodar com dois usuários.
-- **O que preciso de você agora:** para testar nos celulares, os serviços da Fase 2 (PowerSync, EAS e Firebase) e, desta fase, aplicar as migrações, reenviar as regras do PowerSync e a função de avisos (passo a passo em `docs/fases/fase-3.md`); depois, seguir para a Fase 4.
+- **Ordem:** 7 fases, cada uma entregue funcionando, com testes automatizados e instruções para rodar com dois usuários. O desenho da virada está em `docs/superpowers/specs/2026-11-30-casa-justa-design.md`.
+- **O que preciso de você agora:** as faturas de exemplo (Itaú, Nubank, Mercado Pago) para a Fase 5; para testar nos celulares, os serviços da Fase 2 e os passos das Fases 3 e 4 (`docs/fases/`).
 
 ## 1. Arquitetura
 
@@ -136,15 +137,17 @@ frequentes · Seus dados (exportar, desfazer casal, excluir conta) · Compartilh
 
 | Fase | Entrega | Como provo que funciona |
 |---|---|---|
-| 1. Fundação | projeto, design system claro/escuro, traduções, navegação com abas e "+", entrada por código (e-mail e Apple), consentimento, perfil, espaço do casal, convite (código, link, QR), entrar pelo convite, celebração, modo solo; banco base com RLS | testes das regras de casal e convite; dois usuários pareando de ponta a ponta na versão web; capturas de todas as telas no claro e no escuro |
-| 2. Organização | PowerSync (offline e tempo real), Início do dia, agenda, tarefas com cutucada, listas, notificações básicas | o que foi criado offline sobe sem duplicar; o outro cliente vê a tarefa em menos de 3 s |
-| 3. Conexão | pergunta do dia (365 perguntas), decidir juntos, fazer juntos, recados, o que saber, nossas histórias | a API não entrega resposta nem voto do par antes da sua participação |
-| 4. Presentes e dinheiro | desejos, prévia de link, reserva secreta, radar, poupança, quadro de dinheiro | a reserva nunca chega ao dono do desejo |
-| 5. Nativo | desenhar juntos ao vivo, widgets iOS e Android, tela de bloqueio, imagens para compartilhar | traço em menos de 300 ms; builds de teste nos dois sistemas |
-| 6. Negócio e conta | RevenueCat, paywall, Grátis e Premium, limites do plano grátis, excluídos recentemente, exportar, excluir conta, desfazer casal, suporte | compra numa loja libera o par em menos de 1 min; desfazer gera duas cópias completas; exclusão reversível por 7 dias |
-| 7. Fechamento | ciclo, acessibilidade (AA, leitores de tela, 44 pt, RTL), testes finais, polimento, textos e capturas das lojas | todos os critérios de aceite do documento |
+| 1. Fundação ✓ | projeto, design system claro/escuro, traduções, navegação com abas e "+", entrada por código, consentimento, perfil, espaço do casal, convite, modo solo; banco base com RLS | testes das regras de casal e convite; pareamento de ponta a ponta |
+| 2. Organização ✓ | PowerSync (offline e tempo real), Início do dia, agenda, tarefas com cutucada, listas, avisos, Modo à distância | o que foi criado offline sobe sem duplicar; o outro vê em menos de 3 s |
+| 3. Conexão ✓ | pergunta do dia, decidir juntos, fazer juntos, recados, o que saber, nossas histórias (hoje em Mais → Nós) | a API não entrega resposta nem voto do par antes da sua participação |
+| 4. Casa justa ✓ | peso das tarefas, rodízio, crédito de "lembrar/planejar", "Eu que lembrei", equilíbrio da semana no Início, abas Início · Agenda · Afazeres · Mais | o equilíbrio conta igual offline e no fuso do casal; ninguém forja "quem fez" |
+| 5. Dinheiro | importar extrato da conta e fatura do cartão (Itaú, Nubank, Mercado Pago), categorias que aprendem, parcelas comprometidas nos próximos meses, total por categoria para o par, detalhe só com o "sim" dos dois; aba Dinheiro | o detalhe de um nunca chega ao celular do outro sem os dois aceitarem; parcelas projetadas batem com a fatura |
+| 6. Resumo e negócio | resumo do mês (equilíbrio e gastos), widgets, RevenueCat, Premium, limites do grátis, excluídos recentemente, exportar, excluir conta, desfazer casal, suporte | compra numa loja libera o par em menos de 1 min; desfazer gera duas cópias completas |
+| 7. Fechamento | acessibilidade (AA, leitores de tela, 44 pt), testes finais, polimento, textos e capturas das lojas | todos os critérios de aceite |
 
-Ao fim de cada fase entrego `docs/fases/fase-N.md` com como rodar, como testar com dois usuários e como publicar. O diferencial escolhido entra na fase indicada na seção 7.
+**Fora do plano por enquanto:** presentes (desejos, reserva secreta, radar), desenhar juntos e ciclo.
+
+Ao fim de cada fase entrego `docs/fases/fase-N.md` com como rodar, como testar com dois usuários e como publicar.
 
 ## 5. Como vou testar sem celular
 
@@ -173,7 +176,7 @@ Se você conectar o Supabase (e depois o Expo) nos conectores do Claude, eu crio
 
 ## 7. Diferencial
 
-**Escolhidos em 7/11/2026: Modo à distância (Fase 2) e Retrospectiva do mês (Fase 5).**
+**Escolhidos em 7/11/2026: Modo à distância (Fase 2) e Retrospectiva do mês. Em 30/11/2026, com o novo foco, entrou também o Rodízio justo da casa (Fase 4), e a Retrospectiva virou o resumo do mês da casa (Fase 6).**
 
 Nenhum destes existe no Krivo (conferido na App Store, versão 1.5.6, e no site):
 

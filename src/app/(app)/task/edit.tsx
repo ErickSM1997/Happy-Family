@@ -21,6 +21,7 @@ import {
   taskFromRow,
   validateTask,
 } from '@/features/tasks/tasks-repo';
+import { type Effort, EFFORTS, effortWords, suggestEffort } from '@/features/tasks/effort';
 import { useTask } from '@/features/tasks/useTasks';
 import type { CivilDate } from '@/lib/dates/civil';
 
@@ -40,17 +41,19 @@ export default function TaskEditScreen() {
   const row = id ? data[0] : undefined;
   const initial: TaskInput = row
     ? taskFromRow(row)
-    : { title: '', note: '', assigneeId: null, dueDate: date ?? null, repeat: 'none', repeatInterval: 1 };
+    : { title: '', note: '', assigneeId: null, dueDate: date ?? null, repeat: 'none', repeatInterval: 1, effort: 2, rotation: 'none' };
   return <TaskForm initial={initial} people={people} today={today} />;
 }
 
 function TaskForm({ initial, people, today }: { initial: TaskInput; people: People; today: CivilDate }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { space } = useTheme();
   const toast = useToast();
   const db = usePowerSync();
   const { data: me } = useMe();
   const [input, setInput] = useState(initial);
+  // Tarefa nova: o peso acompanha o título até a pessoa escolher um.
+  const [effortChosen, setEffortChosen] = useState(Boolean(initial.id));
   const [tried, setTried] = useState(false);
   const [saving, setSaving] = useState(false);
   const editing = Boolean(initial.id);
@@ -62,7 +65,7 @@ function TaskForm({ initial, people, today }: { initial: TaskInput; people: Peop
     if (Object.keys(validateTask(input)).length > 0 || !me?.couple) return;
     setSaving(true);
     try {
-      await saveTask(db, input, { coupleId: me.couple.id, userId: me.userId });
+      await saveTask(db, input, { coupleId: me.couple.id, userId: me.userId, partnerId: me.partner?.id ?? null });
       toast.show({ message: t('tasks:form.saved') });
       router.back();
     } finally {
@@ -107,7 +110,7 @@ function TaskForm({ initial, people, today }: { initial: TaskInput; people: Peop
           label={t('tasks:form.title')}
           placeholder={t('tasks:form.titlePlaceholder')}
           value={input.title}
-          onChangeText={(title) => set({ title })}
+          onChangeText={(title) => set(effortChosen ? { title } : { title, effort: suggestEffort(title, effortWords(i18n.language)) })}
           maxLength={120}
           error={errors.title ? t(`tasks:form.errors.title_${errors.title}`) : null}
           testID="task-title-input"
@@ -125,6 +128,21 @@ function TaskForm({ initial, people, today }: { initial: TaskInput; people: Peop
               {t('tasks:assignee.soloHint')}
             </Text>
           ) : null}
+        </View>
+        <View style={{ gap: space.sm }}>
+          <Text variant="headline">{t('tasks:effort.label')}</Text>
+          <Segmented
+            accessibilityLabel={t('tasks:effort.label')}
+            options={EFFORTS.map((e) => ({ value: String(e), label: t(`tasks:effort.levels.${e}`) }))}
+            value={String(input.effort)}
+            onChange={(v) => {
+              setEffortChosen(true);
+              set({ effort: Number(v) as Effort });
+            }}
+          />
+          <Text variant="footnote" tone="muted">
+            {t('tasks:effort.hint')}
+          </Text>
         </View>
         <View style={{ gap: space.md }}>
           <Checkbox
@@ -155,6 +173,19 @@ function TaskForm({ initial, people, today }: { initial: TaskInput; people: Peop
               decreaseLabel={t('agenda:repeat.decrease')}
               increaseLabel={t('agenda:repeat.increase')}
             />
+          ) : null}
+          {input.repeat !== 'none' && people.partner ? (
+            <View style={{ gap: space.xs }}>
+              <Checkbox
+                checked={input.rotation === 'alternate'}
+                onChange={(on) => set({ rotation: on ? 'alternate' : 'none' })}
+                label={t('tasks:rotation.label')}
+                testID="task-rotation"
+              />
+              <Text variant="footnote" tone="muted">
+                {t('tasks:rotation.hint', { name: people.partner.name ?? t('common:partnerFallback') })}
+              </Text>
+            </View>
           ) : null}
           {errors.dueDate ? (
             <Text variant="footnote" tone="danger">

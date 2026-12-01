@@ -28,11 +28,11 @@ test('primeiro item da lista fica na posição 1', async () => {
 
 test('marcar e desmarcar', async () => {
   const { db, calls } = fakeDb(null);
-  await toggleItem(db, { id: 'i1', checked_at: null });
-  await toggleItem(db, { id: 'i1', checked_at: '2026-11-08T00:00:00Z' });
-  expect(calls[0]?.sql).toBe('update list_items set checked_at = ? where id = ?');
-  expect(calls[0]?.params[0]).toEqual(expect.any(String));
-  expect(calls[1]?.params).toEqual([null, 'i1']);
+  await toggleItem(db, { id: 'i1', checked_at: null }, 'a');
+  await toggleItem(db, { id: 'i1', checked_at: '2026-11-08T00:00:00Z' }, 'a');
+  expect(calls[0]?.sql).toBe('update list_items set checked_at = ?, checked_by = ? where id = ?');
+  expect(calls[0]?.params).toEqual([expect.any(String), 'a', 'i1']);
+  expect(calls[1]?.params).toEqual([null, null, 'i1']);
 });
 
 test('desmarcar tudo só mexe nos marcados da lista', async () => {

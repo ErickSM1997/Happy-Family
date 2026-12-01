@@ -1,0 +1,84 @@
+{
+  "comment": "Casos do equilíbrio da semana. Fuso America/Sao_Paulo; pessoas a e b. Mesmo arquivo para o cálculo no servidor (Fase 6).",
+  "cases": [
+    {
+      "name": "tarefa concluída: o peso vai para quem fez; o lembrar, para quem criou",
+      "weekStart": "2026-11-30", "today": "2026-12-03",
+      "tasks": [{ "id": "t1", "created_by": "a", "done_by": "b", "done_at": "2026-12-01T15:00:00Z", "effort": 3 }],
+      "expected": { "a": { "doing": 0, "remembering": 1 }, "b": { "doing": 3, "remembering": 0 } }
+    },
+    {
+      "name": "domingo 23h30 no fuso do casal ainda é desta semana (segunda 02h30 em UTC)",
+      "weekStart": "2026-11-30", "today": "2026-12-07",
+      "tasks": [{ "id": "t1", "created_by": "a", "done_by": "a", "done_at": "2026-12-07T02:30:00Z", "effort": 2 }],
+      "expected": { "a": { "doing": 2, "remembering": 1 }, "b": { "doing": 0, "remembering": 0 } }
+    },
+    {
+      "name": "fora da semana, apagada ou reaberta não conta",
+      "weekStart": "2026-11-30", "today": "2026-12-03",
+      "tasks": [
+        { "id": "t1", "created_by": "a", "done_by": "a", "done_at": "2026-11-29T12:00:00Z", "effort": 2 },
+        { "id": "t2", "created_by": "a", "done_by": "a", "done_at": "2026-12-01T12:00:00Z", "effort": 2, "deleted_at": "2026-12-01T13:00:00Z" },
+        { "id": "t3", "created_by": "a", "done_by": null, "done_at": null, "effort": 3 }
+      ],
+      "expected": { "a": { "doing": 0, "remembering": 0 }, "b": { "doing": 0, "remembering": 0 } }
+    },
+    {
+      "name": "semana começando no domingo: o domingo anterior conta",
+      "weekStart": "2026-11-29", "today": "2026-12-03",
+      "tasks": [{ "id": "t1", "created_by": "b", "done_by": "b", "done_at": "2026-11-29T12:00:00Z", "effort": 1 }],
+      "expected": { "a": { "doing": 0, "remembering": 0 }, "b": { "doing": 1, "remembering": 1 } }
+    },
+    {
+      "name": "série repetida não dá lembrar a cada vez; registro conta lembrar e fazer",
+      "weekStart": "2026-11-30", "today": "2026-12-03",
+      "tasks": [
+        { "id": "t2", "created_by": "a", "done_by": "b", "done_at": "2026-12-01T12:00:00Z", "effort": 1, "series_id": "t1" },
+        { "id": "t3", "created_by": "b", "done_by": "b", "done_at": "2026-12-02T12:00:00Z", "effort": 3, "logged": 1 }
+      ],
+      "expected": { "a": { "doing": 0, "remembering": 0 }, "b": { "doing": 4, "remembering": 1 } }
+    },
+    {
+      "name": "eventos: só os tipos que contam, só até hoje, não apagados",
+      "weekStart": "2026-11-30", "today": "2026-12-03",
+      "events": [
+        { "id": "e1", "created_by": "a", "kind": "event", "start_date": "2026-12-02" },
+        { "id": "e2", "created_by": "a", "kind": "trip", "start_date": "2026-12-05" },
+        { "id": "e3", "created_by": "b", "kind": "birthday", "start_date": "2026-12-01" },
+        { "id": "e4", "created_by": "b", "kind": "plan", "start_date": "2026-12-01", "deleted_at": "2026-12-01T10:00:00Z" },
+        { "id": "e5", "created_by": "b", "kind": "reunion", "start_date": "2026-11-30" }
+      ],
+      "expected": { "a": { "doing": 0, "remembering": 1 }, "b": { "doing": 0, "remembering": 1 } }
+    },
+    {
+      "name": "lista: 3 ou mais itens no mesmo dia valem 2 para quem marcou mais; montar a lista vale 1 por lista e dia",
+      "weekStart": "2026-11-30", "today": "2026-12-03",
+      "items": [
+        { "id": "i1", "list_id": "l1", "created_by": "a", "created_at": "2026-11-28T12:00:00Z", "checked_by": "b", "checked_at": "2026-12-01T14:00:00Z" },
+        { "id": "i2", "list_id": "l1", "created_by": "a", "created_at": "2026-11-28T13:00:00Z", "checked_by": "b", "checked_at": "2026-12-01T14:01:00Z" },
+        { "id": "i3", "list_id": "l1", "created_by": "a", "created_at": "2026-11-29T12:00:00Z", "checked_by": "a", "checked_at": "2026-12-01T14:02:00Z" },
+        { "id": "i4", "list_id": "l1", "created_by": "b", "created_at": "2026-11-29T12:00:00Z", "checked_by": "b", "checked_at": "2026-12-02T14:00:00Z" }
+      ],
+      "expected": { "a": { "doing": 0, "remembering": 2 }, "b": { "doing": 2, "remembering": 1 } }
+    },
+    {
+      "name": "lista: empate de quem marcou dá 1 para cada; item desmarcado ou apagado não conta",
+      "weekStart": "2026-11-30", "today": "2026-12-03",
+      "items": [
+        { "id": "i1", "list_id": "l1", "created_by": "a", "created_at": "2026-11-28T12:00:00Z", "checked_by": "a", "checked_at": "2026-12-01T14:00:00Z" },
+        { "id": "i2", "list_id": "l1", "created_by": "a", "created_at": "2026-11-28T12:00:00Z", "checked_by": "a", "checked_at": "2026-12-01T14:00:00Z" },
+        { "id": "i3", "list_id": "l1", "created_by": "a", "created_at": "2026-11-28T12:00:00Z", "checked_by": "b", "checked_at": "2026-12-01T14:00:00Z" },
+        { "id": "i4", "list_id": "l1", "created_by": "a", "created_at": "2026-11-28T12:00:00Z", "checked_by": "b", "checked_at": "2026-12-01T14:00:00Z" },
+        { "id": "i5", "list_id": "l1", "created_by": "b", "created_at": "2026-11-28T12:00:00Z", "checked_by": null, "checked_at": null },
+        { "id": "i6", "list_id": "l1", "created_by": "b", "created_at": "2026-11-28T12:00:00Z", "checked_by": "b", "checked_at": "2026-12-01T14:00:00Z", "deleted_at": "2026-12-01T15:00:00Z" }
+      ],
+      "expected": { "a": { "doing": 1, "remembering": 1 }, "b": { "doing": 1, "remembering": 0 } }
+    },
+    {
+      "name": "quem não está no casal hoje é ignorado",
+      "weekStart": "2026-11-30", "today": "2026-12-03",
+      "tasks": [{ "id": "t1", "created_by": "x", "done_by": "x", "done_at": "2026-12-01T12:00:00Z", "effort": 3 }],
+      "expected": { "a": { "doing": 0, "remembering": 0 }, "b": { "doing": 0, "remembering": 0 } }
+    }
+  ]
+}
