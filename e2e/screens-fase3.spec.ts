@@ -22,7 +22,7 @@ for (const scheme of ['light', 'dark'] as const) {
     };
     const us = async (p: Page, row?: string) => {
       for (let i = 0; i < 6 && !(await p.getByTestId('tab-home').isVisible()); i++) await back();
-      await p.getByTestId('tab-us').click();
+      await p.getByTestId('tab-more').click();
       if (row) await p.getByTestId(`us-${row}`).click();
     };
 
@@ -32,11 +32,9 @@ for (const scheme of ['light', 'dark'] as const) {
 
     await us(page);
     await shot('nos', true);
-    await page.getByTestId('quick-create').click();
-    await shot('nos-criar');
-    await back();
 
-    await page.getByTestId('us-tab').getByTestId('home-question').click();
+    await page.getByTestId('tab-home').click();
+    await page.getByTestId('home-question').click();
     await expect(page.getByTestId('question-screen')).toBeVisible();
     await shot('pergunta-do-dia', true);
     await page.getByTestId('question-history').click();
