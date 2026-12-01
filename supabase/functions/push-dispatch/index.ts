@@ -9,14 +9,14 @@ import { dispatch, type ExpoMessage, type ExpoTicket, type PushRow } from '../_s
 const EXPO_PUSH_URL = Deno.env.get('EXPO_PUSH_URL') ?? 'https://exp.host/--/api/v2/push/send';
 
 Deno.serve(async (req) => {
-  const secret = Deno.env.get('PUSH_DISPATCH_SECRET');
-  if (!secret || req.headers.get('Authorization') !== `Bearer ${secret}`) {
-    return new Response('forbidden', { status: 403 });
-  }
-
   const supabase = createClient(Deno.env.get('SUPABASE_URL') ?? '', Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '', {
     auth: { persistSession: false },
   });
+  // O segredo vem do ambiente ou, se não houver, do Vault do banco (o mesmo que o pg_cron usa).
+  const secret = Deno.env.get('PUSH_DISPATCH_SECRET') ?? ((await supabase.rpc('push_dispatch_secret')).data as string | null);
+  if (!secret || req.headers.get('Authorization') !== `Bearer ${secret}`) {
+    return new Response('forbidden', { status: 403 });
+  }
   const accessToken = Deno.env.get('EXPO_ACCESS_TOKEN');
 
   const result = await dispatch(
