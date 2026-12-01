@@ -26,7 +26,7 @@ export function useBalance() {
   const events = useQuery<EventRow>('select * from events where deleted_at is null and start_date >= ?', [since]);
   const items = useQuery<ListItemRow>('select * from list_items where deleted_at is null and checked_at >= ?', [since]);
   const lists = useQuery<ListRow>('select * from lists');
-  const open = useQuery<TaskRow>('select * from tasks where deleted_at is null and done_at is null and logged = 0');
+  const open = useQuery<TaskRow>('select * from tasks where deleted_at is null and done_at is null and coalesce(logged, 0) = 0');
 
   const weeks = useMemo<WeekBalance[]>(() => {
     if (!people?.partner) return [];
