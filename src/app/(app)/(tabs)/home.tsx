@@ -6,6 +6,7 @@ import { View } from 'react-native';
 
 import { Button, CouplePair, GlassCard, IllustrationCelebrate, IllustrationInvite, Text, useTheme } from '@/design';
 import { usePeople, useOccurrences, useViewerTz } from '@/features/agenda/useAgenda';
+import { BalanceCard } from '@/features/balance/components/BalanceCard';
 import { dayNumberTogether } from '@/features/couple/days';
 import { usePhotoUrl } from '@/features/couple/photo';
 import { DistanceCard } from '@/features/distance/DistanceCard';
@@ -107,6 +108,8 @@ function HomeContent() {
             )}
           </View>
         </GlassCard>
+
+        <BalanceCard />
 
         <QuestionCard q={question} />
 

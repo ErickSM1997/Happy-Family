@@ -53,6 +53,9 @@ import ptNotes from '@/locales/pt-BR/notes.json';
 import ptKnow from '@/locales/pt-BR/know.json';
 import ptStories from '@/locales/pt-BR/stories.json';
 import ptUs from '@/locales/pt-BR/us.json';
+import ptBalance from '@/locales/pt-BR/balance.json';
+import esBalance from '@/locales/es/balance.json';
+import enBalance from '@/locales/en/balance.json';
 
 export const DEFAULT_LANGUAGE = 'pt-BR';
 export const NAMESPACES = [
@@ -72,14 +75,15 @@ export const NAMESPACES = [
   'know',
   'stories',
   'us',
+  'balance',
 ] as const;
 
 type Tree = { [key: string]: string | Tree };
 
 export const resources: Record<string, Record<(typeof NAMESPACES)[number], Tree>> = {
-  'pt-BR': { common: ptCommon, onboarding: ptOnboarding, home: ptHome, profile: ptProfile, errors: ptErrors, agenda: ptAgenda, tasks: ptTasks, lists: ptLists, notifications: ptNotifications, questions: ptQuestions, polls: ptPolls, ideas: ptIdeas, notes: ptNotes, know: ptKnow, stories: ptStories, us: ptUs },
-  es: { common: esCommon, onboarding: esOnboarding, home: esHome, profile: esProfile, errors: esErrors, agenda: esAgenda, tasks: esTasks, lists: esLists, notifications: esNotifications, questions: esQuestions, polls: esPolls, ideas: esIdeas, notes: esNotes, know: esKnow, stories: esStories, us: esUs },
-  en: { common: enCommon, onboarding: enOnboarding, home: enHome, profile: enProfile, errors: enErrors, agenda: enAgenda, tasks: enTasks, lists: enLists, notifications: enNotifications, questions: enQuestions, polls: enPolls, ideas: enIdeas, notes: enNotes, know: enKnow, stories: enStories, us: enUs },
+  'pt-BR': { common: ptCommon, onboarding: ptOnboarding, home: ptHome, profile: ptProfile, errors: ptErrors, agenda: ptAgenda, tasks: ptTasks, lists: ptLists, notifications: ptNotifications, questions: ptQuestions, polls: ptPolls, ideas: ptIdeas, notes: ptNotes, know: ptKnow, stories: ptStories, us: ptUs, balance: ptBalance },
+  es: { common: esCommon, onboarding: esOnboarding, home: esHome, profile: esProfile, errors: esErrors, agenda: esAgenda, tasks: esTasks, lists: esLists, notifications: esNotifications, questions: esQuestions, polls: esPolls, ideas: esIdeas, notes: esNotes, know: esKnow, stories: esStories, us: esUs, balance: esBalance },
+  en: { common: enCommon, onboarding: enOnboarding, home: enHome, profile: enProfile, errors: enErrors, agenda: enAgenda, tasks: enTasks, lists: enLists, notifications: enNotifications, questions: enQuestions, polls: enPolls, ideas: enIdeas, notes: enNotes, know: enKnow, stories: enStories, us: enUs, balance: enBalance },
 };
 
 function flatten(tree: Tree, prefix: string, out: Set<string>): Set<string> {
