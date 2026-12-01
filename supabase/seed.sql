@@ -189,6 +189,20 @@ begin
   update public.notes set created_at = now() - interval '1 day' where id = 'f1000000-0000-4000-8000-000000000002';
   alter table public.notes enable trigger notes_defaults;
 
+
+  -- Casa justa (Fase 4): pesos, um rodízio e o que cada um fez e lembrou hoje (a Ana segurou mais
+  -- nesta semana, então o cartão sugere uma tarefa para o Bruno).
+  update public.tasks set effort = 1 where id in ('a1000000-0000-4000-8000-000000000001', 'a1000000-0000-4000-8000-000000000002',
+    'a1000000-0000-4000-8000-000000000003', 'a1000000-0000-4000-8000-000000000005');
+  insert into public.tasks (id, couple_id, created_by, title, assignee_id, due_date, repeat, repeat_interval, effort, rotation, logged, done_at, done_by) values
+    ('a1000000-0000-4000-8000-000000000006', v_couple, v_ana, 'Tirar o lixo', v_ana, current_date, 'weekly', 1, 1, 'alternate', false, null, null),
+    ('a1000000-0000-4000-8000-000000000007', v_couple, v_ana, 'Faxina no banheiro', v_ana, current_date, 'none', 1, 3, 'none', false, now() - interval '2 hours', v_ana),
+    ('a1000000-0000-4000-8000-000000000008', v_couple, v_bruno, 'Lavar a louça do jantar', null, current_date, 'none', 1, 2, 'none', false, now() - interval '90 minutes', v_ana),
+    ('a1000000-0000-4000-8000-000000000009', v_couple, v_ana, 'Organizar o armário', v_ana, null, 'none', 1, 2, 'none', false, now() - interval '1 hour', v_ana),
+    ('a1000000-0000-4000-8000-000000000010', v_couple, v_ana, 'Paguei a conta de internet', v_ana, null, 'none', 1, 1, 'none', true, now() - interval '50 minutes', v_ana),
+    ('a1000000-0000-4000-8000-000000000011', v_couple, v_bruno, 'Levei o Pipoca ao veterinário', v_bruno, null, 'none', 1, 2, 'none', true, now() - interval '40 minutes', v_bruno)
+  on conflict do nothing;
+
   -- Os avisos gerados pelos exemplos acima não são para enviar.
   delete from public.notification_outbox where user_id in (v_ana, v_bruno) and sent_at is null;
 end $$;
