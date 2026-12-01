@@ -24,6 +24,7 @@ export default function AppLayout() {
       <Stack.Screen name="note/new" options={SHEET} />
       <Stack.Screen name="know/edit" options={SHEET} />
       <Stack.Screen name="story/edit" options={SHEET} />
+      <Stack.Screen name="task/log" options={SHEET} />
     </Stack>
   );
 }

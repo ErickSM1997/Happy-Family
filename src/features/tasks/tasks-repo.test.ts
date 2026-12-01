@@ -3,7 +3,9 @@ import type { AbstractPowerSyncDatabase } from '@powersync/common';
 import type { TaskRow } from '@/lib/powersync/schema';
 import { memoryDb } from '@/lib/powersync/test-db';
 
-import { completeTask, nudgeTask, reopenTask, saveTask, validateTask } from './tasks-repo';
+import { computeBalance, weekRange } from '@/features/balance/balance';
+
+import { completeTask, logDone, nudgeTask, reopenTask, saveTask, validateTask } from './tasks-repo';
 
 let mockIds = 0;
 jest.mock('expo-crypto', () => ({ randomUUID: () => `id-${++mockIds}` }));
@@ -148,4 +150,22 @@ test('salvar sem repetição desliga o rodízio e guarda o peso', async () => {
     ctx,
   );
   expect(await db.get('select effort, rotation from tasks where id = ?', [id])).toEqual({ effort: 3, rotation: 'none' });
+});
+
+test('"Eu que lembrei" grava uma tarefa já feita, marcada como registro, que conta lembrar e fazer', async () => {
+  const db = memoryDb();
+  const id = await logDone(db, { title: ' Paguei a conta de luz ', effort: 3 }, ctx);
+  const row = await db.get<TaskRow>('select * from tasks where id = ?', [id]);
+  expect(row).toMatchObject({ title: 'Paguei a conta de luz', logged: 1, effort: 3, created_by: 'a', done_by: 'a', assignee_id: 'a', repeat: 'none' });
+  expect(row.done_at).not.toBeNull();
+  const points = computeBalance({
+    tasks: [row],
+    events: [],
+    items: [],
+    people: ['a', 'b'],
+    weekStart: weekRange(row.done_at!.slice(0, 10), 1).start,
+    today: row.done_at!.slice(0, 10),
+    timeZone: 'UTC',
+  });
+  expect(points.a).toEqual({ doing: 3, remembering: 1 });
 });

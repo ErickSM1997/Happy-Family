@@ -162,3 +162,15 @@ export async function nudgeTask(db: AbstractPowerSyncDatabase, task: TaskRow, ct
     now(),
   ]);
 }
+
+/** "Eu que lembrei": registra algo resolvido fora do app, já como feito por mim (conta lembrar e fazer). */
+export async function logDone(db: AbstractPowerSyncDatabase, input: { title: string; effort: Effort }, ctx: TaskContext): Promise<string> {
+  const id = randomUUID();
+  const stamp = now();
+  await db.execute(
+    `insert into tasks (id, couple_id, created_by, created_at, updated_at, title, assignee_id, repeat, repeat_interval, effort, rotation, logged, done_at, done_by)
+     values (?, ?, ?, ?, ?, ?, ?, 'none', 1, ?, 'none', 1, ?, ?)`,
+    [id, ctx.coupleId, ctx.userId, stamp, stamp, input.title.trim(), ctx.userId, input.effort, stamp, ctx.userId],
+  );
+  return id;
+}
