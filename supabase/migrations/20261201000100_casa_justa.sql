@@ -11,3 +11,16 @@ alter table public.tasks
 
 -- A pessoa muda peso e rodízio; "registrado" (logged) só se define ao criar.
 grant update (effort, rotation) on public.tasks to authenticated;
+
+-- O app grava done_by junto com done_at (para contar "quem fez" sem internet). O servidor aceita a
+-- coluna, mas o gatilho decide o valor: ao concluir, quem está logado; depois, o valor não muda.
+grant update (done_by) on public.tasks to authenticated;
+drop trigger tasks_validate on public.tasks;
+create trigger tasks_validate before insert or update of assignee_id, done_at, done_by on public.tasks
+for each row execute function app.validate_task();
+
+-- Mesmo cuidado para quem marcou o item da lista.
+grant update (checked_by) on public.list_items to authenticated;
+drop trigger list_items_validate on public.list_items;
+create trigger list_items_validate before insert or update of list_id, checked_at, checked_by on public.list_items
+for each row execute function app.validate_list_item();

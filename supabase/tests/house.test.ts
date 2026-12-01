@@ -58,3 +58,26 @@ test('registro já concluído grava quem fez', async () => {
   expect(task.done_by).toBe(a);
   expect(task.logged).toBe(true);
 });
+
+test('quem fez vem do servidor: o aparelho manda done_by, mas não dá para forjar', async () => {
+  const { a, b, coupleId } = await pairedCouple(db);
+  const task = await insertRow<Task>(db, a, 'tasks', { couple_id: coupleId, title: 'Louça' });
+  // O app grava done_at e done_by juntos (conta offline); o servidor fica com quem está logado.
+  expect(await query(db, a, 'update public.tasks set done_at = now(), done_by = $1 where id = $2 returning done_by', [b, task.id])).toEqual([
+    { done_by: a },
+  ]);
+  // Mudar só o done_by depois não troca o autor.
+  expect(await query(db, b, 'update public.tasks set done_by = $1 where id = $2 returning done_by', [b, task.id])).toEqual([{ done_by: a }]);
+});
+
+test('quem marcou o item vem do servidor, mesmo o aparelho mandando checked_by', async () => {
+  const { a, b, coupleId } = await pairedCouple(db);
+  const list = await insertRow<{ id: string }>(db, a, 'lists', { couple_id: coupleId, name: 'Mercado', kind: 'grocery' });
+  const item = await insertRow<{ id: string }>(db, a, 'list_items', { couple_id: coupleId, list_id: list.id, title: 'Leite' });
+  expect(
+    await query(db, a, 'update public.list_items set checked_at = now(), checked_by = $1 where id = $2 returning checked_by', [b, item.id]),
+  ).toEqual([{ checked_by: a }]);
+  expect(await query(db, b, 'update public.list_items set checked_by = $1 where id = $2 returning checked_by', [b, item.id])).toEqual([
+    { checked_by: a },
+  ]);
+});

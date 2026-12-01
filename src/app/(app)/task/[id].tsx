@@ -70,7 +70,7 @@ export default function TaskDetail() {
     );
   }
 
-  const ctx = { coupleId: me.couple.id, userId: me.userId };
+  const ctx = { coupleId: me.couple.id, userId: me.userId, partnerId: me.partner?.id ?? null };
   const title = task.title ?? '';
   const partner = people.partner;
   const canNudgeTask = Boolean(partner) && !task.done_at && task.assignee_id !== people.me.id;

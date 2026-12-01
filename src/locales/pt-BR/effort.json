@@ -1,0 +1,5 @@
+{
+  "heavy": ["faxina", "banheiro", "geladeira", "forno", "mudanca", "lavar o carro", "limpar a casa", "passar roupa", "janela", "quintal"],
+  "medium": ["louca", "roupa", "mercado", "cozinhar", "jantar", "almoco", "aspirar", "varrer", "chao", "feira", "cama"],
+  "light": ["lixo", "regar", "plantas", "pet", "racao", "pagar", "conta", "boleto", "ligar", "agendar", "marcar", "remedio"]
+}
