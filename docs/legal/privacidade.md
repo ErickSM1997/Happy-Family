@@ -2,7 +2,7 @@
 
 **Versão 2026-11-07.** Rascunho para revisão jurídica antes da publicação. Os trechos entre colchetes precisam ser preenchidos.
 
-O [NOME DO APP] é um espaço privado para o casal organizar a vida a dois. Esta política explica, em linguagem simples, quais dados tratamos, por quê, com quem e por quanto tempo, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, a LGPD).
+O Happy Family é um espaço privado para o casal organizar a vida a dois. Esta política explica, em linguagem simples, quais dados tratamos, por quê, com quem e por quanto tempo, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, a LGPD).
 
 ## Quem cuida dos seus dados
 

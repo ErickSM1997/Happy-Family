@@ -2,7 +2,7 @@
 
 **Versão 2026-11-07.** Rascunho para revisão jurídica antes da publicação. Os trechos entre colchetes precisam ser preenchidos.
 
-Estes termos regem o uso do [NOME DO APP], oferecido por [RAZÃO SOCIAL], CNPJ [CNPJ]. Ao criar uma conta, você concorda com eles e com a [Política de privacidade](../privacidade/).
+Estes termos regem o uso do Happy Family, oferecido por [RAZÃO SOCIAL], CNPJ [CNPJ]. Ao criar uma conta, você concorda com eles e com a [Política de privacidade](../privacidade/).
 
 ## Quem pode usar
 

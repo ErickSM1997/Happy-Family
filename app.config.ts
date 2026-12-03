@@ -4,7 +4,7 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
  * Configuração do app. O nome provisório fica aqui e em
  * src/locales/pt-BR/common.json (appName): trocar o nome é editar esses dois lugares.
  */
-const APP_NAME = '[NOME DO APP]';
+const APP_NAME = 'Happy Family';
 
 /** Endereço público do link de convite (ex.: https://convite.seudominio.com.br). */
 const inviteBaseUrl = process.env.EXPO_PUBLIC_INVITE_BASE_URL ?? 'http://localhost:8081';
